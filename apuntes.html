@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Cuaderno Oficial Timonel Vela y Motor · BairesNavega (PNA)</title>
-  <meta name="description" content="Manual de estudio oficial para Timonel de Yate Vela y Motor (PNA). 34 capítulos teóricos, 37 láminas técnicas interactivas y 60 preguntas de examen oficial." />
+  <meta name="description" content="Manual de estudio oficial para Timonel de Yate Vela y Motor (PNA). 13 módulos teóricos (54 capítulos), 71 láminas técnicas interactivas y 130 preguntas de examen oficial." />
 
   <!-- Favicon e íconos -->
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
@@ -607,69 +607,138 @@
     .quiz-card-item {
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 18px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .quiz-card-item.card-answered-correct {
+      border-color: rgba(34, 197, 94, 0.35);
+      background: rgba(16, 185, 129, 0.04);
+    }
+    .quiz-card-item.card-answered-wrong {
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.04);
+    }
+
+    .quiz-card-top-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .q-mod-chip {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+    .q-status-chip {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 9999px;
+    }
+    .q-status-chip.chip-ok {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .q-status-chip.chip-err {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
     }
 
     .quiz-card-prompt {
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: #ffffff;
-      margin-bottom: 12px;
-      line-height: 1.45;
+      margin-bottom: 14px;
+      line-height: 1.5;
       display: flex;
       gap: 8px;
     }
-    .q-num {
-      color: var(--accent-cyan);
-    }
 
     .quiz-card-figure {
-      max-width: 360px;
-      margin-bottom: 12px;
+      max-width: 380px;
+      margin-bottom: 14px;
     }
 
     .quiz-card-options {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .quiz-opt-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      padding: 8px 12px;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 11px 14px;
+      min-height: 46px;
       text-align: left;
-      font-size: 0.82rem;
-      color: #cbd5e1;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      color: #e2e8f0;
       cursor: pointer;
       transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .quiz-opt-btn:hover:not(:disabled) {
-      background: rgba(34, 211, 238, 0.1);
-      border-color: rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.45);
       color: #ffffff;
+    }
+    .quiz-opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .quiz-opt-btn.dimmed {
+      opacity: 0.52;
     }
 
     .opt-letter {
+      flex-shrink: 0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 7px;
-      border-radius: 4px;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.09);
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
       color: #ffffff;
       font-weight: 700;
+    }
+    .opt-label {
+      flex: 1;
+    }
+    .opt-status-icon {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.95rem;
     }
 
     .quiz-opt-btn.correct {
       background: rgba(34, 197, 94, 0.2) !important;
       border-color: #22c55e !important;
-      color: #86efac !important;
+      color: #bbf7d0 !important;
       font-weight: 600;
     }
     .quiz-opt-btn.correct .opt-letter {
@@ -680,7 +749,7 @@
     .quiz-opt-btn.wrong {
       background: rgba(239, 68, 68, 0.2) !important;
       border-color: #ef4444 !important;
-      color: #fca5a5 !important;
+      color: #fecaca !important;
     }
     .quiz-opt-btn.wrong .opt-letter {
       background: #ef4444;
@@ -688,21 +757,242 @@
     }
 
     .quiz-card-expl {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      line-height: 1.5;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
     .quiz-card-expl.expl-correct {
-      background: rgba(34, 197, 94, 0.1);
-      border-left: 3px solid #22c55e;
+      background: rgba(34, 197, 94, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-left: 4px solid #22c55e;
       color: #dcfce7;
     }
     .quiz-card-expl.expl-wrong {
-      background: rgba(239, 68, 68, 0.1);
-      border-left: 3px solid #ef4444;
+      background: rgba(239, 68, 68, 0.09);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-left: 4px solid #ef4444;
       color: #fee2e2;
+    }
+    .expl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .expl-verdict {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .expl-topic-badge {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 9999px;
+    }
+    .expl-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+    }
+    .expl-compare-row, .expl-confirmed {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .expl-confirmed {
+      background: rgba(34, 197, 94, 0.12);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.81rem;
+      color: #bbf7d0;
+    }
+    .expl-compare-row.row-yours {
+      color: #fca5a5;
+    }
+    .expl-compare-row.row-right {
+      color: #86efac;
+    }
+    .compare-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .expl-body p {
+      margin: 0;
+      color: #f1f5f9;
+    }
+    .expl-section-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }
+    .expl-tip-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #e0f2fe;
+    }
+    .expl-tip-icon {
+      font-size: 1.05rem;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+    .expl-tip-title {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+    .expl-tip-box p {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: #e0f2fe;
+    }
+    .expl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .btn-retry-question, .btn-goto-module {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-retry-question:hover {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+    }
+    .btn-goto-module {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #a5f3fc;
+    }
+    .btn-goto-module:hover {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: rgba(34, 211, 238, 0.6);
+      color: #ffffff;
+    }
+
+    /* ── Filtros del Examen Integral ────────────────────────────── */
+    .exam-controls-panel {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .exam-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .exam-filter-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      min-width: 56px;
+    }
+    .exam-status-pills, .exam-mod-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+    .exam-filter-pill, .exam-mod-pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .exam-filter-pill:hover, .exam-mod-pill:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      color: #ffffff;
+    }
+    .exam-filter-pill.active, .exam-mod-pill.active {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+    .exam-filter-pill.pill-err.active {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+    .exam-filter-pill.pill-ok.active {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+    .exam-mod-pill.mod-passed {
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .mod-pill-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      opacity: 0.85;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 6px;
+      border-radius: 9999px;
+    }
+    .exam-mod-score-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .exam-mod-score-pill.score-pass {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
     }
 
     /* ── Vista de Examen Completo (60 Q) ─────────────────────────── */
@@ -950,11 +1240,62 @@
         flex-direction: column;
         align-items: flex-start;
       }
+      .exam-full-banner {
+        padding: 18px 16px;
+        margin-bottom: 20px;
+      }
+      .exam-banner-top h2 {
+        font-size: 1.2rem;
+      }
       .exam-score-box {
         text-align: left;
+        width: 100%;
       }
       .btn-reset-all-exam {
         margin-left: 0;
+      }
+      .exam-filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .exam-status-pills, .exam-mod-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .exam-status-pills::-webkit-scrollbar, .exam-mod-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .exam-module-section {
+        padding: 16px 14px;
+      }
+      .exam-module-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .quiz-card-item {
+        padding: 14px 12px;
+      }
+      .quiz-card-figure {
+        max-width: 100%;
+      }
+      .quiz-opt-btn {
+        padding: 12px 12px;
+        min-height: 48px;
+        font-size: 0.88rem;
+      }
+      .expl-actions {
+        flex-direction: column;
+      }
+      .btn-retry-question, .btn-goto-module {
+        width: 100%;
+        text-align: center;
+        padding: 9px 12px;
       }
     }
   </style>
@@ -982,7 +1323,7 @@
 
     <div class="header-actions">
       <div class="header-exam-progress" id="header-exam-progress">
-        📝 Examen: 0/60
+        📝 Examen: 0/130
       </div>
     </div>
   </header>

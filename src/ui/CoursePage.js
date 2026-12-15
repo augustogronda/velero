@@ -8,8 +8,17 @@ export class CoursePage {
   constructor() {
     this.activeFilter = 'modulo1Nomenclatura';
     this.searchQuery = '';
+    this.quizStatusFilter = 'all';
+    this.quizModuleFilter = 'all';
     this.answeredMap = this.loadAnswers();
     this.init();
+  }
+
+  getModuleKeyByNumber(modNum) {
+    for (const key in COURSE_NOTES) {
+      if (COURSE_NOTES[key].moduleNumber === modNum) return key;
+    }
+    return null;
   }
 
   loadAnswers() {
@@ -201,12 +210,14 @@ export class CoursePage {
       `;
     }
 
+    const totalQ = COURSE_QUIZZES.reduce((acc, qm) => acc + qm.questions.length, 0);
+
     html += `
       <div class="sidebar-nav-divider">EVALUACIONES</div>
       <button class="sidebar-nav-item highlight-exam ${this.activeFilter === 'quiz' ? 'active' : ''}" data-filter="quiz">
         <span class="nav-item-icon">📝</span>
-        <span class="nav-item-text">Banco Oficial PNA (60 Q)</span>
-        <span class="nav-pill-badge exam-badge" id="sidebar-exam-badge">0/60</span>
+        <span class="nav-item-text">Banco Oficial PNA (${totalQ} Q)</span>
+        <span class="nav-pill-badge exam-badge" id="sidebar-exam-badge">0/${totalQ}</span>
       </button>
     `;
 
@@ -232,9 +243,15 @@ export class CoursePage {
       `;
     }
 
+    const totalQ = COURSE_QUIZZES.reduce((acc, qm) => acc + qm.questions.length, 0);
+    let totalCorrect = 0;
+    COURSE_QUIZZES.forEach(qm => qm.questions.forEach(q => {
+      if (this.answeredMap[q.id] === q.correctIndex) totalCorrect++;
+    }));
+
     html += `
       <button class="mobile-pill pill-quiz ${this.activeFilter === 'quiz' ? 'active' : ''}" data-filter="quiz">
-        📝 Examen (60 Q)
+        📝 Examen (${totalCorrect}/${totalQ})
       </button>
     `;
 
@@ -390,52 +407,109 @@ export class CoursePage {
         </div>
 
         <div class="module-quiz-questions">
-          ${qm.questions.map((q, qIdx) => this.renderQuestionItem(q, qIdx)).join('')}
+          ${qm.questions.map((q, qIdx) => this.renderQuestionItem(q, qIdx, qm, false)).join('')}
         </div>
       </div>
     `;
   }
 
-  renderQuestionItem(q, qIdx) {
+  renderQuestionItem(q, qIdx, qm = null, showReviewBtn = false) {
     const userSel = this.answeredMap[q.id];
     const isAnswered = userSel !== undefined;
+    const isCorrect = isAnswered && userSel === q.correctIndex;
     const resolvedFigure = q.figure ? this.resolveAssetUrl(q.figure) : null;
+    const correctLetter = String.fromCharCode(65 + q.correctIndex);
+    const userLetter = isAnswered ? String.fromCharCode(65 + userSel) : '';
+    const modKey = qm ? this.getModuleKeyByNumber(qm.moduleNumber) : null;
 
     return `
-      <div class="quiz-card-item" id="q-box-${q.id}">
+      <div class="quiz-card-item ${isAnswered ? (isCorrect ? 'card-answered-correct' : 'card-answered-wrong') : ''}" id="q-box-${q.id}">
+        <div class="quiz-card-top-meta">
+          <span class="q-num">Pregunta ${qIdx + 1}</span>
+          ${qm ? `<span class="q-mod-chip">${qm.icon} Mód ${qm.moduleNumber}</span>` : ''}
+          ${isAnswered ? `<span class="q-status-chip ${isCorrect ? 'chip-ok' : 'chip-err'}">${isCorrect ? '✓ Correcta' : '✗ Incorrecta'}</span>` : ''}
+        </div>
         <div class="quiz-card-prompt">
-          <span class="q-num">${qIdx + 1}.</span>
           <span class="q-text">${q.prompt}</span>
         </div>
 
         ${resolvedFigure ? `
           <div class="quiz-card-figure technical-figure" data-lightbox="${q.figure}" data-caption="Pregunta ${qIdx + 1}: ${q.prompt.replace(/"/g, '&quot;')}">
             <img src="${resolvedFigure}" alt="Figura de examen" loading="lazy" onerror="if(!this.dataset.retried){this.dataset.retried=1; const fname=this.src.split('/').pop(); this.src='./imagenes/curso/'+fname;}" />
-            <div class="figure-zoom-overlay"><span>🔍 Click para ampliar</span></div>
+            <div class="figure-zoom-overlay"><span>🔍 Tocar para ampliar lámina</span></div>
           </div>
         ` : ''}
 
         <div class="quiz-card-options">
           ${q.options.map((opt, optIdx) => {
             let btnClass = 'quiz-opt-btn';
+            let statusIcon = '';
             if (isAnswered) {
-              if (optIdx === q.correctIndex) btnClass += ' correct';
-              else if (optIdx === userSel) btnClass += ' wrong';
+              if (optIdx === q.correctIndex) {
+                btnClass += ' correct';
+                statusIcon = '<span class="opt-status-icon">✓</span>';
+              } else if (optIdx === userSel) {
+                btnClass += ' wrong';
+                statusIcon = '<span class="opt-status-icon">✕</span>';
+              } else {
+                btnClass += ' dimmed';
+              }
             }
             const disabled = isAnswered ? 'disabled' : '';
             return `
               <button class="${btnClass}" data-qid="${q.id}" data-idx="${optIdx}" ${disabled}>
                 <span class="opt-letter">${String.fromCharCode(65 + optIdx)}</span>
                 <span class="opt-label">${opt}</span>
+                ${statusIcon}
               </button>
             `;
           }).join('')}
         </div>
 
         ${isAnswered ? `
-          <div class="quiz-card-expl ${userSel === q.correctIndex ? 'expl-correct' : 'expl-wrong'}">
-            ${userSel === q.correctIndex ? '<strong>✓ ¡Correcto!</strong> ' : '<strong>✗ Incorrecto.</strong> '}
-            ${q.explanation}
+          <div class="quiz-card-expl ${isCorrect ? 'expl-correct' : 'expl-wrong'}">
+            <div class="expl-header">
+              <span class="expl-verdict">${isCorrect ? '✅ ¡Respuesta correcta!' : '❌ Respuesta incorrecta'}</span>
+              ${qm ? `<span class="expl-topic-badge">${qm.icon} Módulo ${qm.moduleNumber}: ${qm.moduleTitle}</span>` : ''}
+            </div>
+
+            ${!isCorrect ? `
+              <div class="expl-compare">
+                <div class="expl-compare-row row-yours">
+                  <span class="compare-label">Tu elección:</span>
+                  <span><strong>${userLetter})</strong> ${q.options[userSel]}</span>
+                </div>
+                <div class="expl-compare-row row-right">
+                  <span class="compare-label">Correcta:</span>
+                  <span><strong>${correctLetter})</strong> ${q.options[q.correctIndex]}</span>
+                </div>
+              </div>
+            ` : `
+              <div class="expl-confirmed">
+                <span class="compare-label">Opción confirmada:</span>
+                <span><strong>${correctLetter})</strong> ${q.options[q.correctIndex]}</span>
+              </div>
+            `}
+
+            <div class="expl-body">
+              <div class="expl-section-label">${isCorrect ? '📚 Fundamentación reglamentaria' : '📚 Por qué es la respuesta correcta'}</div>
+              <p>${q.explanation}</p>
+            </div>
+
+            ${q.tip ? `
+              <div class="expl-tip-box">
+                <span class="expl-tip-icon">💡</span>
+                <div>
+                  <div class="expl-tip-title">${isCorrect ? 'Para recordar a bordo y en el examen' : 'Dato clave para no fallarla'}</div>
+                  <p>${q.tip}</p>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="expl-actions">
+              <button class="btn-retry-question" data-qid="${q.id}" title="Borrar respuesta y volver a intentar esta pregunta">🔄 Reintentar pregunta</button>
+              ${showReviewBtn && modKey ? `<button class="btn-goto-module" data-mod-key="${modKey}" title="Ir a repasar la teoría de este módulo">📖 Repasar Módulo ${qm.moduleNumber}</button>` : ''}
+            </div>
           </div>
         ` : ''}
       </div>
@@ -446,6 +520,7 @@ export class CoursePage {
     let totalQuestions = 0;
     let totalAnswered = 0;
     let totalCorrect = 0;
+    let totalWrong = 0;
 
     COURSE_QUIZZES.forEach(qm => {
       totalQuestions += qm.questions.length;
@@ -453,20 +528,68 @@ export class CoursePage {
         if (this.answeredMap[q.id] !== undefined) {
           totalAnswered++;
           if (this.answeredMap[q.id] === q.correctIndex) totalCorrect++;
+          else totalWrong++;
         }
       });
     });
 
+    const totalUnanswered = totalQuestions - totalAnswered;
     const totalPct = totalAnswered > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
-    const isOverallPassed = totalAnswered >= 42 && totalPct >= 70;
+    const passingScore = Math.ceil(totalQuestions * 0.7);
+    const isOverallPassed = totalCorrect >= passingScore && totalPct >= 70;
+
+    const filteredModules = COURSE_QUIZZES.filter(qm =>
+      this.quizModuleFilter === 'all' || qm.moduleNumber === this.quizModuleFilter
+    );
+
+    let visibleQuestionCount = 0;
+    const modulesHtml = filteredModules.map(qm => {
+      let modAns = 0;
+      let modCorr = 0;
+      qm.questions.forEach(q => {
+        if (this.answeredMap[q.id] !== undefined) {
+          modAns++;
+          if (this.answeredMap[q.id] === q.correctIndex) modCorr++;
+        }
+      });
+      const modPct = modAns > 0 ? Math.round((modCorr / qm.questions.length) * 100) : 0;
+
+      const visibleQuestions = qm.questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => {
+          const sel = this.answeredMap[q.id];
+          if (this.quizStatusFilter === 'unanswered') return sel === undefined;
+          if (this.quizStatusFilter === 'wrong') return sel !== undefined && sel !== q.correctIndex;
+          if (this.quizStatusFilter === 'correct') return sel !== undefined && sel === q.correctIndex;
+          return true;
+        });
+
+      if (visibleQuestions.length === 0) return '';
+      visibleQuestionCount += visibleQuestions.length;
+
+      return `
+        <div class="exam-module-section">
+          <div class="exam-module-header">
+            <h3>${qm.icon} Módulo ${qm.moduleNumber}: ${qm.moduleTitle}</h3>
+            <div class="exam-mod-summary">
+              <span class="exam-mod-score-pill ${modAns === qm.questions.length && modPct >= 70 ? 'score-pass' : ''}">${modCorr}/${qm.questions.length} correctas (${modPct}%)</span>
+              <button class="btn-reset-module-quiz" data-mod="${qm.moduleNumber}" title="Reiniciar este módulo">🔄 Reiniciar</button>
+            </div>
+          </div>
+          <div class="module-quiz-questions">
+            ${visibleQuestions.map(({ q, idx }) => this.renderQuestionItem(q, idx, qm, true)).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
 
     let html = `
       <div class="exam-full-banner">
         <div class="exam-banner-top">
           <div>
             <div class="module-eyebrow">PREFECTURA NAVAL ARGENTINA · BANCO OFICIAL</div>
-            <h2>📝 Examen Integral de Autoevaluación (60 Preguntas)</h2>
-            <p>Simulación completa del examen teórico oficial para Timonel de Yate Vela y Motor. Se aprueba con el 70% (42 respuestas correctas o más).</p>
+            <h2>📝 Examen Integral de Autoevaluación (${totalQuestions} Preguntas)</h2>
+            <p>Simulación completa del examen teórico oficial para Timonel de Yate Vela y Motor. Se aprueba con el 70% (${passingScore} respuestas correctas o más).</p>
           </div>
           <div class="exam-score-box">
             <div class="exam-score-big">${totalCorrect} / ${totalQuestions}</div>
@@ -481,35 +604,51 @@ export class CoursePage {
         <div class="exam-progress-bar-container">
           <div class="exam-progress-bar-fill" style="width: ${(totalAnswered / totalQuestions) * 100}%"></div>
         </div>
+
+        <div class="exam-controls-panel">
+          <div class="exam-filter-group">
+            <span class="exam-filter-label">Estado:</span>
+            <div class="exam-status-pills">
+              <button class="exam-filter-pill ${this.quizStatusFilter === 'all' ? 'active' : ''}" data-status-filter="all">Todas (${totalQuestions})</button>
+              <button class="exam-filter-pill ${this.quizStatusFilter === 'unanswered' ? 'active' : ''}" data-status-filter="unanswered">Pendientes (${totalUnanswered})</button>
+              <button class="exam-filter-pill pill-err ${this.quizStatusFilter === 'wrong' ? 'active' : ''}" data-status-filter="wrong">❌ A repasar (${totalWrong})</button>
+              <button class="exam-filter-pill pill-ok ${this.quizStatusFilter === 'correct' ? 'active' : ''}" data-status-filter="correct">✅ Correctas (${totalCorrect})</button>
+            </div>
+          </div>
+
+          <div class="exam-filter-group">
+            <span class="exam-filter-label">Unidad:</span>
+            <div class="exam-mod-pills">
+              <button class="exam-mod-pill ${this.quizModuleFilter === 'all' ? 'active' : ''}" data-mod-filter="all">📚 Todas (13)</button>
+              ${COURSE_QUIZZES.map(qm => {
+                let mc = 0;
+                let ma = 0;
+                qm.questions.forEach(q => {
+                  if (this.answeredMap[q.id] !== undefined) {
+                    ma++;
+                    if (this.answeredMap[q.id] === q.correctIndex) mc++;
+                  }
+                });
+                const isDoneOk = ma === qm.questions.length && mc >= Math.ceil(qm.questions.length * 0.7);
+                return `
+                  <button class="exam-mod-pill ${this.quizModuleFilter === qm.moduleNumber ? 'active' : ''} ${isDoneOk ? 'mod-passed' : ''}" data-mod-filter="${qm.moduleNumber}">
+                    ${qm.icon} Mód ${qm.moduleNumber} <span class="mod-pill-count">${mc}/${qm.questions.length}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="exam-modules-container">
-        ${COURSE_QUIZZES.map(qm => {
-          let modAns = 0;
-          let modCorr = 0;
-          qm.questions.forEach(q => {
-            if (this.answeredMap[q.id] !== undefined) {
-              modAns++;
-              if (this.answeredMap[q.id] === q.correctIndex) modCorr++;
-            }
-          });
-          const modPct = modAns > 0 ? Math.round((modCorr / qm.questions.length) * 100) : 0;
-
-          return `
-            <div class="exam-module-section">
-              <div class="exam-module-header">
-                <h3>${qm.icon} Módulo ${qm.moduleNumber}: ${qm.moduleTitle}</h3>
-                <div class="exam-mod-summary">
-                  <span>${modCorr}/${qm.questions.length} correctas (${modPct}%)</span>
-                  <button class="btn-reset-module-quiz" data-mod="${qm.moduleNumber}" title="Reiniciar este módulo">🔄 Reiniciar módulo</button>
-                </div>
-              </div>
-              <div class="module-quiz-questions">
-                ${qm.questions.map((q, idx) => this.renderQuestionItem(q, idx)).join('')}
-              </div>
-            </div>
-          `;
-        }).join('')}
+        ${visibleQuestionCount > 0 ? modulesHtml : `
+          <div class="empty-search-box">
+            <div style="font-size:2.2rem; margin-bottom:10px;">${this.quizStatusFilter === 'wrong' ? '🎉' : '🧭'}</div>
+            <h3>${this.quizStatusFilter === 'wrong' ? '¡Sin errores pendientes!' : 'No hay preguntas en este filtro'}</h3>
+            <p>${this.quizStatusFilter === 'wrong' ? 'No tenés respuestas incorrectas para repasar en la selección actual.' : 'Probá cambiando el filtro de estado o seleccionando otra unidad.'}</p>
+          </div>
+        `}
       </div>
     `;
 
@@ -522,11 +661,27 @@ export class CoursePage {
           this.answeredMap = {};
           this.saveAnswers();
           this.renderSidebar();
+          this.renderMobilePills();
           this.renderFullQuizView(container);
           this.updateGlobalExamBadge();
         }
       });
     }
+
+    container.querySelectorAll('[data-status-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.quizStatusFilter = btn.getAttribute('data-status-filter');
+        this.renderFullQuizView(container);
+      });
+    });
+
+    container.querySelectorAll('[data-mod-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-mod-filter');
+        this.quizModuleFilter = val === 'all' ? 'all' : parseInt(val, 10);
+        this.renderFullQuizView(container);
+      });
+    });
 
     container.querySelectorAll('.technical-figure').forEach(fig => {
       fig.addEventListener('click', () => {
@@ -542,19 +697,50 @@ export class CoursePage {
   bindQuizOptions(container) {
     container.querySelectorAll('.quiz-opt-btn:not(:disabled)').forEach(btn => {
       btn.addEventListener('click', () => {
+        const prevScroll = window.scrollY;
         const qid = btn.getAttribute('data-qid');
         const optIdx = parseInt(btn.getAttribute('data-idx'), 10);
         this.answeredMap[qid] = optIdx;
         this.saveAnswers();
 
         this.renderSidebar();
+        this.renderMobilePills();
         this.renderContent();
         this.updateGlobalExamBadge();
+        requestAnimationFrame(() => window.scrollTo(0, prevScroll));
+      });
+    });
+
+    container.querySelectorAll('.btn-retry-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prevScroll = window.scrollY;
+        const qid = btn.getAttribute('data-qid');
+        delete this.answeredMap[qid];
+        this.saveAnswers();
+
+        this.renderSidebar();
+        this.renderMobilePills();
+        this.renderContent();
+        this.updateGlobalExamBadge();
+        requestAnimationFrame(() => window.scrollTo(0, prevScroll));
+      });
+    });
+
+    container.querySelectorAll('.btn-goto-module').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modKey = btn.getAttribute('data-mod-key');
+        if (!modKey) return;
+        this.activeFilter = modKey;
+        this.renderSidebar();
+        this.renderMobilePills();
+        this.renderContent();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
     container.querySelectorAll('.btn-reset-module-quiz').forEach(btn => {
       btn.addEventListener('click', () => {
+        const prevScroll = window.scrollY;
         const modId = parseInt(btn.getAttribute('data-mod'), 10);
         const qm = COURSE_QUIZZES.find(q => q.moduleNumber === modId);
         if (!qm) return;
@@ -563,8 +749,10 @@ export class CoursePage {
         });
         this.saveAnswers();
         this.renderSidebar();
+        this.renderMobilePills();
         this.renderContent();
         this.updateGlobalExamBadge();
+        requestAnimationFrame(() => window.scrollTo(0, prevScroll));
       });
     });
   }

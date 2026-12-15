@@ -1568,5 +1568,1546 @@
         "local_filename": "figure-805.jpg"
       }
     ]
+  },
+  {
+    "description": "Repaso del método de los doceavos para estimar la altura de marea y relacionarla con la maniobra de fondeo.",
+    "eyebrow": "Capítulo 1 · 1 página",
+    "index": 35,
+    "module_number": 7,
+    "module_title": "Fondeo",
+    "pages": [
+      {
+        "book_page": "Página 35 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-900.jpg",
+            "local_filename": "figure-900.jpg",
+            "caption": "Ilustración de estudio sobre Método para calcular la altura de marea"
+          }
+        ],
+        "text": "El material retoma el MÉTODO DE LOS DOCEAVOS para estimar cómo varía la altura de marea entre una pleamar y una bajamar. La DURACIÓN DE LA MAREA se divide en seis intervalos iguales y la AMPLITUD se divide en doce partes.\n\nLa variación se reparte con la secuencia 1/12, 2/12, 3/12, 3/12, 2/12 y 1/12 a lo largo de esos seis intervalos. El esquema muestra un ejemplo de marea bajante, relacionando horarios, alturas, duración y amplitud.\n\nEste cálculo resulta útil antes de una maniobra de fondeo porque permite estimar la altura de agua disponible en un momento determinado.",
+        "title": "Método para calcular la altura de marea"
+      }
+    ],
+    "questions": [],
+    "slug": "fondeo-metodo-doceavos",
+    "title": "Método de los doceavos y altura de marea",
+    "url": "https://www.bairesnavega.com/curso/fondeo-metodo-doceavos"
+  },
+  {
+    "description": "Relación entre plano de reducción, altura de marea, profundidad indicada en la carta y agua disponible bajo la embarcación.",
+    "eyebrow": "Capítulo 2 · 1 página",
+    "index": 36,
+    "module_number": 7,
+    "module_title": "Fondeo",
+    "pages": [
+      {
+        "book_page": "Página 36 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-901.jpg",
+            "local_filename": "figure-901.jpg",
+            "caption": "Ilustración de estudio sobre Profundidad, altura de marea y nivel del agua"
+          }
+        ],
+        "text": "El esquema de profundidades relaciona el NIVEL DEL AGUA, el fondo y el PLANO DE REDUCCIÓN de la carta.\n\nLa letra h representa la ALTURA DE MAREA: la distancia desde el plano de reducción de la carta hasta la superficie del agua. La profundidad indicada en la carta representa la distancia entre ese plano y el fondo del lugar.\n\nLa distancia real entre la superficie del agua y el fondo cambia con la marea. Por eso, antes de fondear, no alcanza con mirar solamente una profundidad de carta: también hay que considerar la altura de marea del momento.\n\nEl dibujo contempla además el caso de un fondo elevado respecto del plano de reducción, para mostrar cómo cambia la distancia disponible hasta la superficie.",
+        "title": "Profundidad, altura de marea y nivel del agua"
+      }
+    ],
+    "questions": [],
+    "slug": "fondeo-profundidades",
+    "title": "Esquema de profundidades",
+    "url": "https://www.bairesnavega.com/curso/fondeo-profundidades"
+  },
+  {
+    "description": "Preparación, largado del ancla y cabo, comprobación de que hizo cabeza, control del garreo y adaptación a las condiciones.",
+    "eyebrow": "Capítulo 3 · 1 página",
+    "index": 37,
+    "module_number": 7,
+    "module_title": "Fondeo",
+    "pages": [
+      {
+        "book_page": "Página 37 de 81",
+        "figures": [],
+        "text": "La maniobra de FONDEO puede parecer sencilla, pero exige considerar el lugar y las condiciones en las que se realiza. La primera consideración es la PROFUNDIDAD del lugar elegido y si puede variar significativamente por efecto de las mareas o del viento.\n\nSiempre debemos fondear PROA AL VIENTO, con la vela de proa arriada o enrollada y la maniobra preparada. El ancla debe bajarse PROLIJAMENTE hasta sentir que tocó fondo. A partir de allí se comienza a largar la línea de fondeo.\n\nSegún el material, si las condiciones meteorológicas son benignas y la línea tiene 2 o 3 metros de cadena y luego cabo, se larga una longitud de cabo de entre 3 y 5 veces la profundidad observada al bajar el ancla.\n\nCon el cabo en la mano verificamos que el fondeo HIZO CABEZA, es decir, que quedó firme, y luego lo amarramos a la cornamusa. Durante la permanencia fondeados debemos controlar si GARREAMOS tomando una referencia fija, de ser posible sobre la costa.\n\nEl barco fondeado presenta al viento, a la corriente o a una combinación de ambos y puede ir rotando. Por eso hay que prever que no existan costas, bajos fondos u otros barcos dentro de su posible recorrido.\n\nSi las condiciones empeoran, con aumento del viento o de la altura de las olas, debemos FILAR más cabo. El mayor largo ayuda a evitar que el cabeceo, el viento sobre el casco o la arboladura hagan soltar el fondeo.",
+        "title": "Preparación y ejecución del fondeo"
+      }
+    ],
+    "questions": [],
+    "slug": "fondeo-maniobra",
+    "title": "Maniobra de fondeo",
+    "url": "https://www.bairesnavega.com/curso/fondeo-maniobra"
+  },
+  {
+    "description": "Catenaria, control del barco fondeado y función del boyarín u orinque.",
+    "eyebrow": "Capítulo 4 · 1 página",
+    "index": 38,
+    "module_number": 7,
+    "module_title": "Fondeo",
+    "pages": [
+      {
+        "book_page": "Página 38 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-902.jpg",
+            "local_filename": "figure-902.jpg",
+            "caption": "Barco fondeado, catenaria y orinque"
+          }
+        ],
+        "text": "Una buena maniobra de fondeo puede ser determinante para la seguridad. El esquema muestra un velero fondeado con una CATENARIA adecuada en la línea de fondeo.\n\nTambién aparece el BOYARÍN u ORINQUE. Este elemento sirve para marcar la posición del fondeo a los demás y, si el ancla queda atascada en el fondo por una piedra, un tronco u otro obstáculo, permite tirar en el sentido opuesto para intentar liberarla.\n\nEl dibujo señala además la LUZ BLANCA FIJA VISIBLE EN 360° del barco fondeado y permite observar la relación entre la profundidad, la longitud de la línea y la posición del ancla.",
+        "title": "Control del barco fondeado"
+      }
+    ],
+    "questions": [],
+    "slug": "fondeo-barco-fondeado",
+    "title": "Barco fondeado, catenaria y orinque",
+    "url": "https://www.bairesnavega.com/curso/fondeo-barco-fondeado"
+  },
+  {
+    "description": "Tipos de anclas, fondos, fondeo de labor y de respeto y dimensionamiento del equipo.",
+    "eyebrow": "Capítulo 5 · 1 página",
+    "index": 39,
+    "module_number": 7,
+    "module_title": "Fondeo",
+    "pages": [
+      {
+        "book_page": "Página 39 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-903.jpg",
+            "local_filename": "figure-903.jpg",
+            "caption": "Ilustración de estudio sobre Tipos de anclas y equipo de fondeo"
+          }
+        ],
+        "text": "El tamaño y el modelo del ANCLA dependen del fondo y de las características del barco. El material señala que en el Río de la Plata, la costa argentina y el Delta predominan fondos de fango, mientras que en sectores de la costa de Uruguay puede haber piedra; por eso, en condiciones exigentes, no necesariamente sirven los mismos modelos de ancla.\n\nSiempre debe haber DOS FONDEOS a bordo: uno de LABOR, más liviano y destinado a situaciones benignas, y otro de RESPETO para situaciones más severas. El material lo resume con el refrán: “Quien tiene dos, tiene una y el que tiene una no tiene ninguna”.\n\nEl tamaño del ancla depende del desplazamiento del barco, al igual que la mena del cabo, la longitud de la cadena y la longitud del cabo.\n\nEl esquema reúne distintos modelos de ancla y algunas de sus partes. Entre los modelos ilustrados aparecen el ANCLA DE CEPO, el ANCLA DE ARADO CQR, BRUCE, DELTA, REZÓN y DANFORTH.",
+        "title": "Tipos de anclas y equipo de fondeo"
+      }
+    ],
+    "questions": [
+      {
+        "id": "fon-1",
+        "prompt": "Observá el esquema del método de los doceavos. ¿Qué secuencia reparte la amplitud durante los seis intervalos de tiempo?",
+        "options": [
+          "1-2-3-3-2-1",
+          "1-1-2-2-3-3",
+          "3-3-2-2-1-1",
+          "2-2-2-2-2-2"
+        ],
+        "figure": "figure-900.jpg",
+        "local_filename": "figure-900.jpg"
+      },
+      {
+        "id": "fon-2",
+        "prompt": "Observá el esquema de profundidades. ¿Qué representa la letra h?",
+        "options": [
+          "El calado del barco",
+          "La altura de marea desde el plano de reducción hasta la superficie",
+          "La eslora del barco",
+          "La longitud de la cadena"
+        ],
+        "figure": "figure-901.jpg",
+        "local_filename": "figure-901.jpg"
+      },
+      {
+        "id": "fon-3",
+        "prompt": "¿Cuál es la primera consideración que destaca el material al elegir un lugar para fondear?",
+        "options": [
+          "El color del casco",
+          "La profundidad y si puede variar por mareas o viento",
+          "La cantidad de velas",
+          "La velocidad máxima del barco"
+        ],
+        "figure": null
+      },
+      {
+        "id": "fon-4",
+        "prompt": "¿Cómo indica el material que debe orientarse el barco al comenzar la maniobra de fondeo?",
+        "options": [
+          "Popa al viento",
+          "Través al viento",
+          "Proa al viento",
+          "No importa la orientación"
+        ],
+        "figure": null
+      },
+      {
+        "id": "fon-5",
+        "prompt": "En condiciones benignas, con 2 o 3 metros de cadena y luego cabo, ¿cuánto cabo indica el material que debe largarse?",
+        "options": [
+          "Una vez la profundidad",
+          "Entre 3 y 5 veces la profundidad observada",
+          "Siempre 50 metros",
+          "Diez veces la eslora"
+        ],
+        "figure": null
+      },
+      {
+        "id": "fon-6",
+        "prompt": "¿Qué significa que el fondeo “hizo cabeza”?",
+        "options": [
+          "Que el barco empezó a navegar",
+          "Que el ancla quedó firme",
+          "Que el cabo se cortó",
+          "Que el ancla volvió a bordo"
+        ],
+        "figure": null
+      },
+      {
+        "id": "fon-7",
+        "prompt": "¿Cómo recomienda el material controlar si el barco está garreando?",
+        "options": [
+          "Mirando solamente la brújula",
+          "Tomando una referencia fija, de ser posible sobre la costa",
+          "Contando las olas",
+          "Apagando todas las luces"
+        ],
+        "figure": null
+      },
+      {
+        "id": "fon-8",
+        "prompt": "Si aumentan el viento o las olas mientras estamos fondeados, ¿qué acción indica el material?",
+        "options": [
+          "Cazar más el cabo",
+          "Filar más cabo",
+          "Levantar inmediatamente el palo",
+          "Acortar la cadena a la mitad"
+        ],
+        "figure": null
+      },
+      {
+        "id": "fon-9",
+        "prompt": "Observá el esquema del barco fondeado. ¿Para qué sirve el boyarín u orinque según el material?",
+        "options": [
+          "Para medir la velocidad",
+          "Para marcar el fondeo y ayudar a liberar el ancla si queda atascada",
+          "Para izar la vela mayor",
+          "Para sustituir la cadena"
+        ],
+        "figure": "figure-902.jpg",
+        "local_filename": "figure-902.jpg"
+      },
+      {
+        "id": "fon-10",
+        "prompt": "Observá la lámina de anclas. ¿Qué dos fondeos indica el material que conviene llevar siempre a bordo?",
+        "options": [
+          "Uno de proa y uno de popa",
+          "Uno de labor y uno de respeto",
+          "Dos idénticos y livianos",
+          "Uno rojo y uno verde"
+        ],
+        "figure": null
+      }
+    ],
+    "slug": "fondeo-anclas",
+    "title": "Anclas y elección del fondeo",
+    "url": "https://www.bairesnavega.com/curso/fondeo-anclas"
+  },
+  {
+    "description": "Conceptos básicos de meteorología, centros de presión, viento, temperatura y relación entre Tierra, atmósfera y Sol.",
+    "eyebrow": "Capítulo 1 · 1 página",
+    "index": 40,
+    "module_number": 8,
+    "module_title": "Meteorología",
+    "pages": [
+      {
+        "book_page": "Página 40 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1000.jpg",
+            "local_filename": "figure-1000.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "La meteorología es un aspecto muy importante en la práctica de la náutica. Sobre todo por los vientos, las mareas meteorológicas, nieblas y neblinas.\n\nEs una condición necesaria del buen marino comprender las señales que la naturaleza nos da para poder prever nuestras acciones y maniobras.\n\nLa meteorología es una ciencia y, por lo tanto, nosotros trataremos de explicar algunas nociones de una manera superficial.\n\nUna frase que no pertenece, pero me parece bastante elocuente, dice: “Se podría decir que nuestra vida transcurre alrededor de remolinos de aire”. O.W.\n\nDebemos considerar a la atmósfera como una sucesión de remolinos desarrollados en forma vertical que son partes fundamentales de los sistemas meteorológicos que son los centros de ALTA PRESIÓN y BAJA PRESIÓN.\n\nEstos, en el hemisferio sur, por efecto de la fuerza de Coriolis: los de ALTA PRESIÓN giran en sentido antihorario y los de BAJA PRESIÓN giran en sentido horario.\n\nEl aire se desplaza desde los centros de ALTA (ventiladores) hacia los de BAJA (aspiradoras).\n\nCuando predominan los vientos de un centro de ALTA PRESIÓN tenemos buen tiempo y, si provienen de un centro de BAJA PRESIÓN, tenemos mal tiempo.\n\nA este movimiento horizontal del aire lo llamamos viento.\n\nEstos sistemas se desplazan, en nuestras latitudes, por vientos en altura que soplan de OESTE a ESTE y se denominan los OESTES PERMANENTES (prevailing westerlies).\n\nEstos fenómenos se producen por la combinación de tres factores: TEMPERATURA - PRESIÓN - HUMEDAD.\n\nTEMPERATURA\n\nLa radiación solar produce el calentamiento del planeta (tierra y agua). EL SOL NO CALIENTA EL AIRE. Su ausencia significa descenso de temperatura (FRÍO, el cual no existe, es la ausencia de calor).\n\nEsta temperatura calienta tanto la tierra como el agua.\n\nLa latitud condiciona esos valores. La altura también (disminuye -6,5 grados C/km), o el desplazamiento de masas de aire, sean frías o calientes.\n\nCuando aparecen nubes se interponen entre el sol y el planeta, mitigando su efecto. También evitan que el calor acumulado en la tierra se disipe y, por lo tanto, ese calor queda entre el planeta y las nubes.\n\nLa temperatura se mide con el TERMÓMETRO.",
+        "title": "Meteorología, atmósfera y temperatura"
+      }
+    ],
+    "questions": [],
+    "slug": "meteorologia-atmosfera-temperatura",
+    "title": "Meteorología, atmósfera y temperatura",
+    "url": "https://www.bairesnavega.com/curso/meteorologia-atmosfera-temperatura"
+  },
+  {
+    "description": "Presión atmosférica, centros ciclónicos y anticiclónicos, isobaras, gradiente bárico y lectura básica de símbolos meteorológicos.",
+    "eyebrow": "Capítulo 2 · 1 página",
+    "index": 41,
+    "module_number": 8,
+    "module_title": "Meteorología",
+    "pages": [
+      {
+        "book_page": "Página 41 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1001.jpg",
+            "local_filename": "figure-1001.jpg",
+            "caption": "Ilustración de estudio sobre Presión, centros e isobaras"
+          }
+        ],
+        "text": "PRESIÓN\n\nLa atmósfera no se disipa en el espacio porque su masa está atraída por la gravedad de la Tierra. Por lo tanto, tiene su peso y lo ejerce sobre la superficie del planeta.\n\nSe mide en HECTOPASCALES y su valor normal al nivel del mar depende de la latitud. En nuestra región el valor es de 1013 hPa.\n\nEl aire caliente es más liviano y, a medida que se eleva, se enfría y se vuelve más pesado y desciende.\n\nLos ascendentes generan CENTROS DE BAJA PRESIÓN y los otros, CENTROS DE ALTA PRESIÓN.\n\nLos de baja se llaman CENTROS CICLÓNICOS y los de alta, CENTROS ANTICICLÓNICOS.\n\nEn las cartas meteorológicas los puntos de igual presión se unen por líneas llamadas ISOBARAS. Cuando están muy juntas se dice que hay un FUERTE GRADIENTE BÁRICO y, si están más separadas, hay un DÉBIL GRADIENTE BÁRICO. Cuanto más juntas están, hay más viento; separadas, menos.\n\nLa presión se mide con el BARÓMETRO.\n\nCUADRO DE SÍMBOLOS METEOROLÓGICOS",
+        "title": "Presión, centros e isobaras"
+      }
+    ],
+    "questions": [],
+    "slug": "meteorologia-presion-isobaras",
+    "title": "Presión, centros e isobaras",
+    "url": "https://www.bairesnavega.com/curso/meteorologia-presion-isobaras"
+  },
+  {
+    "description": "Símbolos de velocidad del viento, humedad absoluta y relativa, saturación y condensación convectiva.",
+    "eyebrow": "Capítulo 3 · 1 página",
+    "index": 42,
+    "module_number": 8,
+    "module_title": "Meteorología",
+    "pages": [
+      {
+        "book_page": "Página 42 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1002.jpg",
+            "local_filename": "figure-1002.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "SÍMBOLOS INDICADORES DE LA VELOCIDAD DEL VIENTO\n\nHUMEDAD\n\nEl aire seco no contiene agua. Se dice que el aire está saturado cuando no puede absorber más agua.\n\nHUMEDAD ABSOLUTA: cantidad de vapor de agua por metro cúbico del aire en ese momento.\n\nHUMEDAD RELATIVA: relación porcentual entre la cantidad de vapor de agua que contiene en ese momento y la que podría absorber (a la misma temperatura).\n\nEl aire caliente admite más vapor de agua que el frío. Este aire caliente, a medida que asciende, se enfría y condensa. Provoca las nubes, nieblas y neblinas, o precipita en forma de lluvia, nieve o granizo.\n\nEl aire se puede saturar por aumento del vapor de agua o enfriamiento.\n\nSi la condensación se produce por su elevación y enfriamiento, se satura y precipita.\n\nEsta es una CONDENSACIÓN CONVECTIVA.",
+        "title": "Velocidad del viento y humedad"
+      }
+    ],
+    "questions": [],
+    "slug": "meteorologia-viento-humedad",
+    "title": "Velocidad del viento y humedad",
+    "url": "https://www.bairesnavega.com/curso/meteorologia-viento-humedad"
+  },
+  {
+    "description": "Condensación frontal, frente ocluido, niebla, neblina, visibilidad e higrómetro.",
+    "eyebrow": "Capítulo 4 · 1 página",
+    "index": 43,
+    "module_number": 8,
+    "module_title": "Meteorología",
+    "pages": [
+      {
+        "book_page": "Página 43 de 81",
+        "figures": [],
+        "text": "Se llama CONDENSACIÓN FRONTAL cuando un frente frío se interpone a un frente o masa de aire caliente. Esto provoca un fuerte descenso de temperatura y, por lo tanto, precipita.\n\nCuando una masa de aire caliente puja con una masa de aire frío en iguales condiciones se llama FRENTE OCLUIDO.\n\nNIEBLA Y NEBLINA\n\nEstas no son más que una nube baja (nivel del suelo). Entorpecen la visibilidad.\n\nNIEBLA: visibilidad menor a 1 km -puede ser menos-.\n\nNEBLINA: visibilidad menor a 10 km -puede ser menos-.\n\nLa humedad se mide con el HIGRÓMETRO.",
+        "title": "Condensación, niebla y neblina"
+      }
+    ],
+    "questions": [],
+    "slug": "meteorologia-condensacion-niebla",
+    "title": "Condensación, niebla y neblina",
+    "url": "https://www.bairesnavega.com/curso/meteorologia-condensacion-niebla"
+  },
+  {
+    "description": "Sudestada, pampero, noroeste, nortazo, terrales y virazón en el Río de la Plata.",
+    "eyebrow": "Capítulo 5 · 1 página",
+    "index": 44,
+    "module_number": 8,
+    "module_title": "Meteorología",
+    "pages": [
+      {
+        "book_page": "Página 44 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1003.jpg",
+            "local_filename": "figure-1003.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "EL RÍO DE LA PLATA\n\nNosotros navegamos en un estuario que, además de tener fenómenos locales, también tenemos otros que provienen de sistemas más lejanos. Tenemos que aceptar que nos movemos en un lugar de características bastante impredecibles.\n\nLa meteorología está siendo muy difundida y, por lo tanto, hoy hay fácil acceso a pronósticos, lo que ayuda mucho para decidir salidas, maniobras y prevenciones.\n\nSUDESTADAS\n\nFenómeno producido por la posición de centros de baja y alta en la desembocadura del Río de la Plata, provocando una fuerte marejada e intensos vientos que producen aumentos del nivel del río y dura entre 3 y 5 días. No es explosiva, empieza con vientos relativamente leves y van aumentando con las horas.\n\nPAMPERO\n\nEs la irrupción violenta de un frente frío proveniente del sudoeste que se presenta con nubes muy oscuras y una nube muy característica a nivel del río que nosotros llamamos “cigarro” y está cargada de agua y tierra.\n\nLas primeras ráfagas son violentas y producen un brusco descenso de temperatura. Dura entre 2 y 5 horas, con disminución de la intensidad del viento.\n\nGeneralmente se produce después de un persistente viento norte, el cual se para por un momento y, luego de esa corta calma, entra el pampero. Tener en cuenta que el viento se acelera cuando sopla sobre el agua, por lo tanto es más peligroso en la costa uruguaya, no sólo por el aumento de la velocidad del viento sino por tener la costa a sotavento.\n\nNOROESTE\n\nParecido al pampero pero no forma la nube “cigarro”. Las nubes son muy oscuras y luego empiezan las fuertes ráfagas y la lluvia. También es precedido por una tensa calma.\n\nNORTE DURO (nortazo)\n\nEste es un viento que sopla con fuerza durante 2 o 5 días. Provoca grandes bajantes.\n\nVIRAZÓN Y TERRALES\n\nLa tierra se enfría más rápido que el agua. El aire frío y pesado se dirige hacia el más cálido del agua, sobre todo en la costa uruguaya donde lo hace desde el norte. Este fenómeno dura hasta el mediodía, cuando las temperaturas se equiparan. Puede producirse la famosa calma del mediodía en el Río de la Plata. Vientos entre 10 a 20 nudos.\n\nDurante la tarde/noche, sobre todo en verano, cuando la tierra se calienta el aire se eleva y el viento del agua ocupa su lugar. Esto provoca la virazón con vientos que pueden ir desde los 10 a 25 nudos.",
+        "title": "Fenómenos del Río de la Plata"
+      }
+    ],
+    "questions": [],
+    "slug": "meteorologia-rio-plata",
+    "title": "Fenómenos del Río de la Plata",
+    "url": "https://www.bairesnavega.com/curso/meteorologia-rio-plata"
+  },
+  {
+    "description": "Características estacionales, nubes, cambios de presión y escala Beaufort.",
+    "eyebrow": "Capítulo 6 · 1 página",
+    "index": 45,
+    "module_number": 8,
+    "module_title": "Meteorología",
+    "pages": [
+      {
+        "book_page": "Página 45 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1004.jpg",
+            "local_filename": "figure-1004.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "Durante el año, las distintas estaciones tienen sus características.\n\nVERANO: calmas, vientos moderados variables, algunos pamperos y pocas sudestadas.\n\nOTOÑO: vientos suaves, tiempo estable, vientos variables.\n\nINVIERNO: pocas calmas, vientos regulares y direcciones variables.\n\nPRIMAVERA: tiempo más violento, norestes y sudestes fuertes.\n\nNubes: lenguaje muy importante de aprender.\n\nLos cambios bruscos de la presión anuncian mal tiempo. (1 hPa/hora).\n\nESCALA BEAUFORT",
+        "title": "Estaciones, nubes y escala Beaufort"
+      }
+    ],
+    "questions": [
+      {
+        "id": "met-1",
+        "prompt": "Según el material, ¿en qué sentido giran los centros de alta presión en el hemisferio sur?",
+        "options": [
+          "Horario",
+          "Antihorario",
+          "No giran",
+          "Cambian de sentido cada seis horas"
+        ],
+        "figure": null
+      },
+      {
+        "id": "met-2",
+        "prompt": "¿Desde dónde hacia dónde se desplaza el aire según el material?",
+        "options": [
+          "Desde los centros de baja hacia los de alta",
+          "Desde los centros de alta hacia los de baja",
+          "Solo de oeste a este en superficie",
+          "Solo desde el mar hacia la costa"
+        ],
+        "figure": null
+      },
+      {
+        "id": "met-3",
+        "prompt": "¿Con qué instrumento se mide la presión atmosférica?",
+        "options": [
+          "Termómetro",
+          "Higrómetro",
+          "Barómetro",
+          "Anemómetro"
+        ],
+        "figure": null
+      },
+      {
+        "id": "met-4",
+        "prompt": "¿Qué indica el material cuando las isobaras aparecen muy juntas?",
+        "options": [
+          "Débil gradiente bárico y menos viento",
+          "Fuerte gradiente bárico y más viento",
+          "Ausencia de presión",
+          "Mayor humedad relativa sin cambio de viento"
+        ],
+        "figure": null
+      },
+      {
+        "id": "met-5",
+        "prompt": "Observá el cuadro de símbolos meteorológicos. ¿Qué representa la línea azul con triángulos?",
+        "options": [
+          "Frente frío",
+          "Frente cálido",
+          "Frente estacionario",
+          "Frente ocluido"
+        ],
+        "figure": "figure-1001.jpg",
+        "local_filename": "figure-1001.jpg"
+      },
+      {
+        "id": "met-6",
+        "prompt": "Observá los símbolos de velocidad del viento. ¿Qué valor representa una bandera triangular sola?",
+        "options": [
+          "25 nudos",
+          "35 nudos",
+          "50 nudos",
+          "75 nudos"
+        ],
+        "figure": "figure-1002.jpg",
+        "local_filename": "figure-1002.jpg"
+      },
+      {
+        "id": "met-7",
+        "prompt": "¿Qué es la humedad relativa?",
+        "options": [
+          "La cantidad de agua líquida acumulada en cubierta",
+          "La relación porcentual entre el vapor de agua presente y el que el aire podría absorber a la misma temperatura",
+          "La presión ejercida por las nubes",
+          "La temperatura a la que comienza el viento"
+        ],
+        "figure": null
+      },
+      {
+        "id": "met-8",
+        "prompt": "¿Qué visibilidad utiliza el material para definir NIEBLA?",
+        "options": [
+          "Menor a 1 km",
+          "Menor a 10 km",
+          "Mayor a 10 km",
+          "Exactamente 5 km"
+        ],
+        "figure": null
+      },
+      {
+        "id": "met-9",
+        "prompt": "¿Cómo describe el material al PAMPERO?",
+        "options": [
+          "Como un viento suave del este que dura varios días",
+          "Como la irrupción violenta de un frente frío proveniente del sudoeste",
+          "Como una brisa térmica de la tarde",
+          "Como una niebla persistente sin viento"
+        ],
+        "figure": null
+      },
+      {
+        "id": "met-10",
+        "prompt": "Observá la escala Beaufort del material. ¿Qué corresponde al número 8?",
+        "options": [
+          "Brisa moderada, 20 a 28 km/h",
+          "Viento fuerte, 50 a 61 km/h",
+          "Temporal, 62 a 74 km/h",
+          "Temporal duro, 89 a 102 km/h"
+        ],
+        "figure": "figure-1004.jpg",
+        "local_filename": "figure-1004.jpg"
+      }
+    ],
+    "slug": "meteorologia-estaciones-beaufort",
+    "title": "Estaciones, nubes y escala Beaufort",
+    "url": "https://www.bairesnavega.com/curso/meteorologia-estaciones-beaufort"
+  },
+  {
+    "description": "Condiciones generales del barco, casco, flotabilidad, estanqueidad, desagües, tomas de agua y control de vías de agua.",
+    "eyebrow": "Capítulo 1 · 1 página",
+    "index": 46,
+    "module_number": 9,
+    "module_title": "Barcos y RIPPA",
+    "pages": [
+      {
+        "book_page": "Página 46 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1100.jpg",
+            "local_filename": "figure-1100.jpg",
+            "caption": "Ilustración de estudio sobre Consideraciones generales sobre el estado de los barcos"
+          }
+        ],
+        "text": "Los barcos en los cuales vamos a navegar, sean nuestros o ajenos, deben estar en buenas condiciones.\n\nPor lo general, los barcos se rompen en las amarras y casi siempre por no usarse. El barco que navega con frecuencia está mejor mantenido.\n\nEl siguiente es un listado de ítems a los cuales debemos prestar especial atención.\n\nCASCO\n\nHay condiciones imprescindibles que un casco debe cumplir:\n\nFLOTABILIDAD\n\nESTANQUEIDAD\n\nFORTALEZA\n\nPROPULSIÓN Y GOBIERNO\n\nFLOTABILIDAD\n\nLa flotabilidad se puede manifestar en forma evidente cuando lo observamos en la amarra. La línea de flotación es un testigo muy fiel. Nos puede indicar si el barco se encuentra aproado (proa hundida), apopado (popa hundida) o de manera pareja. También nos puede indicar si está escorado hacia alguna de las bandas. Esto puede deberse a distintas causas. Lo importante es que el barco flote correctamente.\n\nESTANQUEIDAD\n\nEsta condición es fundamental para evitar vías de agua, lo que puede provocar graves inconvenientes.\n\nEs común que algunos barcos, dependiendo del material en que fueron construidos, puedan estar secos en la amarra, pero al empezar a navegar y someterse a ciertos esfuerzos, el barco empiece a “hacer agua”.\n\nEn los barcos con quillote abulonado al casco, es importante revisar el estado de los mismos y poner atención en aquellos que presenten óxido u otra anomalía.\n\nEl barco debe ser hermético, condición difícil de lograr, y muchas vías de agua se producen por patologías en la cubierta (bulones pasantes, cierre de tambuchos, landas, fogonadura u otras). Si bien la cantidad de agua es manejable, puede ser muy incómoda para la habitabilidad.\n\nEl tema de los desagües y tomas de agua, las cuales están generalmente bajo la línea de flotación. Por lo tanto, una vía de agua en alguna de ellas puede ser muy peligrosa. Las viejas válvulas tipo esclusas de bronce deberían ser reemplazadas por las de cuarto de vuelta (cierre y apertura muy rápida).\n\nEn mi opinión personal, no debe navegar con las esclusas abiertas. Abrirlas sólo cuando sea necesario. Las mangueras de conexión también deben ser controladas.\n\nTIPO DE VÁLVULA A UTILIZAR\n\nSi el barco tuviese motor interno, hay que revisar la prensa estopa del eje de la hélice, la entrada de agua para refrigeración y, según el modelo, el escape del mismo.",
+        "title": "Consideraciones generales sobre el estado de los barcos"
+      }
+    ],
+    "questions": [],
+    "slug": "barcos-rippa-estado-casco",
+    "title": "Estado general del barco, flotabilidad y estanqueidad",
+    "url": "https://www.bairesnavega.com/curso/barcos-rippa-estado-casco"
+  },
+  {
+    "description": "Fortaleza del casco, aparejo, maniobra, propulsión, gobierno, timón y elementos estructurales.",
+    "eyebrow": "Capítulo 2 · 5 páginas",
+    "index": 47,
+    "module_number": 9,
+    "module_title": "Barcos y RIPPA",
+    "pages": [
+      {
+        "book_page": "Página 47 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1101.jpg",
+            "local_filename": "figure-1101.jpg",
+            "caption": "Ilustración de estudio sobre Fortaleza, aparejo, maniobra, propulsión y gobierno"
+          }
+        ],
+        "text": "FORTALEZA\n\nEn los cascos de los barcos de madera hay muchas piezas a revisar. Tracas, cuadernas, planeros, varengas, quilla y sobrequilla, entre otras. Si el casco es de plástico, lo más común son los mamparos, los cuales rigidizan transversalmente el casco. En algunos casos, si el barco tuvo agua durante un tiempo, pueden estar en mal estado, sobre todo en su parte inferior; por lo tanto, deben ser reparados. Dependiendo del modelo de barco, habría que chequear toda pieza que tenga un compromiso estructural.\n\nUna revisión fundamental es el aparejo. Tengamos en cuenta que todo el conjunto de cables (stays y obenques) termina en un herraje, el cual se fija a la cubierta y al palo por medio de un perno y su correspondiente chaveta. Por lo tanto, una revisión es fundamental desde el tope hasta la carlinga y verificar el estado de estas piezas y encintar el herraje para impedir que estas chavetas y pernos se salgan debido al movimiento del mismo o al enganche con algún cabo. ESTO PASA.\n\nLa maniobra debe verificarse, probando que todo corra por los desvíos y pastecas. También probar el funcionamiento de stoppers y mordazas. El estado de los cabos también es importante, lo mismo su mena.\n\nPROPULSIÓN Y GOBIERNO\n\nVa de suyo que si tenemos motor, este debe ser revisado y tiene que ser confiable.\n\nCon respecto al gobierno, probar si la caña tiene juego (debe estar firme). Si es exterior, ver los anclajes y, si es interior, su mecha (tubo o barra metálica) que une la caña con la pala. Esta pasa a través de la cubierta así como del casco, por lo tanto hay herrajes que, así como permiten su movimiento, también deben ser herméticos.\n\nLas palas del timón deben tener su geometría completa y sin agua en su interior. Esta es una sintética descripción de lo que habría que revisar, pero en barco es más complejo que esto.\n\nTIMÓN EXTERNO",
+        "title": "Fortaleza, aparejo, maniobra, propulsión y gobierno"
+      },
+      {
+        "book_page": "Página 48 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1102.jpg",
+            "local_filename": "figure-1102.jpg",
+            "caption": "Ilustración de estudio sobre Mamparos transversales"
+          }
+        ],
+        "text": "MAMPAROS TRANSVERSALES",
+        "title": "Mamparos transversales"
+      },
+      {
+        "book_page": "Página 49 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1103.jpg",
+            "local_filename": "figure-1103.jpg",
+            "caption": "Ilustración de estudio sobre Esfuerzos del casco"
+          }
+        ],
+        "text": "ESFUERZOS DEL CASCO",
+        "title": "Esfuerzos del casco"
+      },
+      {
+        "book_page": "Página 50 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1104.jpg",
+            "local_filename": "figure-1104.jpg",
+            "caption": "Ilustración de estudio sobre Esfuerzos en landas / casco - carlinga"
+          }
+        ],
+        "text": "ESFUERZOS EN LANDAS / CASCO - CARLINGA",
+        "title": "Esfuerzos en landas / casco - carlinga"
+      },
+      {
+        "book_page": "Página 51 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1105.jpg",
+            "local_filename": "figure-1105.jpg",
+            "caption": "Ilustración de estudio sobre Fortaleza, aparejo, maniobra, propulsión y gobierno"
+          }
+        ],
+        "text": "",
+        "title": ""
+      }
+    ],
+    "questions": [],
+    "slug": "barcos-rippa-fortaleza-aparejo-gobierno",
+    "title": "Fortaleza, aparejo, maniobra, propulsión y gobierno",
+    "url": "https://www.bairesnavega.com/curso/barcos-rippa-fortaleza-aparejo-gobierno"
+  },
+  {
+    "description": "Reglas generales del RIPPA para evitar abordajes, velocidad de seguridad y obligaciones entre embarcaciones.",
+    "eyebrow": "Capítulo 3 · 1 página",
+    "index": 48,
+    "module_number": 9,
+    "module_title": "Barcos y RIPPA",
+    "pages": [
+      {
+        "book_page": "Página 52 de 81",
+        "figures": [],
+        "text": "EL REGLAMENTO INTERNACIONAL PARA PREVENIR LOS ABORDAJES (RIPPA) es el documento que regula la navegación de las embarcaciones y determina las reglas.\n\nEste reglamento determina que toda embarcación que se utilice para trasladar personas y/o mercaderías se considera un BUQUE, sin considerar su tamaño. Para el RIPPA una lancha es igual a un transatlántico.\n\nEl reglamento apela a una manera de timonear prudente y respetando las “buenas prácticas marineras”, por lo cual expresa que lo más importante es evitar el abordaje (colisión) aunque a uno lo asista la razón.\n\nLas maniobras deben realizarse anticipadamente y de forma tal que no dejen dudas sobre nuestra intención.\n\nCuando una embarcación debe dejar paso a otra evitará, de ser posible, cortarle la proa; de ser posible deberá hacerlo por popa.\n\nNavegando por canales angostos, las embarcaciones de menos de 20 metros de eslora lo harán, de ser posible, sobre su costado de ESTRIBOR. El centro del canal, generalmente de mayor profundidad, queda libre para embarcaciones mayores.\n\nVELOCIDAD DE SEGURIDAD es la que permite evitar el abordaje y realizar la maniobra necesaria (los barcos NO tienen freno).\n\nOBLIGACIONES ENTRE LAS EMBARCACIONES EN DISTINTA SITUACIÓN:\n\n1 / BUQUE SIN GOBIERNO\n\n2 / BUQUE DE MANIOBRA RESTRINGIDA\n\n3 / BUQUE DEDICADO A LA PESCA\n\n4 / BUQUE DE VELA\n\n5 / BUQUE DE PROPULSIÓN MECÁNICA.\n\nCuando un velero navega a motor, se lo considera como de PROPULSIÓN MECÁNICA, aunque además lleve una vela izada.",
+        "title": "Reglas para evitar abordajes"
+      }
+    ],
+    "questions": [],
+    "slug": "barcos-rippa-reglas-abordajes",
+    "title": "RIPPA: reglas para evitar abordajes",
+    "url": "https://www.bairesnavega.com/curso/barcos-rippa-reglas-abordajes"
+  },
+  {
+    "description": "Prioridades entre veleros, amuras, barlovento y sotavento, vuelta encontrada, alcance y cruce.",
+    "eyebrow": "Capítulo 4 · 3 páginas",
+    "index": 49,
+    "module_number": 9,
+    "module_title": "Barcos y RIPPA",
+    "pages": [
+      {
+        "book_page": "Página 53 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1106.jpg",
+            "local_filename": "figure-1106.jpg",
+            "caption": "Ilustración de estudio sobre Obligaciones entre embarcaciones y entre veleros"
+          }
+        ],
+        "text": "Los veleros NO tienen ante otras embarcaciones a motor ningún privilegio, sino la obligación de conservar su rumbo y velocidad.\n\nEn aguas abiertas, los de propulsión mecánica sí deben ceder el paso a los que van a vela y, cuando naveguen en canales angostos, podrían ser considerados como RESTRINGIDOS POR SU CALADO.\n\nEn los lugares de los ríos en que, debido a los recodos o angosturas, el acercamiento de las embarcaciones puede resultar peligroso, el que navegue CORRIENTE EN CONTRA deberá regular su marcha hasta que el otro haya terminado de franquear el paso.\n\nOBLIGACIONES ENTRE VELEROS",
+        "title": "Obligaciones entre embarcaciones y entre veleros"
+      },
+      {
+        "book_page": "Página 54 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1107.jpg",
+            "local_filename": "figure-1107.jpg",
+            "caption": "Ilustración de estudio sobre Amuras, barlovento y sotavento"
+          }
+        ],
+        "text": "El que navegue con amuras a ESTRIBOR (buenas) tiene prioridad sobre el que viene con amuras a BABOR (malas).\n\nBARLOVENTO - SOTAVENTO\n\nLas embarcaciones que navegan con idénticas amuras: tiene prioridad la que está a SOTAVENTO.",
+        "title": "Amuras, barlovento y sotavento"
+      },
+      {
+        "book_page": "Página 55 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1108.jpg",
+            "local_filename": "figure-1108.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "Cuando dos embarcaciones naveguen en VUELTA ENCONTRADA (enfrentados), cada embarcación debe CAER A ESTRIBOR.\n\nCuando una embarcación alcanza a otra debe mantenerse CLARO del alcanzado; este debe seguir su rumbo y velocidad.\n\nCuando existe un cruce, el que tenga al otro por su banda de estribor debe apartarse y evitar cortarle la proa.\n\nNuestro deporte exige una actitud cortés. Por lo tanto, nuestras conductas no deben ser prepotentes y, si debemos avisar que nos cedan el paso, gritaremos ¡AGUA!, en voz alta pero no de mal modo.\n\nNinguna regla de paso nos otorga derecho de embestir a otra embarcación. Es preferible apartarnos.\n\nLos navegantes debemos ser solidarios y ayudar a quien lo necesite.\n\nAdemás del RIPPA, Prefectura Naval publica el REGINAVE, que contiene normas complementarias. Ambas son de uso obligatorio a bordo.",
+        "title": "Vuelta encontrada, alcance y cruce"
+      }
+    ],
+    "questions": [],
+    "slug": "barcos-rippa-obligaciones-prioridades",
+    "title": "RIPPA: obligaciones y prioridades",
+    "url": "https://www.bairesnavega.com/curso/barcos-rippa-obligaciones-prioridades"
+  },
+  {
+    "description": "Cuidados, preparación de la tripulación y reducción del velamen cuando las condiciones meteorológicas desmejoran.",
+    "eyebrow": "Capítulo 5 · 1 página",
+    "index": 50,
+    "module_number": 9,
+    "module_title": "Barcos y RIPPA",
+    "pages": [
+      {
+        "book_page": "Página 56 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1109.jpg",
+            "local_filename": "figure-1109.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "Este es un tema amplio que tiene muchos ítems y opiniones. En esta entrega veremos lo que consideramos la primera parte.\n\n¿A qué llamamos mal tiempo? No hay una sola respuesta. Depende de los aspectos meteorológicos y también de las características de nuestro barco (tamaño, cualidades marineras y estado de conservación y mantenimiento) y la experiencia de la tripulación y tripulantes.\n\nEl viento es el fenómeno que más afecta a un velero y las olas que son consecuencia directa de él.\n\nExiste una frase: A MÁS VIENTO MENOS VELA. Puede resultar obvia pero no por eso menos cierta.\n\nLo primero que hay que hacer es que no hay que salir a navegar con mal tiempo o mal pronóstico. En estos tiempos la información meteorológica abunda, por lo cual tenemos información permanentemente y en tiempo real.\n\nLo segundo es si las condiciones meteorológicas desmejoran durante una travesía y no tenemos otra opción que enfrentarlas.\n\nPara esto es necesario tener aprendidas ciertas actitudes y maniobras.\n\nComo primera acción es el CUIDADO PERSONAL Y DE LA TRIPULACIÓN. Generalmente tenemos tiempo antes que se declare y, por lo tanto, debemos abrigarnos y ponernos trajes de agua, puesto que el viento nos enfría y las olas y posibles lluvias nos mojan.\n\nUn CHALECO SALVAVIDAS es importante (no el reglamentario que nos quita movilidad), tanto para el timonel como tripulación.\n\nEl ARNÉS DE SEGURIDAD es muy útil y necesario. Si tenemos LÍNEAS DE VIDA colocadas podremos desplazarnos con tranquilidad enganchados con el arnés.\n\nEL ORDEN INTERNO es muy importante. El barco se va a mover mucho y probablemente escore un poco más de lo habitual y todo lo que no está prolijamente guardado se caerá.\n\nUn tripulante deberá fijar la posición actual para poder tener referencia de posibles obstáculos, profundidades y distancias hacia las costas.\n\nLos elementos personales deben estar a mano (navaja, linterna y, de tener, el GPS).\n\nCuando pensamos que deberíamos “achicar” el velamen debemos hacerlo. Es mucho más fácil tomar un rizo que largarlo. Ni que hablar tomarlo con mucho viento.\n\nSi la vela de proa es cambiable debe arriarse y reemplazarla por una más chica. Si tenemos enrollador, achicarla.\n\nAchicar las velas, tanto con los rizos en la mayor como en la vela de proa, permite disminuir el esfuerzo sobre el aparejo y en las propias velas. También bajamos el centro vélico y disminuimos el momento escorante.",
+        "title": "Navegación con mal tiempo"
+      }
+    ],
+    "questions": [
+      {
+        "id": "br-1",
+        "prompt": "1¿Qué condición indica el material como imprescindible para el casco?",
+        "options": [
+          "Que tenga pintura nueva",
+          "Flotabilidad, estanqueidad, fortaleza, propulsión y gobierno",
+          "Que sea de madera",
+          "Que tenga motor interno"
+        ],
+        "figure": null
+      },
+      {
+        "id": "br-2",
+        "prompt": "2¿Qué recomienda el material respecto de las viejas válvulas tipo esclusa de bronce?",
+        "options": [
+          "Dejarlas siempre abiertas",
+          "Reemplazarlas por válvulas de cuarto de vuelta",
+          "Quitarlas sin reemplazo",
+          "Usarlas sólo con el motor apagado"
+        ],
+        "figure": null
+      },
+      {
+        "id": "br-3",
+        "prompt": "3¿Qué debe revisarse en el aparejo desde el tope hasta la carlinga?",
+        "options": [
+          "Sólo las velas",
+          "El estado de los herrajes, pernos y chavetas",
+          "Únicamente la botavara",
+          "Sólo el color de los cabos"
+        ],
+        "figure": null
+      },
+      {
+        "id": "br-4",
+        "prompt": "4Según el RIPPA, ¿qué es lo más importante aunque a uno lo asista la razón?",
+        "options": [
+          "Mantener siempre la velocidad",
+          "Evitar el abordaje",
+          "Pasar siempre por proa",
+          "Navegar por el centro del canal"
+        ],
+        "figure": null
+      },
+      {
+        "id": "br-5",
+        "prompt": "5Cuando un velero navega a motor, ¿cómo se lo considera?",
+        "options": [
+          "Como buque de vela",
+          "Como buque de propulsión mecánica",
+          "Como buque sin gobierno",
+          "Como buque dedicado a la pesca"
+        ],
+        "figure": null
+      },
+      {
+        "id": "br-6",
+        "prompt": "6Entre dos veleros con amuras distintas, ¿cuál tiene prioridad según el material?",
+        "options": [
+          "El que navega con amuras a babor",
+          "El que navega con amuras a estribor",
+          "El que está a barlovento",
+          "El de menor eslora"
+        ],
+        "figure": "figure-1106.jpg",
+        "local_filename": "figure-1106.jpg"
+      },
+      {
+        "id": "br-7",
+        "prompt": "7Si dos veleros navegan con idénticas amuras, ¿cuál tiene prioridad?",
+        "options": [
+          "El de barlovento",
+          "El de sotavento",
+          "El de mayor eslora",
+          "El que navega más rápido"
+        ],
+        "figure": "figure-1107.jpg",
+        "local_filename": "figure-1107.jpg"
+      },
+      {
+        "id": "br-8",
+        "prompt": "8En una vuelta encontrada, ¿hacia qué banda debe caer cada embarcación?",
+        "options": [
+          "A babor",
+          "A estribor",
+          "A sotavento",
+          "No debe modificar el rumbo"
+        ],
+        "figure": "figure-1108.jpg",
+        "local_filename": "figure-1108.jpg"
+      },
+      {
+        "id": "br-9",
+        "prompt": "9¿Qué frase resume la relación entre viento y cantidad de vela en navegación con mal tiempo?",
+        "options": [
+          "A más viento, más vela",
+          "A más viento, menos vela",
+          "A menos viento, menos vela",
+          "El viento no modifica la cantidad de vela"
+        ],
+        "figure": null
+      },
+      {
+        "id": "br-10",
+        "prompt": "10¿Qué efecto busca achicar el velamen además de reducir esfuerzos sobre el aparejo y las velas?",
+        "options": [
+          "Subir el centro vélico",
+          "Bajar el centro vélico y disminuir el momento escorante",
+          "Aumentar el calado",
+          "Aumentar la velocidad del motor"
+        ],
+        "figure": "figure-1109.jpg",
+        "local_filename": "figure-1109.jpg"
+      }
+    ],
+    "slug": "barcos-rippa-mal-tiempo",
+    "title": "Navegación con mal tiempo",
+    "url": "https://www.bairesnavega.com/curso/barcos-rippa-mal-tiempo"
+  },
+  {
+    "description": "Preparación del barco y la tripulación, reducción del velamen, uso del motor, navegación a barlovento o sotavento y maniobra de ponerse a la capa.",
+    "eyebrow": "Capítulo 1 · 5 páginas",
+    "index": 51,
+    "module_number": 10,
+    "module_title": "Navegación con mal tiempo",
+    "pages": [
+      {
+        "book_page": "Página 57 de 81",
+        "figures": [],
+        "text": "Este es un tema amplio que tiene muchos ítems y opiniones. En esta entrega veremos lo que consideramos la primera parte.\n\n¿A qué llamamos mal tiempo? No hay una sola respuesta. Depende de los aspectos meteorológicos y también de las características de nuestro barco (tamaño, cualidades marineras y estado de conservación y mantenimiento) y la experiencia de la tripulación y tripulantes.\n\nEl viento es el fenómeno que más afecta a un velero y las olas que son consecuencia directa de él.\n\nLo primero a considerar es que no hay que salir a navegar con mal tiempo o mal pronóstico. En estos tiempos la información meteorológica abunda, por lo cual tenemos información permanentemente y en tiempo real.\n\nLo segundo es si las condiciones meteorológicas desmejoran durante una travesía y no tenemos otra opción que enfrentarlas.\n\nEste cambio no es repentino. Excepto en el paso de un frente, el cual también se anticipa con sus nubes y cambios de presión. (Veremos después algunos consejos para navegaciones nocturnas).\n\nPara esto es necesario tener aprendidas ciertas rutinas y maniobras.\n\nLa primera es saber nuestra posición, lo cual nos permite determinar cuál va a ser la estrategia. Pues no es lo mismo enfrentar (ceñir) que navegar a favor del viento (correr). Por lo tanto, es necesario saber qué tenemos a sotavento, pues nuestro barco irá derivando, en mayor o menor grado, hacia esa dirección.\n\nEl viento es el fenómeno que más afecta a un velero y las olas que son consecuencia directa de él.\n\nExiste una frase: A MÁS VIENTO MENOS VELA.\n\nPor lo tanto, lo primero es achicar velas, mediante la toma de rizos en la vela mayor y cambiar o enrollar la vela de proa a un tamaño que nos permita una navegación controlada y segura.\n\nAchicar las velas, tanto con los rizos en la mayor como en la vela de proa, permite disminuir el esfuerzo sobre el aparejo y en las propias velas. También bajamos el centro vélico y disminuimos el momento escorante.",
+        "title": "Navegación con mal tiempo"
+      },
+      {
+        "book_page": "Página 58 de 81",
+        "figures": [],
+        "text": "Es importante nuestro CUIDADO PERSONAL Y DE LA TRIPULACIÓN. Generalmente tenemos tiempo antes de que se declare y, por lo tanto, debemos abrigarnos y ponernos trajes de agua, puesto que el viento nos enfría y las olas y posibles lluvias nos mojan.\n\nUn CHALECO SALVAVIDAS es importante (no el reglamentario que nos quita movilidad) tanto para el timonel como tripulación.\n\nEl ARNÉS DE SEGURIDAD es muy útil y necesario. Si tenemos LÍNEAS DE VIDA colocadas podremos desplazarnos con tranquilidad enganchados con el arnés. Trabajar en cubierta con arnés da sensación de seguridad. En los barcos navegando, cuando caminamos sobre cubierta, hay que hacerlo agachados y preferentemente del lado de barlovento y respetando la máxima más repetida: UNA MANO PARA VOS Y OTRA PARA EL BARCO.\n\nEL ORDEN INTERNO es muy importante. El barco se va a mover mucho y probablemente escore un poco más de lo habitual y todo lo que no está prolijamente guardado se caerá.\n\nLos elementos personales deben estar a mano (navaja, linterna y, de tener, el GPS).\n\nEl mal tiempo no aparece de improviso. Y si navegamos atentos a la naturaleza que nos rodea, podemos ir percibiendo cómo van desmejorando las condiciones meteorológicas. Navegando cerca del puerto de destino y antes de que se declare el mal tiempo podemos utilizar el motor para ir más rápido. Un motor fuera de borda pierde su eficacia cuando hay olas de frente y de tamaño mediano a grandes, debido a que estas producirán un cabeceo del barco y, por lo tanto, el motor fuera de borda saldrá fuera del agua y perderá efectividad. Los motores internos pueden ser muy útiles.\n\nLos motores, de cualquier tipo, deben ser confiables, para lo cual su mantenimiento debe ser riguroso.\n\nSi nuestro destino está a barlovento se intentará orzar con las velas reducidas, las cuales se trimarán de manera que queden lo más planas posible, para evitar que no embolsen viento en las curvas; así evitaremos escoras pronunciadas.\n\nEs probable que avancemos muy lentamente, pero evitaremos una deriva importante.\n\nSi nuestro destino está a sotavento, si tenemos la certeza de una recalada segura, arriamos la mayor y dejándola bien aferrada en la botavara y está también. Sólo se dejará un foque pequeño a proa y, de tenerlo, utilizar el tormentín.\n\nSi la situación empeora y la tripulación se ve superada y la costa está lejos a sotavento podemos ponernos A LA CAPA.",
+        "title": "Cuidado personal, motor y estrategia"
+      },
+      {
+        "book_page": "Página 59 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1200.jpg",
+            "local_filename": "figure-1200.jpg",
+            "caption": "Ilustración de estudio sobre Barco a la capa"
+          }
+        ],
+        "text": "Esta maniobra consiste en acuartelar el foque y con la mayor, rizada lo más posible, trincamos la botavara en la posición donde nuestro barco quede “firme” y aferramos la caña hacia barlovento. Cada barco tiene su propio trimado. Se recomienda practicarla en días ventosos y entonces saberla cuando realmente la necesitamos. El mismo consejo es para la maniobra de toma de rizos.\n\nDe esta manera el barco presentará su amura al viento y derivará lentamente permitiendo que la tripulación descanse.\n\nBARCO A LA CAPA",
+        "title": "Barco a la capa"
+      },
+      {
+        "book_page": "Página 60 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1201.jpg",
+            "local_filename": "figure-1201.jpg",
+            "caption": "Ilustración de estudio sobre Barco con mayor rizada y tormentín"
+          }
+        ],
+        "text": "BARCO CON MAYOR RIZADA Y TORMENTÍN",
+        "title": "Barco con mayor rizada y tormentín"
+      },
+      {
+        "book_page": "Página 61 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1202.jpg",
+            "local_filename": "figure-1202.jpg",
+            "caption": "Ilustración de estudio sobre Barco con velas de capa"
+          }
+        ],
+        "text": "BARCO CON VELAS DE CAPA",
+        "title": "Barco con velas de capa"
+      }
+    ],
+    "questions": [
+      {
+        "id": "mt-1",
+        "prompt": "1¿Qué indica el material como primera consideración ante mal tiempo o mal pronóstico?",
+        "options": [
+          "Salir antes de que aumente el viento",
+          "No salir a navegar",
+          "Usar siempre el motor",
+          "Navegar únicamente a sotavento"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-2",
+        "prompt": "2¿Por qué es importante saber qué tenemos a sotavento?",
+        "options": [
+          "Porque el barco irá derivando hacia esa dirección",
+          "Porque allí siempre hay menos viento",
+          "Porque el motor funciona mejor",
+          "Porque permite aumentar el velamen"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-3",
+        "prompt": "3¿Qué frase resume la relación entre viento y cantidad de vela?",
+        "options": [
+          "A más viento, más vela",
+          "A más viento, menos vela",
+          "A menos viento, menos vela",
+          "El viento no modifica el velamen"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-4",
+        "prompt": "4¿Qué se logra al achicar las velas?",
+        "options": [
+          "Aumentar el momento escorante",
+          "Disminuir esfuerzos, bajar el centro vélico y disminuir el momento escorante",
+          "Aumentar el calado",
+          "Evitar usar chaleco salvavidas"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-5",
+        "prompt": "5¿Cuál es la máxima que el material recomienda respetar al trabajar sobre cubierta?",
+        "options": [
+          "Dos manos para el barco",
+          "Una mano para vos y otra para el barco",
+          "Siempre caminar por sotavento",
+          "Nunca usar arnés"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-6",
+        "prompt": "6¿Qué problema puede tener un motor fuera de borda con olas de frente medianas o grandes?",
+        "options": [
+          "Puede salir fuera del agua por el cabeceo y perder efectividad",
+          "Aumenta automáticamente su potencia",
+          "Impide que el barco cabecee",
+          "Hace que la mayor se rife sola"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-7",
+        "prompt": "7Si el destino está a barlovento, ¿cómo indica el material que deben trimarse las velas reducidas?",
+        "options": [
+          "Lo más embolsadas posible",
+          "Lo más planas posible",
+          "Totalmente filadas",
+          "Con la mayor arriada siempre"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-8",
+        "prompt": "8Si el destino está a sotavento y hay certeza de una recalada segura, ¿qué vela pequeña indica dejar a proa?",
+        "options": [
+          "Un foque pequeño o, de tenerlo, el tormentín",
+          "La mayor completa",
+          "Un spinnaker",
+          "Ninguna vela"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-9",
+        "prompt": "9¿Cuándo plantea el material la posibilidad de ponerse A LA CAPA?",
+        "options": [
+          "Cuando la situación empeora, la tripulación se ve superada y la costa está lejos a sotavento",
+          "Siempre que el viento sea menor a 10 nudos",
+          "Sólo dentro del puerto",
+          "Únicamente durante la noche"
+        ],
+        "figure": null
+      },
+      {
+        "id": "mt-10",
+        "prompt": "10¿Qué ocurre con el barco al ponerse a la capa según el material?",
+        "options": [
+          "Presenta su popa al viento y acelera",
+          "Presenta su amura al viento y deriva lentamente",
+          "Queda completamente inmóvil",
+          "Navega directamente a barlovento"
+        ],
+        "figure": "figure-1200.jpg",
+        "local_filename": "figure-1200.jpg"
+      }
+    ],
+    "slug": "navegacion-mal-tiempo",
+    "title": "Navegación con mal tiempo",
+    "url": "https://www.bairesnavega.com/curso/navegacion-mal-tiempo"
+  },
+  {
+    "description": "Abatimiento, deriva, correcciones de rumbo, demora mediante el cuadrante del reloj y uso de enfilaciones.",
+    "eyebrow": "Capítulo 1 · 5 páginas",
+    "index": 52,
+    "module_number": 11,
+    "module_title": "Abatimiento y deriva",
+    "pages": [
+      {
+        "book_page": "Página 62 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1300.jpg",
+            "local_filename": "figure-1300.jpg",
+            "caption": "Abatimiento y deriva"
+          }
+        ],
+        "text": "ABATIMIENTO\n\nUna vez que determinamos el RUMBO VERDADERO al que vamos a navegar y, habiendo corregido el mismo por la DECLINACIÓN MAGNÉTICA, debemos verificar nuestra trayectoria, la cual, por efecto del viento, produce el ABATIMIENTO, que puede modificarla significativamente hacia SOTAVENTO.\n\nSi nuestra navegación es en POPA u otro rumbo cercano (largo-aleta), podemos considerar que no hay abatimiento.\n\nSi lo hacemos por el TRAVÉS o en ceñida, el ABATIMIENTO puede ser importante.",
+        "title": "Abatimiento y deriva"
+      },
+      {
+        "book_page": "Página 63 de 81",
+        "figures": [],
+        "text": "El ABATIMIENTO se mide en grados y su cálculo es “a ojo”, debido a que depende de muchos factores: CALADO - LASTRE - VELAS - VELOCIDAD DEL VIENTO - ÁNGULO DE INCIDENCIA - ESLORA DE NUESTRO BARCO - VELOCIDAD DEL BARCO.\n\nCuanto más rápido navegamos, el ABATIMIENTO es menor, puesto que la eficacia del quillote aumenta.\n\nTeniendo en cuenta la experiencia de distintos navegantes, podemos estimar lo siguiente:\n\nCon vientos leves y moderados (veleros de crucero), de 5º a 10º.\n\nCon vientos regulares a fuertes, de 8º a 15º.\n\nBarcos con esloras entre 20 y 28 pies pueden abatir hasta 20º.\n\nCon vientos más fuertes, sólo barcos de más de 40 pies, bien tripulados, podrían navegar con un abatimiento razonable.\n\nSi tenemos que corregir el RUMBO VERDADERO, cuando recibimos el viento por babor hay que sumarlo al rumbo verdadero; si lo recibimos por estribor, hay que restarlo.\n\nRecordar la fórmula: RV = RC + DM. Con los datos, dibujarlo en la carta y eso nos va a permitir saber nuestra posición.",
+        "title": "Cálculo y corrección del abatimiento"
+      },
+      {
+        "book_page": "Página 64 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1301.jpg",
+            "local_filename": "figure-1301.jpg",
+            "caption": "Deriva por corriente"
+          }
+        ],
+        "text": "DERIVA\n\nLa deriva es la modificación de nuestra derrota debido a la acción de la corriente. Todos los barcos son afectados, lo mismo que algunas boyas pequeñas u otro objeto flotante.\n\nEl sentido y velocidad de las corrientes están graficados en la carta y, para saber su dirección, podemos parar nuestra embarcación y ver hacia dónde se mueve.\n\nSi hay barcos fondeados cercanos podemos determinarlo, pues estos presentan una combinación del viento y la corriente.\n\nLos efectos del ABATIMIENTO y la DERIVA pueden sumarse o restarse para determinar nuestra posición.\n\nCuando navegamos en barcos de eslora chica a mediana y debemos enfrentar vientos contrarios, yo aconsejo derivar 10º y, si bien navegaremos más distancia, lo haremos más cómodos y seguramente a más velocidad.",
+        "title": "Deriva"
+      },
+      {
+        "book_page": "Página 65 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1302.jpg",
+            "local_filename": "figure-1302.jpg",
+            "caption": "Demora mediante el cuadrante del reloj"
+          }
+        ],
+        "text": "DEMORA\n\nEs el ángulo horizontal medido entre la línea de crujía. El instrumento que se utiliza se llama TAXÍMETRO, el cual es muy grande para un barco deportivo, por lo cual nosotros utilizamos un método proveniente de la aeronáutica que adopta el cuadrante del reloj. La proa son las 12, el través de estribor las 3, la popa las 6 y el través de babor las 9.\n\n(NOTA: En Argentina le llamamos “Demora” y en España la llaman “Marcación”. Lo que nosotros llamamos “Marcación”, ellos le dicen “Demora”.)",
+        "title": "Demora"
+      },
+      {
+        "book_page": "Página 66 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1303.jpg",
+            "local_filename": "figure-1303.jpg",
+            "caption": "Enfilación de puntos notables"
+          }
+        ],
+        "text": "ENFILACIÓN\n\nEs un método por el cual podemos realizar el rumbo correcto, sobre todo para entrar a los puertos.\n\nPueden ser objetos luminosos (baliza tricolor), luces (una inferior y otra superior) o ciegas.\n\nEl método es mantener alineadas las marcas durante el trayecto.",
+        "title": "Enfilación"
+      }
+    ],
+    "questions": [
+      {
+        "id": "ad-1",
+        "prompt": "1¿Hacia dónde se produce el abatimiento por efecto del viento?",
+        "options": [
+          "Hacia barlovento",
+          "Hacia sotavento",
+          "Siempre hacia proa",
+          "Siempre hacia popa"
+        ],
+        "figure": "figure-1300.jpg",
+        "local_filename": "figure-1300.jpg"
+      },
+      {
+        "id": "ad-2",
+        "prompt": "2¿En qué rumbo indica el material que podemos considerar que no hay abatimiento?",
+        "options": [
+          "En popa u otro rumbo cercano, como largo-aleta",
+          "En ceñida únicamente",
+          "Al través únicamente",
+          "Siempre que naveguemos a motor"
+        ],
+        "figure": null
+      },
+      {
+        "id": "ad-3",
+        "prompt": "3¿En qué rumbos puede ser importante el abatimiento?",
+        "options": [
+          "Popa y largo",
+          "Través o ceñida",
+          "Sólo popa",
+          "Únicamente con el barco fondeado"
+        ],
+        "figure": null
+      },
+      {
+        "id": "ad-4",
+        "prompt": "4¿Cómo se mide y calcula el abatimiento según el material?",
+        "options": [
+          "Se mide en metros y se calcula con una fórmula fija",
+          "Se mide en grados y su cálculo es “a ojo”",
+          "Se mide en nudos y depende sólo de la eslora",
+          "Se mide en hectopascales"
+        ],
+        "figure": null
+      },
+      {
+        "id": "ad-5",
+        "prompt": "5¿Qué ocurre con el abatimiento cuanto más rápido navegamos?",
+        "options": [
+          "Aumenta porque el quillote pierde eficacia",
+          "Disminuye porque aumenta la eficacia del quillote",
+          "No cambia",
+          "Se transforma en deriva"
+        ],
+        "figure": null
+      },
+      {
+        "id": "ad-6",
+        "prompt": "6Al corregir el rumbo verdadero, ¿qué indica el material si recibimos el viento por babor?",
+        "options": [
+          "Hay que restarlo al rumbo verdadero",
+          "Hay que sumarlo al rumbo verdadero",
+          "No hay que hacer ninguna corrección",
+          "Hay que dividirlo por dos"
+        ],
+        "figure": null
+      },
+      {
+        "id": "ad-7",
+        "prompt": "7¿Qué es la deriva?",
+        "options": [
+          "La modificación de la derrota debido a la acción de la corriente",
+          "La modificación de la derrota debida exclusivamente al viento",
+          "El giro del barco sobre su eje",
+          "La diferencia entre norte verdadero y magnético"
+        ],
+        "figure": null
+      },
+      {
+        "id": "ad-8",
+        "prompt": "8¿Cómo pueden combinarse los efectos del abatimiento y la deriva?",
+        "options": [
+          "Siempre se anulan",
+          "Pueden sumarse o restarse para determinar nuestra posición",
+          "Nunca actúan al mismo tiempo",
+          "Sólo se calculan cuando el barco está fondeado"
+        ],
+        "figure": "figure-1301.jpg",
+        "local_filename": "figure-1301.jpg"
+      },
+      {
+        "id": "ad-9",
+        "prompt": "9En el método del cuadrante del reloj para la demora, ¿qué posición corresponde a la popa?",
+        "options": [
+          "Las 12",
+          "Las 3",
+          "Las 6",
+          "Las 9"
+        ],
+        "figure": null
+      },
+      {
+        "id": "ad-10",
+        "prompt": "10¿En qué consiste el método de enfilación?",
+        "options": [
+          "En mantener alineadas las marcas durante el trayecto",
+          "En navegar siempre al través",
+          "En medir la corriente con un taxímetro",
+          "En corregir la declinación magnética con el viento"
+        ],
+        "figure": "figure-1303.jpg",
+        "local_filename": "figure-1303.jpg"
+      }
+    ],
+    "slug": "abatimiento-deriva",
+    "title": "Abatimiento y deriva",
+    "url": "https://www.bairesnavega.com/curso/abatimiento-deriva"
+  },
+  {
+    "description": "Preparación ante averías, entradas de agua, reparaciones de fortuna, palo y jarcia, gobierno de emergencia y fuego a bordo.",
+    "eyebrow": "Capítulo 1 · 6 páginas",
+    "index": 53,
+    "module_number": 12,
+    "module_title": "Averías",
+    "pages": [
+      {
+        "book_page": "Página 67 de 81",
+        "figures": [],
+        "text": "AVERÍAS\n\nCuando navegamos estamos expuestos a ciertos riesgos. Debemos estar preparados para afrontar ese desafío, mental y técnicamente.\n\nEsto requiere llevar herramientas y materiales para realizar averías de fortuna.\n\nLa PROPULSIÓN y el GOBIERNO también son muy importantes. La primera está garantizada con las velas, por lo tanto drizas y escotas deben tener su reemplazo y, en caso de averías en ellas (rifaduras o costuras), dependemos, de tenerlo, del motor auxiliar.\n\nEn el caso del gobierno, lo que significa la rotura del timón, debemos tener pensadas algunas estrategias que dependen del tipo de barco que tripulemos.\n\nPedir auxilio debe ser el último recurso. Ser autosuficiente es una condición de la buena marinería; pensemos con creatividad y tengamos pensadas las posibles acciones.\n\n¡REVISAR TODO CON ANTERIORIDAD!\n\nENTRADAS DE AGUA\n\nLo más importante es mantener la FLOTABILIDAD de la embarcación, por lo tanto tenemos que contener, si se producen, las vías de agua.\n\nEn el caso de que veamos agua en el interior del barco debemos revisar el casco minuciosamente para detectar su origen.\n\nEn el caso de no haber sufrido ninguna colisión y si el agua es transparente, seguramente no es de río y/o salada; podría ser de los tanques de almacenamiento interno, en caso de tenerlos.\n\nCaso contrario, si esta es marrón y/o salada tendremos la seguridad de que es exterior; pero al no haber tenido ninguna colisión, debemos revisar las esclusas del casco, las cuales pueden estar abiertas y alguna manguera de conexión suelta o rota. Cerrarlas inmediatamente y achicar.\n\nSi la válvula no puede ser cerrada se puede colocar un “espiche”, que es un cono de madera y que se vende hecho de diferentes diámetros. En cada válvula deberíamos tener atado uno.\n\nEn el caso de haber tenido una colisión, revisemos el casco, al cual siempre debemos tener acceso inmediato, y de comprobarse la avería aplicar una compresa hecha con prendas u otro elemento y colocar un pallol (tapas de los depósitos en las bancadas) y apuntalar con el bichero. En el caso del barco de madera, clavar del lado interno alguna tapa; si es posible, untarla con masilla y apuntalar.",
+        "title": "Averías y entradas de agua"
+      },
+      {
+        "book_page": "Página 68 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1400.png",
+            "local_filename": "figure-1400.png",
+            "caption": "Reparación de una avería en el casco"
+          }
+        ],
+        "text": "Durante todo este proceso otro tripulante deberá achicar el agua para no comprometer la flotabilidad, tarea que hay que seguir realizando aunque se haya tenido éxito mientras nos dirigimos al puerto más próximo. Si la avería está sobre la línea de flotación hay que escorar el barco hacia la banda contraria, pasando toda la estiba y tripulantes mientras navegamos hacia el puerto más cercano.\n\nEstos son sólo dos casos testigos y la conclusión es que debemos tener pensada la estrategia a seguir y los elementos que probablemente necesitaremos.\n\nESQUEMA DE REPARACIÓN AVERÍA EN EL CASCO",
+        "title": "Reparación de una avería en el casco"
+      },
+      {
+        "book_page": "Página 69 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1401.jpg",
+            "local_filename": "figure-1401.jpg",
+            "caption": "Barco sobre la costa y estrategia para abatir más despacio (1)"
+          },
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1402.jpg",
+            "local_filename": "figure-1402.jpg",
+            "caption": "Barco sobre la costa y estrategia para abatir más despacio (2)"
+          }
+        ],
+        "text": "BARCO SOBRE LA COSTA\n\nESTRATEGIA PARA ABATIR MÁS DESPACIO",
+        "title": "Barco sobre la costa y estrategia para abatir más despacio"
+      },
+      {
+        "book_page": "Página 70 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1403.png",
+            "local_filename": "figure-1403.png",
+            "caption": "Averías en el palo, jarcia y timón"
+          }
+        ],
+        "text": "AVERÍAS EN EL PALO Y/O JARCIA\n\nOtro tipo de avería es la que puede sufrir el palo y la jarcia. Puede ocurrir que se rompa o se salga algún obenque o stay del tensor correspondiente. Si es de la banda de barlovento hay que virar inmediatamente y, si se puede reparar, hacerlo; en caso contrario, hacer firme una driza en la banda afectada y reducir el velamen.\n\nSi se rompe el palo, seguramente no ocurrirá en un día tranquilo. Por lo tanto, tengamos en cuenta que habrá viento y olas.\n\nSi los restos del palo quedan en el agua y no golpean el casco, tratar de desarmarlos desde los tensores y tratar de cortar solamente las chavetas que aseguran los pernos; luego subirlos a bordo y dejarlos lo más prolijos posible porque seguramente los vamos a reutilizar.\n\nEn el caso de peligrar el casco, cortar y desprenderse de los restos. Es conveniente tener una cizalla, pero es más sencillo sacar los pernos de los tensores; cortar no es fácil.\n\nROTURA DEL TIMÓN\n\nSi la rotura es en la caña del timón se puede empatillar con bicheros o remos. En caso de afrontar navegaciones extensas sería bueno tener una caña de fortuna.\n\nEn caso de perder la pala debemos realizar una de repuesto con el tangón y un piso o pallol aferrado al mismo.\n\nTimonear con velas es una opción, pero no es fácil. Arrojar un balde por popa puede ser efectivo; debemos suplantar previamente la manija de alambre del mismo por cabo.",
+        "title": "Averías en el palo, jarcia y timón"
+      },
+      {
+        "book_page": "Página 71 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1404.jpg",
+            "local_filename": "figure-1404.jpg",
+            "caption": "Fuego a bordo y triángulo del fuego"
+          }
+        ],
+        "text": "FUEGO A BORDO\n\nEl fuego a bordo es una de las averías más graves. Para que se inicie deben existir los tres componentes del triángulo y, para apagarlo, eliminar uno de los tres.\n\nEn un barco, y sobre todo en el interior, casi todos los elementos son muy inflamables (colchonetas, muebles, plástico, trapos embebidos de combustible, generalmente garrafas). Elementos que necesitan distinta cantidad de calor.\n\nPor eso es necesario prevenir y estibarlas fuera de la cabina. La fuente de calor generalmente proviene de los anafes o calefactores cuando dormimos a bordo en puerto con suministro de electricidad.\n\nRevisar las conexiones de la garrafa con el anafe en todos sus puntos; en el caso de usar corriente eléctrica a bordo, revisar todos los elementos para evitar cortocircuitos o calentamiento",
+        "title": "Fuego a bordo"
+      },
+      {
+        "book_page": "Página 72 de 81",
+        "figures": [],
+        "text": "de cables. Asesorarse bien para realizar instalaciones de baja tensión. Necesita cables de mayor sección.\n\nLos matafuegos que debemos llevar a bordo y a mano deben ser los de tipo ABC.\n\nFUEGO TIPO A: madera, tela, papeles.\n\nFUEGO TIPO B: líquidos inflamables, grasas, aceites, pinturas, etc.\n\nJAMÁS USAR AGUA: el fuego no se apaga y se extiende a otras partes.\n\nFUEGO TIPO C: instalaciones eléctricas - cortarla previamente y luego apagarlo.\n\nHay otro tipo de fuego que se caracteriza por tener una reacción en cadena.\n\nFUEGO TIPO D: baterías de litio u otras de metales en polvo.\n\nSe debe tener cuidado con los vapores de combustibles líquidos que, como son más pesados que el aire, se alojan en la sentina (levantar los pisos y ventilarla).",
+        "title": "Tipos de fuego y matafuegos"
+      }
+    ],
+    "questions": [
+      {
+        "id": "av-1",
+        "prompt": "1Ante una entrada de agua, ¿qué indica el material que es lo más importante mantener?",
+        "options": [
+          "La velocidad de la embarcación",
+          "La flotabilidad de la embarcación",
+          "El rumbo magnético",
+          "La tensión de las drizas"
+        ],
+        "figure": null
+      },
+      {
+        "id": "av-2",
+        "prompt": "2Si no hubo colisión y el agua encontrada en el interior es transparente, ¿qué origen plantea el material como posible?",
+        "options": [
+          "Los tanques de almacenamiento interno",
+          "Una rotura del timón",
+          "El palo",
+          "Una vela desgarrada"
+        ],
+        "figure": null
+      },
+      {
+        "id": "av-3",
+        "prompt": "3Si el agua es exterior y no hubo colisión, ¿qué elementos deben revisarse según el material?",
+        "options": [
+          "Las esclusas del casco y las mangueras de conexión",
+          "Solamente las velas",
+          "El compás y el taxímetro",
+          "Las luces de navegación"
+        ],
+        "figure": null
+      },
+      {
+        "id": "av-4",
+        "prompt": "4Si una válvula no puede cerrarse, ¿qué elemento propone colocar el material?",
+        "options": [
+          "Un espiche de madera",
+          "Un mosquetón",
+          "Una pasteca",
+          "Un grillete"
+        ],
+        "figure": "figure-1400.png",
+        "local_filename": "figure-1400.png"
+      },
+      {
+        "id": "av-5",
+        "prompt": "5Mientras se repara una vía de agua, ¿qué tarea debe realizar otro tripulante?",
+        "options": [
+          "Achicar el agua de forma continua",
+          "Arriar todas las velas obligatoriamente",
+          "Apagar el motor",
+          "Desmontar el palo"
+        ],
+        "figure": null
+      },
+      {
+        "id": "av-6",
+        "prompt": "6Si se rompe o sale un obenque o stay de la banda de barlovento, ¿qué indica hacer el material?",
+        "options": [
+          "Virar inmediatamente",
+          "Continuar en el mismo rumbo",
+          "Fondear de popa",
+          "Aumentar el velamen"
+        ],
+        "figure": null
+      },
+      {
+        "id": "av-7",
+        "prompt": "7Si la rotura está en la caña del timón, ¿con qué elementos puede empatillarse según el material?",
+        "options": [
+          "Bicheros o remos",
+          "Cabos de fondeo únicamente",
+          "Defensas",
+          "Escotas de génova únicamente"
+        ],
+        "figure": null
+      },
+      {
+        "id": "av-8",
+        "prompt": "8En caso de perder la pala del timón, ¿qué solución de fortuna propone el material?",
+        "options": [
+          "Usar el tangón con un piso o pallol aferrado",
+          "Usar solamente el ancla",
+          "Cortar todas las drizas",
+          "Izar dos mayores"
+        ],
+        "figure": "figure-1403.png",
+        "local_filename": "figure-1403.png"
+      },
+      {
+        "id": "av-9",
+        "prompt": "9¿Qué debe ocurrir para apagar un fuego según la explicación del triángulo del fuego?",
+        "options": [
+          "Eliminar uno de sus tres componentes",
+          "Agregar agua en todos los casos",
+          "Cerrar únicamente los tambuchos",
+          "Aumentar la ventilación siempre"
+        ],
+        "figure": "figure-1404.jpg",
+        "local_filename": "figure-1404.jpg"
+      },
+      {
+        "id": "av-10",
+        "prompt": "10¿Qué tipo de matafuego indica el material que debemos llevar a bordo y a mano?",
+        "options": [
+          "ABC",
+          "Solamente A",
+          "Solamente B",
+          "Solamente D"
+        ],
+        "figure": null
+      }
+    ],
+    "slug": "averias",
+    "title": "Averías",
+    "url": "https://www.bairesnavega.com/curso/averias"
+  },
+  {
+    "index": 54,
+    "slug": "comunicaciones-primeros-auxilios-reglamentaciones",
+    "url": "https://www.bairesnavega.com/curso/comunicaciones-primeros-auxilios-reglamentaciones",
+    "module_number": 13,
+    "module_title": "Comunicaciones, primeros auxilios y reglamentaciones",
+    "title": "Comunicaciones, primeros auxilios y reglamentaciones",
+    "eyebrow": "Capítulo 1 · 9 páginas",
+    "description": "Radiocomunicaciones, primeros auxilios, documentación y habilitaciones, MARPOL, chequeo de equipo y señales internacionales de socorro.",
+    "pages": [
+      {
+        "book_page": "Página 73 de 81",
+        "figures": [],
+        "text": "Averías: casco, jarcia, palo y timón\n\nLa buena marinería combina prevención, criterio y autosuficiencia. A bordo conviene llevar materiales simples para reparaciones: madera, alambre, tornillos, cinta, masilla epoxi, cabos, grilletes y herramientas.\n\nAnte una entrada de agua, la prioridad es localizar y obturar la vía, achicar y reducir esfuerzos. Si se rompe un cable de jarcia fija, se maniobra para que trabaje el cable opuesto y se descarga el sector dañado. Una rotura de palo puede exigir cortar o asegurar partes para que no perforen el casco. Una falla de timón obliga a improvisar gobierno con pala, remo, cabo o sistema alternativo.\n\nEl objetivo de una reparación de emergencia no es dejar el barco “como nuevo”, sino mantenerlo a flote y gobernable hasta llegar a un lugar seguro.\n\nIncendio: triángulo del fuego y clases A, B y C\n\nPara que exista fuego deben coincidir combustible, oxígeno y temperatura. Eliminar uno de esos tres elementos corta la combustión. Esta idea se representa con el triángulo del fuego.\n\nLos incendios de tipo A afectan sólidos combustibles; los de tipo B, líquidos inflamables; los de tipo C, equipos o circuitos eléctricos energizados según esta clasificación. El agua está contraindicada sobre líquidos inflamables y sobre instalaciones eléctricas con tensión.\n\nLa prevención incluye ventilación al cargar combustible, control de mangueras y garrafas, instalación eléctrica protegida, extintores accesibles y una cocina segura. Antes de atacar un fuego hay que cortar combustible, gas o electricidad cuando pueda hacerse sin exponerse.",
+        "title": "Averías e incendios"
+      },
+      {
+        "book_page": "Página 74 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1500.jpg",
+            "local_filename": "figure-1500.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "Ilustración del material del curso sobre el triángulo del fuego y las acciones para apagar un incendio.",
+        "title": "Incendio"
+      },
+      {
+        "book_page": "Página 75 de 81",
+        "figures": [],
+        "text": "Radiocomunicaciones\n\nVHF, Mayday, Pan y Securité\n\nEn VHF se llama inicialmente por el canal de llamada y emergencia y, una vez establecido el contacto, se pasa a otro canal para continuar la conversación. Las comunicaciones deben ser breves, claras y respetar los procedimientos.\n\nMayday identifica una situación de peligro grave e inminente. Pan se utiliza para urgencia cuando existe un problema serio que no alcanza el nivel de socorro. Securité anuncia información relacionada con seguridad de la navegación o avisos meteorológicos importantes.\n\nUn pedido de socorro debe incluir identificación de la embarcación, posición, naturaleza del problema, asistencia requerida y cantidad de personas. También existen comunicaciones por BLU, servicios radiotelefónicos y otros procedimientos de comunicación. Hoy la tecnología puede ser distinta, pero el principio no cambia: transmitir la información esencial sin ocupar innecesariamente el canal.\n\nPrimeros auxilios\n\nPrimeros auxilios a bordo\n\nEl botiquín debe acompañarse con conocimientos básicos y un manual de primeros auxilios. Ante una fractura se inmoviliza y se evita mover innecesariamente. Una hemorragia requiere control mediante presión y evaluación de gravedad. Las quemaduras se enfrían y protegen según su extensión y causa.\n\nLa hipotermia es un enfriamiento profundo del cuerpo. Se retira ropa mojada, se abriga de forma progresiva y se evita un calentamiento brusco en casos severos. El mareo puede producir deshidratación y agotamiento.\n\nSi una persona no respira, es fundamental activar la asistencia de emergencia y aplicar las maniobras para las que se tenga capacitación.",
+        "title": "Radiocomunicaciones y primeros auxilios"
+      },
+      {
+        "book_page": "Página 76 de 81",
+        "figures": [],
+        "text": "Documentación, matrícula y certificado de seguridad\n\nLa documentación básica a bordo incluye la matrícula de la embarcación, el certificado de seguridad, el carnet habilitante y los documentos de identidad. La matrícula acredita la inscripción en el registro correspondiente.\n\nEl nombre del barco se coloca en popa y el número de matrícula en ambas aletas. El certificado de seguridad relaciona la embarcación con una zona de navegación y con el equipo exigido para esa categoría.\n\nEntre los elementos de seguridad se encuentran compás, linterna estanca, ancla y línea, chalecos, salvavidas circular, bomba de achique, extintor, señales de socorro, bocina, luces, carta y otros.\n\nHabilitaciones, despacho, aduana, libro de salidas y banderas\n\nSe distinguen categorías como Grumete, Conductor Náutico, Timonel de Yate, Patrón de Yate y Piloto de Yate, cada una con alcances diferentes.\n\nEl despacho corresponde en determinadas navegaciones, especialmente al exterior o entre ciertos puertos. Cuando no procede un despacho formal, puede corresponder el registro de entradas y salidas del club o amarradero. También trata migraciones, aduana y plazos para declarar elementos adquiridos fuera del país.\n\nLas habilitaciones tienen requisitos de otorgamiento, vencimiento y renovación. El pabellón nacional identifica al barco; la bandera de cortesía es la del país visitado y se iza en estribor según la práctica descripta. Gallardetes y banderas particulares no reemplazan al pabellón. También existen excepciones, horarios de uso y condiciones de conservación para pabellones e insignias.",
+        "title": "Documentación y formalidades"
+      },
+      {
+        "book_page": "Página 77 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1501.jpg",
+            "local_filename": "figure-1501.jpg",
+            "caption": "Esquema incluido en el material del módulo"
+          }
+        ],
+        "text": "Ilustración del material del curso con alcances y condiciones de distintas habilitaciones náuticas.",
+        "title": "Habilitaciones náuticas"
+      },
+      {
+        "book_page": "Página 78 de 81",
+        "figures": [],
+        "text": "Ecología: MARPOL, residuos y contaminación\n\nEl Convenio MARPOL busca prevenir la contaminación producida por los buques. La prevención de la contaminación incluye reglas sobre basura e hidrocarburos en navegación marítima y fluvial.\n\nLos residuos oleosos no deben descargarse al agua: se retienen a bordo y se entregan en instalaciones adecuadas. Los plásticos no se arrojan al medio acuático, ni cerca ni lejos de la costa.\n\nLa responsabilidad ambiental también incluye evitar derrames al cargar combustible, mantener sentinas y tanques en buen estado y separar residuos. En un velero deportivo, pequeñas cantidades de aceite, combustible o plástico parecen insignificantes, pero el principio del curso es claro: lo que se embarca debe gestionarse responsablemente hasta poder desembarcarlo.",
+        "title": "Ecología"
+      },
+      {
+        "book_page": "Página 79 de 81",
+        "figures": [],
+        "text": "Chequeo previo: barco, navegación y seguridad\n\nAntes de una salida se revisa el barco por sistemas. En arboladura: palo, obenques, estays, tensores, drizas, escotas, velas, molinetes y herrajes. En cubierta: tambuchos, escotillas, defensas, amarras, bombas, bichero y elementos del chinchorro. En el interior: sentina, cierres, cuchetas y ventilación.\n\nEn navegación se preparan cartas y publicaciones de la zona, tabla de mareas, compás, sonda, reloj, GPS, VHF, corredera y elementos de dibujo cuando corresponda. En seguridad se comprueban chalecos, arneses, salvavidas circular, luz autoencendible, bengalas vigentes, extintores, luces de navegación y fondeo y reflector de radar.\n\nLa lista no debe convertirse en un trámite. El chequeo sirve para descubrir fallas mientras el barco todavía está amarrado.\n\nTanques, cocina, botiquín, herramientas y equipo personal\n\nEl chequeo continúa con combustible, agua potable, baterías, garrafas y bidones. Se revisan niveles, cierres y ventilación. La cocina debe quedar segura con escora: hornallas, horno, vajilla y puertas necesitan trabas confiables.\n\nEl botiquín contiene material para heridas, quemaduras, dolor, mareo y otras situaciones previsibles, con medicamentos dentro de fecha. Las herramientas y repuestos deben corresponder al barco: pinza, destornilladores, llaves, cinta, alambre, masilla, fusibles, filtros, correas, rotores, bujías o los equivalentes de la instalación real.\n\nEl equipo personal se guarda preferentemente en un bolso impermeable: abrigo, muda seca, protección solar, gorro, calzado adecuado y elementos de higiene. Orden, provisiones y descanso forman parte de la seguridad de una navegación prolongada.",
+        "title": "Chequeo de equipo"
+      },
+      {
+        "book_page": "Página 80 de 81",
+        "figures": [],
+        "text": "Socorro, averías, incendios y uso de la radio a bordo.\n\nCapítulo 17. Socorro\n\nSeñales internacionales de socorro\n\nLas señales de socorro indican peligro grave y necesidad de ayuda. Entre las señales de socorro se encuentran, entre otras, bengalas rojas de mano o con paracaídas, cohetes con estrellas rojas, humo naranja, el grupo Morse SOS, la palabra Mayday por radio, movimientos repetidos de los brazos y señales emitidas por radiobalizas.\n\nNo todas las señales tienen la misma visibilidad ni sirven en cualquier condición. De noche funcionan especialmente bien las luminosas; de día, el humo naranja y señales visuales amplias. El canal 16 de VHF se utiliza para llamada y emergencia.\n\nUna señal de socorro no se usa para una dificultad menor. Cuando existe peligro para la vida o la embarcación, debe emitirse de forma clara, repetirse y acompañarse con posición y naturaleza de la emergencia.",
+        "title": "Emergencias y comunicaciones"
+      },
+      {
+        "book_page": "Página 81 de 81",
+        "figures": [
+          {
+            "src": "https://www.bairesnavega.com/api/curso/figura/figure-1502.jpg",
+            "local_filename": "figure-1502.jpg",
+            "caption": "Ilustración de estudio sobre Señales internacionales de socorro"
+          }
+        ],
+        "text": "Ilustración del material del curso con distintas señales internacionales de socorro.",
+        "title": "Señales internacionales de socorro"
+      }
+    ],
+    "questions": [
+      {
+        "id": "cpar-1",
+        "prompt": "1¿Qué identifica la palabra Mayday según el material?",
+        "options": [
+          "Una situación de peligro grave e inminente",
+          "Un aviso meteorológico de rutina",
+          "Una comunicación entre clubes",
+          "Una consulta médica sin urgencia"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-2",
+        "prompt": "2¿Para qué se utiliza Pan?",
+        "options": [
+          "Para una urgencia seria que no alcanza el nivel de socorro",
+          "Para informar una salida del puerto",
+          "Para anunciar únicamente niebla",
+          "Para indicar que terminó una emergencia"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-3",
+        "prompt": "3¿Qué información debe incluir un pedido de socorro?",
+        "options": [
+          "Identificación, posición, naturaleza del problema, asistencia requerida y cantidad de personas",
+          "Sólo el nombre de la embarcación",
+          "Únicamente la posición",
+          "Sólo la cantidad de combustible restante"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-4",
+        "prompt": "4Ante una fractura, ¿qué indica hacer el material?",
+        "options": [
+          "Inmovilizar y evitar mover innecesariamente",
+          "Aplicar calor intenso",
+          "Hacer caminar a la persona",
+          "Dar de beber inmediatamente"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-5",
+        "prompt": "5¿Qué documentación básica menciona el material que debe llevarse a bordo?",
+        "options": [
+          "Matrícula, certificado de seguridad, carnet habilitante y documentos de identidad",
+          "Sólo la matrícula",
+          "Sólo el carnet habilitante",
+          "Pasaporte y factura de compra exclusivamente"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-6",
+        "prompt": "6Según la ilustración del material, ¿hasta qué eslora habilita el título de Timonel de Yate?",
+        "options": [
+          "Hasta veinte metros",
+          "Hasta siete metros",
+          "Hasta doce metros",
+          "Sin límite de eslora"
+        ],
+        "figure": "figure-1501.jpg",
+        "local_filename": "figure-1501.jpg"
+      },
+      {
+        "id": "cpar-7",
+        "prompt": "7¿Qué establece el material respecto de los plásticos?",
+        "options": [
+          "No deben arrojarse al medio acuático",
+          "Pueden arrojarse lejos de la costa",
+          "Sólo pueden arrojarse en ríos",
+          "Pueden descartarse si son pequeños"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-8",
+        "prompt": "8¿Cuál es el objetivo del chequeo previo según el material?",
+        "options": [
+          "Descubrir fallas mientras el barco todavía está amarrado",
+          "Completar un trámite administrativo",
+          "Reemplazar el mantenimiento anual",
+          "Evitar utilizar cartas y publicaciones"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-9",
+        "prompt": "9¿Qué canal de VHF se utiliza para llamada y emergencia?",
+        "options": [
+          "Canal 16",
+          "Canal 6",
+          "Canal 72",
+          "Canal 9"
+        ],
+        "figure": null
+      },
+      {
+        "id": "cpar-10",
+        "prompt": "10¿Cuál de estas aparece en el material como señal internacional de socorro?",
+        "options": [
+          "Bengala de mano roja",
+          "Bandera de cortesía",
+          "Luz verde fija",
+          "Tres toques cortos de bocina"
+        ],
+        "figure": "figure-1502.jpg",
+        "local_filename": "figure-1502.jpg"
+      }
+    ]
   }
 ]

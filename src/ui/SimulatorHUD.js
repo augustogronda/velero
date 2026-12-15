@@ -927,9 +927,16 @@ export class SimulatorHUD {
         <button class="notes-pill" data-filter="modulo4BoyadoIala">🔴 Mód 4</button>
         <button class="notes-pill" data-filter="modulo5LucesMarcasRipa">💡 Mód 5</button>
         <button class="notes-pill" data-filter="modulo6SenalesMareas">🌊 Mód 6</button>
+        <button class="notes-pill" data-filter="modulo7Fondeo">⚓ Mód 7</button>
+        <button class="notes-pill" data-filter="modulo8Meteorologia">🌦️ Mód 8</button>
+        <button class="notes-pill" data-filter="modulo9BarcosRippa">⚖️ Mód 9</button>
+        <button class="notes-pill" data-filter="modulo10MalTiempo">⛈️ Mód 10</button>
+        <button class="notes-pill" data-filter="modulo11AbatimientoDeriva">📐 Mód 11</button>
+        <button class="notes-pill" data-filter="modulo12Averias">🛠️ Mód 12</button>
+        <button class="notes-pill" data-filter="modulo13ComunicacionesReglamentacion">📻 Mód 13</button>
         <button class="notes-pill" data-filter="fondeoBorneo">⚓ Fondeo</button>
         <button class="notes-pill" data-filter="meteorologia">🌩️ Meteo</button>
-        <button class="notes-pill pill-quiz" data-filter="quiz">📝 Exámenes (60 Q)</button>
+        <button class="notes-pill pill-quiz" data-filter="quiz">📝 Exámenes (${COURSE_QUIZZES.reduce((a, qm) => a + qm.questions.length, 0)} Q)</button>
         <button class="notes-pill" data-filter="glosario">📖 Glosario</button>
       </div>
       <div class="notes-body" id="notes-content"></div>
@@ -1082,9 +1089,10 @@ export class SimulatorHUD {
 
     // Render interactive Quiz card
     if (typeof COURSE_QUIZZES !== 'undefined' && COURSE_QUIZZES.length > 0) {
+      const totalQuizQ = COURSE_QUIZZES.reduce((acc, qm) => acc + qm.questions.length, 0);
       html += `
         <div class="note-card note-card-quiz" data-category="quiz">
-          <h4>📝 Banco Oficial de Autoevaluación PNA (60 Preguntas)</h4>
+          <h4>📝 Banco Oficial de Autoevaluación PNA (${totalQuizQ} Preguntas)</h4>
           <p style="font-size:0.73rem; color:#94a3b8; margin-bottom:12px; line-height:1.4;">
             Preguntas oficiales de examen con corrección instantánea y fundamentación reglamentaria. Exigencia de aprobación oficial PNA: 70% o superior.
           </p>
@@ -1221,7 +1229,14 @@ export class SimulatorHUD {
     if (typeof COURSE_QUIZZES === 'undefined' || COURSE_QUIZZES.length === 0) return;
 
     let activeModNum = 1;
-    const answeredMap = {}; // questionId -> selectedIndex
+    let answeredMap = {};
+    try {
+      const saved = localStorage.getItem('pna_quiz_answers');
+      if (saved) answeredMap = JSON.parse(saved);
+    } catch (e) { /* ignore */ }
+    const saveQuizAnswers = () => {
+      try { localStorage.setItem('pna_quiz_answers', JSON.stringify(answeredMap)); } catch (e) { /* ignore */ }
+    };
 
     const modButtons = this.notesDrawer.querySelectorAll('.quiz-mod-btn');
     const container = document.getElementById('quiz-active-questions');
@@ -1313,9 +1328,13 @@ export class SimulatorHUD {
               }).join('')}
             </div>
             ${isAnswered ? `
-              <div class="quiz-expl">
-                ${userSel === q.correctIndex ? '<strong>✓ ¡Correcto!</strong> ' : '<strong>✗ Incorrecto.</strong> '}
-                ${q.explanation}
+              <div class="quiz-expl" style="display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:8px; border-left:3px solid ${userSel === q.correctIndex ? '#22c55e' : '#ef4444'}; background:${userSel === q.correctIndex ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)'};">
+                <div>
+                  <strong>${userSel === q.correctIndex ? '✅ ¡Correcto!' : '❌ Incorrecto.'}</strong>
+                  ${userSel !== q.correctIndex ? `<div style="margin-top:4px; color:#86efac; font-size:0.75rem;"><strong>Respuesta correcta:</strong> ${String.fromCharCode(65 + q.correctIndex)}) ${q.options[q.correctIndex]}</div>` : ''}
+                </div>
+                <div style="color:#e2e8f0;">${q.explanation}</div>
+                ${q.tip ? `<div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.28); border-radius:6px; padding:7px 9px; color:#e0f2fe; font-size:0.74rem;"><strong style="color:#38bdf8;">💡 Dato útil:</strong> ${q.tip}</div>` : ''}
               </div>
             ` : ''}
           </div>
@@ -1339,6 +1358,7 @@ export class SimulatorHUD {
           const qid = btn.getAttribute('data-qid');
           const optIdx = parseInt(btn.getAttribute('data-idx'), 10);
           answeredMap[qid] = optIdx;
+          saveQuizAnswers();
           renderActiveModule();
           updateScore();
         });
@@ -1354,6 +1374,7 @@ export class SimulatorHUD {
         qm.questions.forEach(q => {
           delete answeredMap[q.id];
         });
+        saveQuizAnswers();
         renderActiveModule();
         updateScore();
       });
