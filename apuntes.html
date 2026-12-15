@@ -1495,6 +1495,390 @@
         gap: 4px;
       }
     }
+
+    /* ── Modelo de Examen Real (29 Preguntas) & Pantalla de Contraseña ── */
+    .sidebar-nav-item.highlight-exam-model {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: #a5f3fc;
+      margin-top: 6px;
+    }
+    .sidebar-nav-item.highlight-exam-model:hover,
+    .sidebar-nav-item.highlight-exam-model.active {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+    .nav-pill-badge.exam-model-badge {
+      background: rgba(34, 211, 238, 0.18);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .mobile-pill.pill-exam-model {
+      border-color: rgba(34, 211, 238, 0.4);
+      color: #67e8f9;
+    }
+    .mobile-pill.pill-exam-model.active {
+      background: rgba(34, 211, 238, 0.24);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .em-lock-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 62vh;
+      padding: 20px 0;
+    }
+    .em-lock-card {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(155deg, rgba(15, 25, 54, 0.96), rgba(8, 15, 36, 0.96));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 20px;
+      padding: 36px 30px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+    .em-lock-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+    .em-lock-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin: 6px 0 10px 0;
+    }
+    .em-lock-desc {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .em-lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .em-pass-input {
+      width: 100%;
+      background: rgba(3, 7, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      letter-spacing: 0.28em;
+      text-align: center;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .em-pass-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+    }
+    .em-pass-input.em-shake {
+      animation: emShake 0.35s ease;
+      border-color: var(--accent-red);
+    }
+    @keyframes emShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+    .em-unlock-btn {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+    }
+    .em-unlock-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.45);
+    }
+    .em-pass-error {
+      min-height: 22px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fca5a5;
+    }
+
+    .em-banner {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(59, 130, 246, 0.08));
+      border-color: rgba(34, 211, 238, 0.35);
+    }
+    .em-banner-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .em-banner-btns .btn-reset-all-exam {
+      margin-top: 0;
+      margin-left: 0;
+    }
+    .em-btn-lock {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .em-btn-lock:hover {
+      background: rgba(148, 163, 184, 0.28);
+      color: #ffffff;
+    }
+
+    .em-visual-block {
+      margin: 14px 0 18px 0;
+    }
+    .em-svg-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .em-grid-5 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .em-grid-3 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .em-grid-2 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .em-svg-cell, .em-svg-single {
+      background: rgba(3, 7, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .em-svg-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .em-svg {
+      width: 100%;
+      max-height: 155px;
+      height: auto;
+      display: block;
+    }
+    .em-svg-lg {
+      max-width: 480px;
+      max-height: 310px;
+    }
+    .em-svg-md {
+      max-width: 420px;
+      max-height: 220px;
+    }
+
+    .em-data-box {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      background: rgba(3, 7, 18, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .em-data-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .em-data-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .em-data-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      padding-bottom: 5px;
+    }
+    .em-data-list strong.text-warn {
+      color: #fbbf24;
+    }
+    .em-tide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+    }
+    .em-tide-table th, .em-tide-table td {
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+    .em-tide-table th {
+      background: rgba(34, 211, 238, 0.14);
+      color: #a5f3fc;
+      font-size: 0.76rem;
+    }
+
+    .em-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .em-text-input {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(3, 7, 18, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .em-text-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
+    }
+    .em-text-input.em-input-ok {
+      border-color: var(--accent-green);
+      background: rgba(34, 197, 94, 0.12);
+      color: #bbf7d0;
+    }
+    .em-text-input.em-input-err {
+      border-color: var(--accent-red);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fecaca;
+    }
+
+    .em-matching-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .em-matching-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      flex-wrap: wrap;
+    }
+    .em-matching-row.row-ok {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.09);
+    }
+    .em-matching-row.row-err {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.09);
+    }
+    .em-matching-label {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      font-weight: 500;
+      flex: 1;
+      min-width: 210px;
+    }
+    .em-matching-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .em-select {
+      background: #0b132b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-family: 'Outfit', sans-serif;
+      min-width: 210px;
+      cursor: pointer;
+    }
+    .em-select:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+    .em-select:disabled {
+      opacity: 0.85;
+      cursor: default;
+    }
+    .em-row-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+    .em-row-badge.ok {
+      background: rgba(34, 197, 94, 0.22);
+      color: #86efac;
+    }
+    .em-row-badge.err {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+    }
+    .em-matching-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .em-verify-btn {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(59, 130, 246, 0.25));
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .em-verify-btn:hover {
+      background: rgba(34, 211, 238, 0.35);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 760px) {
+      .em-data-box {
+        grid-template-columns: 1fr;
+      }
+      .em-matching-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .em-select {
+        width: 100%;
+        min-width: 0;
+      }
+      .em-banner-btns {
+        justify-content: flex-start;
+      }
+      .em-lock-card {
+        padding: 26px 20px;
+      }
+    }
   </style>
 </head>
 <body>
