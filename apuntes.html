@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cuaderno Oficial Timonel Vela y Motor · BairesNavega (PNA)</title>
   <meta name="description" content="Manual de estudio oficial para Timonel de Yate Vela y Motor (PNA). 13 módulos teóricos (54 capítulos), 71 láminas técnicas interactivas y 130 preguntas de examen oficial." />
 
@@ -163,15 +163,42 @@
       font-weight: 500;
     }
 
-    /* ── Barra Móvil de Píldoras ─────────────────────────────────── */
+    /* ── Barra Móvil de Píldoras y Buscador ──────────────────────── */
+    .mobile-study-bar {
+      display: none;
+      position: sticky;
+      top: var(--header-height);
+      z-index: 90;
+      background: rgba(8, 15, 36, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-direction: column;
+    }
+    .mobile-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 8px 14px 4px 14px;
+    }
+    .mobile-search-wrap .sidebar-search-input {
+      padding: 9px 34px 9px 12px;
+      font-size: 0.85rem;
+      min-height: 40px;
+    }
+    .mobile-search-wrap .sidebar-search-clear {
+      right: 22px;
+      padding: 6px;
+      min-width: 32px;
+      min-height: 32px;
+    }
     .mobile-pills-bar {
       display: none;
       overflow-x: auto;
-      padding: 10px 16px;
+      padding: 8px 14px 10px 14px;
       gap: 6px;
-      background: rgba(8, 15, 36, 0.95);
-      border-bottom: 1px solid var(--border-subtle);
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .mobile-pills-bar::-webkit-scrollbar {
       display: none;
@@ -180,12 +207,17 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #cbd5e1;
-      padding: 5px 12px;
+      padding: 7px 13px;
+      min-height: 36px;
       border-radius: 9999px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
     .mobile-pill.active {
       background: rgba(34, 211, 238, 0.2);
@@ -371,6 +403,112 @@
       border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 20px;
       margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .module-header-main {
+      flex: 1;
+      min-width: 200px;
+    }
+    .btn-jump-quiz {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--accent-gold);
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-jump-quiz:hover {
+      background: rgba(245, 158, 11, 0.26);
+      border-color: var(--accent-gold);
+      color: #ffffff;
+    }
+    .module-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+    .btn-module-nav {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-module-nav:hover {
+      background: rgba(34, 211, 238, 0.15);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+    .btn-module-nav.nav-next {
+      margin-left: auto;
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #a5f3fc;
+    }
+    .no-results-card,
+    .empty-search-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .no-results-icon {
+      font-size: 2.4rem;
+    }
+    .no-results-card h3,
+    .empty-search-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+    .no-results-card p,
+    .empty-search-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 460px;
+    }
+    .btn-primary-action {
+      margin-top: 8px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1px solid var(--accent-cyan);
+      color: #ffffff;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-primary-action:hover {
+      background: var(--accent-cyan);
+      color: #030712;
     }
 
     .module-icon-large {
@@ -1209,7 +1347,7 @@
     /* ── Responsive Mobile / Tablet ──────────────────────────────── */
     @media (max-width: 900px) {
       .app-top-header {
-        padding: 0 14px;
+        padding: 0 12px;
         gap: 8px;
       }
       .brand-title {
@@ -1217,6 +1355,24 @@
       }
       .header-exam-progress {
         display: none;
+      }
+      .app-global-nav {
+        gap: 4px;
+        padding: 3px;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .app-global-nav::-webkit-scrollbar {
+        display: none;
+      }
+      .app-nav-btn {
+        padding: 6px 10px;
+        font-size: 0.74rem;
+        min-height: 36px;
+      }
+      .mobile-study-bar {
+        display: flex;
       }
       .mobile-pills-bar {
         display: flex;
@@ -1229,6 +1385,24 @@
       }
       .module-card {
         padding: 18px 16px;
+      }
+      .module-card-header {
+        gap: 12px;
+      }
+      .btn-jump-quiz {
+        width: 100%;
+        justify-content: center;
+      }
+      .module-footer-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-module-nav {
+        justify-content: center;
+        width: 100%;
+      }
+      .btn-module-nav.nav-next {
+        margin-left: 0;
       }
       .chapter-card {
         padding: 16px 14px;
@@ -1295,7 +1469,30 @@
       .btn-retry-question, .btn-goto-module {
         width: 100%;
         text-align: center;
-        padding: 9px 12px;
+        padding: 10px 12px;
+        min-height: 42px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-top-header {
+        justify-content: center;
+        padding: 0 8px;
+      }
+      .brand-section,
+      .header-actions {
+        display: none;
+      }
+      .app-global-nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .app-nav-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 6px 6px;
+        font-size: 0.72rem;
+        gap: 4px;
       }
     }
   </style>
@@ -1328,8 +1525,14 @@
     </div>
   </header>
 
-  <!-- Píldoras móviles horizontales para smartphones/tablets -->
-  <nav class="mobile-pills-bar" id="mobile-pills-bar" aria-label="Filtro rápido de módulos"></nav>
+  <!-- Barra Sticky Móvil / Tablet: Buscador + Píldoras de Módulos -->
+  <div class="mobile-study-bar">
+    <div class="mobile-search-wrap">
+      <input type="text" id="notes-mobile-search" class="sidebar-search-input" placeholder="🔍 Buscar tema, boya, luz, maniobra..." autocomplete="off" aria-label="Buscar en el manual teórico" />
+      <button id="notes-mobile-search-clear-btn" class="sidebar-search-clear" title="Borrar búsqueda" aria-label="Borrar búsqueda">✕</button>
+    </div>
+    <nav class="mobile-pills-bar" id="mobile-pills-bar" aria-label="Filtro rápido de módulos"></nav>
+  </div>
 
   <!-- Layout de 2 Columnas -->
   <div class="app-layout">

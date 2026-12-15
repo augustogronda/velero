@@ -39,6 +39,16 @@
       -webkit-touch-callout: none;
     }
 
+    /* Permitir copiar definiciones y apuntes técnicos del panel lateral */
+    .part-description,
+    .feature-text,
+    .rig-card-desc,
+    .sheet-note-card,
+    .sheet-row {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
     html, body {
       width: 100%;
       height: 100%;
@@ -794,6 +804,10 @@
       z-index: 40;
     }
 
+    body.info-panel-minimized .bottom-bar {
+      max-width: calc(100vw - 48px) !important;
+    }
+
     .bottom-bar-row {
       display: flex;
       align-items: center;
@@ -1324,10 +1338,18 @@
         z-index: 50;
         padding: 7px 12px;
       }
+      .bottom-bar-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .bottom-bar-row::-webkit-scrollbar { display: none; }
       .btn-cam {
         font-size: 0.72rem;
         padding: 5px 10px;
-        min-height: 34px;
+        min-height: 36px;
       }
       #btn-toggle-middle-drag {
         display: none;
@@ -1406,7 +1428,25 @@
       }
       .badge-bar {
         gap: 4px;
-        margin-bottom: 2px;
+        margin-bottom: 4px;
+        width: 100%;
+      }
+      .app-global-nav {
+        width: 100%;
+        justify-content: space-between;
+        padding: 2px 3px;
+        gap: 3px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .app-global-nav::-webkit-scrollbar { display: none; }
+      .app-nav-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 5px 6px;
+        font-size: 0.68rem;
+        min-height: 34px;
+        gap: 4px;
       }
       .badge {
         font-size: 0.62rem;
@@ -1416,7 +1456,7 @@
         display: none !important;
       }
       h1 {
-        font-size: 1.10rem;
+        font-size: 1.05rem;
         line-height: 1.1;
         margin-bottom: 0px;
       }
@@ -1437,12 +1477,16 @@
       }
       .tabs-nav::-webkit-scrollbar { display: none; }
       .tab-btn {
-        font-size: 0.68rem;
-        padding: 5px 9px;
+        font-size: 0.70rem;
+        padding: 6px 10px;
         white-space: nowrap;
         flex-shrink: 0;
-        border-radius: 7px;
-        min-height: 28px;
+        border-radius: 8px;
+        min-height: 36px;
+      }
+      .part-chip {
+        min-height: 36px;
+        padding: 6px 12px;
       }
 
       /* Selector de aparejos en móvil */
@@ -1625,7 +1669,11 @@
         pointer-events: none;
         transform: translateY(20px);
       }
-      .bottom-bar-row {
+      body.info-panel-minimized .bottom-bar {
+      max-width: calc(100vw - 48px) !important;
+    }
+
+    .bottom-bar-row {
         display: flex;
         align-items: center;
         gap: 6px;
@@ -1674,10 +1722,10 @@
         z-index: 40;
       }
 
-      /* Leyenda wireframe en móvil: compacta, arriba izquierda para no tapar el 3D */
+      /* Leyenda wireframe en móvil: encima de la barra inferior sin tapar el header */
       #wireframe-legend {
-        bottom: auto;
-        top: 8px;
+        top: auto;
+        bottom: calc(136px + env(safe-area-inset-bottom, 0px));
         left: 8px;
         right: 8px;
         width: calc(100vw - 16px);
@@ -1687,6 +1735,7 @@
         padding: 7px 12px;
         border-radius: 10px;
         font-size: 0.64rem;
+        z-index: 45;
       }
       #wireframe-legend .wf-legend-title {
         width: 100%;
@@ -4328,9 +4377,11 @@
       if (!infoPanel) return;
       if (open) {
         infoPanel.classList.remove('panel-minimized');
+        document.body.classList.remove('info-panel-minimized');
         if (btnFloatingPanelToggle) btnFloatingPanelToggle.classList.remove('active');
       } else {
         infoPanel.classList.add('panel-minimized');
+        document.body.classList.add('info-panel-minimized');
         if (btnFloatingPanelToggle) btnFloatingPanelToggle.classList.add('active');
       }
     }

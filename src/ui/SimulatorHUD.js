@@ -492,8 +492,9 @@ export class SimulatorHUD {
         <div class="sim-header-actions">
           <button id="btn-env-settings" class="sim-btn" title="Ajustar brillo del sol, agua y viento 3D">☀️ <span class="btn-text">Luz</span></button>
           <button id="btn-night-toggle" class="sim-btn sim-btn-night" title="Alternar modo noche y luces reglamentarias de navegación">🌙 <span class="btn-text">Noche</span></button>
-          <button id="btn-notes-toggle" class="sim-btn" title="Abrir apuntes rápidos en panel lateral">📖 <span class="btn-text">Panel</span></button>
-          <button id="btn-toggle-hud" class="sim-btn" title="Ocultar interfaz para vista panorámica 3D" aria-label="Ocultar interfaz visual">👁️ <span class="btn-text">HUD</span></button>
+          <button id="btn-notes-toggle" class="sim-btn" title="Abrir apuntes rápidos del tema actual">📖 <span class="btn-text">Guía</span></button>
+          <button id="btn-shortcuts-help" class="sim-btn" title="Atajos de teclado (Desktop)" aria-label="Atajos de teclado">⌨️</button>
+          <button id="btn-toggle-hud" class="sim-btn" title="Ocultar interfaz para vista panorámica 3D (Atajo: H)" aria-label="Ocultar interfaz visual">👁️ <span class="btn-text">HUD</span></button>
         </div>
       </div>
 
@@ -534,11 +535,19 @@ export class SimulatorHUD {
 
     // 1b. Panel de Ajustes de Luz y Agua (Brillo solar, posición y transparencia de oleaje)
     this.envCard = document.createElement('div');
-    this.envCard.className = 'sim-env-card';
+    this.envCard.className = 'sim-env-card sheet-collapsed';
     this.envCard.setAttribute('role', 'dialog');
     this.envCard.setAttribute('aria-label', 'Ajustes de Luz, Agua y Viento');
     this.envCard.style.display = 'none';
     this.envCard.innerHTML = `
+      <div class="ctrl-drawer-handle sheet-drag-handle" id="env-drawer-toggle" role="button" tabindex="0" aria-label="Deslizar ajustes de luz y agua">
+        <div class="drawer-pill"></div>
+        <div class="drawer-bar-info">
+          <span class="dbi-badge">☀️ Luz y Agua</span>
+          <span class="dbi-val">Entorno 3D</span>
+          <span class="dbi-arrow" id="env-dbi-arrow">▲</span>
+        </div>
+      </div>
       <div class="env-card-header">
         <span>☀️ Ajustes de Luz, Agua y Viento</span>
         <button id="btn-env-close" class="btn-env-close" aria-label="Cerrar ajustes de luz">✕</button>
@@ -845,6 +854,14 @@ export class SimulatorHUD {
       </div>
 
       <div class="ctrl-drawer-content" id="ctrl-drawer-content">
+        <div class="sim-mission-bar" id="sim-mission-bar">
+          <span class="mission-text" id="mission-text">🎯 <strong>Práctica 1/3:</strong> Poné el velero en <strong>Ceñida</strong> y cazá las escotas hasta superar <strong>4.5 nudos</strong>.</span>
+          <div class="mission-actions">
+            <button id="btn-mission-next" class="btn-mission-next" style="display:none;">Siguiente ▶</button>
+            <button id="btn-mission-dismiss" class="btn-mission-dismiss" title="Ocultar guía práctica" aria-label="Ocultar práctica">✕</button>
+          </div>
+        </div>
+
         <div class="ctrl-row-presets">
           <span class="ctrl-label">Rumbos de Examen:</span>
           <div class="ctrl-preset-btns">
@@ -854,8 +871,9 @@ export class SimulatorHUD {
             <button class="btn-preset" data-heading="135" title="135°: Viento entra por la aleta (rumbo franco)">Un Largo</button>
             <button class="btn-preset" data-heading="180" title="180°: Viento entra directo por el espejo de popa">Popa</button>
           </div>
-          <button id="btn-auto-trim" class="btn-auto-trim" title="Cazar/filar automáticamente para máximo rendimiento según el rumbo actual">🎯 Trimado Óptimo</button>
+          <button id="btn-auto-trim" class="btn-auto-trim" title="Cazar/filar automáticamente para máximo rendimiento según el rumbo actual (Atajo: T)">🎯 Trimado Óptimo</button>
           <button id="btn-toggle-wind-lines" class="btn-toggle-wind-lines active" title="Alternar líneas de flujo aerodinámico de viento 3D">💨 Viento 3D: ON</button>
+          <button id="btn-toggle-advanced" class="btn-advanced-toggle active" title="Mostrar u ocultar controles manuales detallados">🎚️ Sliders</button>
         </div>
 
         <div class="ctrl-row-weather">
@@ -912,9 +930,10 @@ export class SimulatorHUD {
     this.notesDrawer.setAttribute('aria-label', 'Cuaderno de Estudio Náutico PNA');
     this.notesDrawer.innerHTML = `
       <div class="notes-header">
-        <h3>📖 Cuaderno Oficial Timonel Vela y Motor</h3>
+        <h3>📖 Guía Rápida · Timonel PNA</h3>
         <button id="btn-notes-close" class="btn-notes-close" aria-label="Cerrar cuaderno de apuntes">✕</button>
       </div>
+      <a href="apuntes.html" class="notes-full-portal-link">📚 Abrir Manual Completo y Examen Oficial (130 Q) →</a>
       <div class="notes-search-container">
         <input type="text" id="notes-search-input" class="notes-search-input" placeholder="🔍 Buscar temas, maniobras, boyas, luces, mareas..." autocomplete="off" />
         <button id="btn-notes-search-clear" class="notes-search-clear" title="Borrar búsqueda" style="display:none;">✕</button>
@@ -942,8 +961,51 @@ export class SimulatorHUD {
       <div class="notes-body" id="notes-content"></div>
     `;
     document.body.appendChild(this.notesDrawer);
+
+    // 9. Toast informativo y Modal de Atajos de Teclado (Desktop)
+    this.hudToast = document.createElement('div');
+    this.hudToast.className = 'hud-toast';
+    this.hudToast.setAttribute('role', 'status');
+    this.hudToast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(this.hudToast);
+
+    this.shortcutsModal = document.createElement('div');
+    this.shortcutsModal.className = 'sim-shortcuts-modal';
+    this.shortcutsModal.id = 'sim-shortcuts-modal';
+    this.shortcutsModal.setAttribute('role', 'dialog');
+    this.shortcutsModal.setAttribute('aria-modal', 'true');
+    this.shortcutsModal.setAttribute('aria-label', 'Atajos de teclado del simulador');
+    this.shortcutsModal.innerHTML = `
+      <div class="shortcuts-card">
+        <div class="env-card-header">
+          <span>⌨️ Atajos de Teclado (Desktop)</span>
+          <button id="btn-shortcuts-close" class="btn-env-close" aria-label="Cerrar atajos">✕</button>
+        </div>
+        <div class="shortcuts-list">
+          <div class="shortcut-row"><span>Virar a Babor / Estribor (±5°)</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+          <div class="shortcut-row"><span>Cazar / Filar Escota Mayor</span><span><kbd>A</kbd> <kbd>D</kbd></span></div>
+          <div class="shortcut-row"><span>Cazar / Filar Escota Foque</span><span><kbd>Q</kbd> <kbd>E</kbd></span></div>
+          <div class="shortcut-row"><span>Trimado Óptimo Automático</span><span><kbd>T</kbd></span></div>
+          <div class="shortcut-row"><span>Alternar Modo Día / Noche</span><span><kbd>N</kbd></span></div>
+          <div class="shortcut-row"><span>Ocultar / Mostrar Interfaz (HUD)</span><span><kbd>H</kbd></span></div>
+          <div class="shortcut-row"><span>Abrir / Cerrar esta ayuda</span><span><kbd>?</kbd></span></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(this.shortcutsModal);
+
     this.createLightbox();
     this.populateNotes();
+  }
+
+  showToast(msg, duration = 2600) {
+    if (!this.hudToast) return;
+    this.hudToast.textContent = msg;
+    this.hudToast.classList.add('visible');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      this.hudToast.classList.remove('visible');
+    }, duration);
   }
 
   createLightbox() {
@@ -1441,6 +1503,12 @@ export class SimulatorHUD {
       initialState: 'collapsed'
     });
 
+    const envToggle = document.getElementById('env-drawer-toggle');
+    this.envBS = new MobileBottomSheetController(this.envCard, envToggle, {
+      engine: this.engine,
+      initialState: 'collapsed'
+    });
+
     this.activeBottomSheet = this.controlsBS;
 
     // Toque en el lienzo 3D o fuera de las fichas: en smartphones, colapsar el panel inferior para ver el barco libremente
@@ -1485,6 +1553,9 @@ export class SimulatorHUD {
       btnToggleHud.addEventListener('click', () => {
         const isHidden = document.body.classList.toggle('hud-hidden');
         updateHudButtonUI(isHidden);
+        if (isHidden) {
+          this.showToast('HUD oculto · Tocá "Ver HUD" (o tecla H) para volver');
+        }
       });
     }
 
@@ -1505,17 +1576,18 @@ export class SimulatorHUD {
       });
     }
 
-    // Doble-tap en el lienzo 3D para alternar HUD limpio
+    // Doble-clic (solo mouse/desktop) en el lienzo 3D para alternar HUD limpio sin disparos accidentales en touch
     const webglContainer = document.getElementById('webgl-container');
     if (webglContainer) {
       let lastTapTime = 0;
       webglContainer.addEventListener('pointerup', (e) => {
-        // Solo actuar si el tap fue directo sobre el lienzo canvas
+        if (e.pointerType === 'touch') return;
         if (e.target.tagName !== 'CANVAS') return;
         const now = Date.now();
         if (now - lastTapTime < 320) {
           const isHidden = document.body.classList.toggle('hud-hidden');
           updateHudButtonUI(isHidden);
+          if (isHidden) this.showToast('HUD oculto · Doble clic o tecla H para volver');
         }
         lastTapTime = now;
       });
@@ -1528,6 +1600,10 @@ export class SimulatorHUD {
       btnEnvSettings.addEventListener('click', () => {
         const isClosed = this.envCard.style.display === 'none';
         this.envCard.style.display = isClosed ? 'flex' : 'none';
+        if (isClosed && this.envBS && window.innerWidth <= 767) {
+          this.envBS.snapTo('mid');
+          this.activeBottomSheet = this.envBS;
+        }
       });
     }
     if (btnEnvClose && this.envCard) {
@@ -1535,6 +1611,34 @@ export class SimulatorHUD {
         this.envCard.style.display = 'none';
       });
     }
+
+    // Toggle Controles Avanzados (Sliders)
+    const btnToggleAdv = document.getElementById('btn-toggle-advanced');
+    if (btnToggleAdv && this.controlsCard) {
+      btnToggleAdv.addEventListener('click', () => {
+        const isCollapsed = this.controlsCard.classList.toggle('ctrl-advanced-collapsed');
+        btnToggleAdv.classList.toggle('active', !isCollapsed);
+      });
+    }
+
+    // Misiones educativas guiadas (Modo Viento)
+    this._initGuidedMissions();
+
+    // Modal y atajos de teclado (Desktop)
+    const btnShortcuts = document.getElementById('btn-shortcuts-help');
+    const btnShortcutsClose = document.getElementById('btn-shortcuts-close');
+    if (btnShortcuts && this.shortcutsModal) {
+      btnShortcuts.addEventListener('click', () => this.shortcutsModal.classList.toggle('open'));
+    }
+    if (btnShortcutsClose && this.shortcutsModal) {
+      btnShortcutsClose.addEventListener('click', () => this.shortcutsModal.classList.remove('open'));
+    }
+    if (this.shortcutsModal) {
+      this.shortcutsModal.addEventListener('click', (e) => {
+        if (e.target === this.shortcutsModal) this.shortcutsModal.classList.remove('open');
+      });
+    }
+    this._bindKeyboardShortcuts(updateHudButtonUI);
 
     // Sliders de Brillo Solar y Posición
     const sliderSunBrt = document.getElementById('slider-sun-brightness');
@@ -1645,7 +1749,7 @@ export class SimulatorHUD {
         this.env.setNightMode(night);
         this.boat.setNavigationLights(night, false);
         if (this.otherVessel) this.otherVessel.setNightLights(night);
-        btnNight.textContent = night ? '☀️ Modo Día' : '🌙 Modo Noche';
+        btnNight.innerHTML = night ? '☀️ <span class="btn-text">Día</span>' : '🌙 <span class="btn-text">Noche</span>';
         btnNight.classList.toggle('active', night);
       });
     }
@@ -1723,10 +1827,31 @@ export class SimulatorHUD {
       });
     }
 
-    // Notes drawer
+    // Notes drawer (contextual al modo activo)
     const btnNotesToggle = document.getElementById('btn-notes-toggle');
     const btnNotesClose = document.getElementById('btn-notes-close');
-    if (btnNotesToggle && this.notesDrawer) btnNotesToggle.addEventListener('click', () => this.notesDrawer.classList.toggle('open'));
+    if (btnNotesToggle && this.notesDrawer) {
+      btnNotesToggle.addEventListener('click', () => {
+        const willOpen = !this.notesDrawer.classList.contains('open');
+        this.notesDrawer.classList.toggle('open', willOpen);
+        if (willOpen) {
+          const modeToFilter = {
+            wind: 'modulo2EstabilidadViento',
+            ripa: 'modulo9BarcosRippa',
+            iala: 'modulo4BoyadoIala',
+            anchor: 'modulo7Fondeo'
+          };
+          const targetFilter = modeToFilter[this.currentMode];
+          if (targetFilter) {
+            const pill = this.notesDrawer.querySelector(`.notes-pill[data-filter="${targetFilter}"]`);
+            if (pill) {
+              pill.click();
+              pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+          }
+        }
+      });
+    }
     if (btnNotesClose && this.notesDrawer) btnNotesClose.addEventListener('click', () => this.notesDrawer.classList.remove('open'));
 
     // RIPA controls
@@ -1979,8 +2104,14 @@ export class SimulatorHUD {
     if (select) select.value = key;
 
     if (banner) {
-      banner.textContent = scen.ownBoat.roleLabel;
-      banner.className = `ripa-tactical-banner role-${scen.ownBoat.role}`;
+      const alreadyDone = this.ripa.isCompleted(key);
+      if (alreadyDone) {
+        banner.textContent = scen.ownBoat.roleLabel;
+        banner.className = `ripa-tactical-banner role-${scen.ownBoat.role}`;
+      } else {
+        banner.textContent = '🧭 Analizá el cruce en 3D y elegí la maniobra reglamentaria';
+        banner.className = 'ripa-tactical-banner role-pending';
+      }
     }
 
     if (desc) desc.textContent = scen.description;
@@ -2021,7 +2152,7 @@ export class SimulatorHUD {
     this.env.setNightMode(isNight);
     const btnNight = document.getElementById('btn-night-toggle');
     if (btnNight) {
-      btnNight.textContent = isNight ? '☀️ Modo Día' : '🌙 Modo Noche';
+      btnNight.innerHTML = isNight ? '☀️ <span class="btn-text">Día</span>' : '🌙 <span class="btn-text">Noche</span>';
       btnNight.classList.toggle('active', isNight);
     }
 
@@ -2049,6 +2180,10 @@ export class SimulatorHUD {
 
         if (opt.correct) {
           btn.classList.add('opt-correct');
+          if (banner) {
+            banner.textContent = scen.ownBoat.roleLabel;
+            banner.className = `ripa-tactical-banner role-${scen.ownBoat.role}`;
+          }
           if (feedback) {
             feedback.textContent = opt.feedback;
             feedback.className = 'ripa-feedback feedback-correct';
@@ -2205,5 +2340,139 @@ export class SimulatorHUD {
       mobPoint.textContent = this.wind.pointOfSail;
       mobPoint.className = `mob-pill-badge ${this.wind.pointOfSail.includes('Zona Muerta') ? 'danger' : 'active'}`;
     }
+
+    this._checkGuidedMission();
+  }
+
+  _initGuidedMissions() {
+    this._missions = [
+      {
+        text: '🎯 <strong>Práctica 1/3:</strong> Poné el velero en <strong>Ceñida</strong> y cazá las escotas hasta superar <strong>4.5 nudos</strong>.',
+        doneText: '✅ <strong>¡Excelente ceñida!</strong> Lograste buena velocidad contra el viento con velas bien cazadas.',
+        check: () => this.wind.pointOfSail.toLowerCase().includes('ceñida') && this.wind.boatSpeed >= 4.5
+      },
+      {
+        text: '🎯 <strong>Práctica 2/3:</strong> Cambiá a <strong>Través</strong> o <strong>Un Largo</strong> y filá las escotas hasta lograr <strong>≥ 6.0 nudos</strong>.',
+        doneText: '✅ <strong>¡Rumbo franco dominado!</strong> Al filar escotas aprovechaste la máxima potencia del viento.',
+        check: () => (this.wind.pointOfSail.toLowerCase().includes('través') || this.wind.pointOfSail.toLowerCase().includes('largo')) && this.wind.boatSpeed >= 6.0
+      },
+      {
+        text: '🎯 <strong>Práctica 3/3:</strong> Activá el clima <strong>⚡ Pampero</strong> y tomá <strong>2° Rizo</strong> para navegar con seguridad.',
+        doneText: '🏆 <strong>¡Práctica completada!</strong> Redujiste el paño en temporal para bajar escora y mantener el control.',
+        check: () => this.wind.trueWindSpeed >= 28 && this.weather && this.weather.reefingLevel === 2
+      }
+    ];
+    this._missionIdx = 0;
+    this._missionCompleted = false;
+
+    const bar = document.getElementById('sim-mission-bar');
+    const btnNext = document.getElementById('btn-mission-next');
+    const btnDismiss = document.getElementById('btn-mission-dismiss');
+
+    if (localStorage.getItem('sim-missions-dismissed') === '1' && bar) {
+      bar.style.display = 'none';
+    }
+
+    if (btnNext) {
+      btnNext.addEventListener('click', () => {
+        if (this._missionIdx < this._missions.length - 1) {
+          this._missionIdx++;
+          this._missionCompleted = false;
+          this._renderGuidedMission();
+        } else if (bar) {
+          bar.style.display = 'none';
+          try { localStorage.setItem('sim-missions-dismissed', '1'); } catch (e) {}
+          this.showToast('🏆 ¡Completaste las 3 prácticas de navegación!');
+        }
+      });
+    }
+
+    if (btnDismiss && bar) {
+      btnDismiss.addEventListener('click', () => {
+        bar.style.display = 'none';
+        try { localStorage.setItem('sim-missions-dismissed', '1'); } catch (e) {}
+      });
+    }
+
+    this._renderGuidedMission();
+  }
+
+  _renderGuidedMission() {
+    const bar = document.getElementById('sim-mission-bar');
+    const txt = document.getElementById('mission-text');
+    const btnNext = document.getElementById('btn-mission-next');
+    if (!bar || !txt || !this._missions) return;
+
+    const m = this._missions[this._missionIdx];
+    bar.classList.toggle('mission-done', this._missionCompleted);
+    txt.innerHTML = this._missionCompleted ? m.doneText : m.text;
+    if (btnNext) {
+      btnNext.style.display = this._missionCompleted ? 'inline-block' : 'none';
+      btnNext.textContent = this._missionIdx < this._missions.length - 1 ? 'Siguiente ▶' : 'Finalizar ✓';
+    }
+  }
+
+  _checkGuidedMission() {
+    if (!this._missions || this._missionCompleted || this.currentMode !== 'wind') return;
+    const bar = document.getElementById('sim-mission-bar');
+    if (!bar || bar.style.display === 'none') return;
+    const m = this._missions[this._missionIdx];
+    if (m && m.check()) {
+      this._missionCompleted = true;
+      this._renderGuidedMission();
+    }
+  }
+
+  _bindKeyboardShortcuts(updateHudButtonUI) {
+    window.addEventListener('keydown', (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key === 'Escape' && this.shortcutsModal?.classList.contains('open')) {
+        this.shortcutsModal.classList.remove('open');
+        return;
+      }
+      if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+        this.shortcutsModal?.classList.toggle('open');
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === 'h') {
+        const isHidden = document.body.classList.toggle('hud-hidden');
+        updateHudButtonUI(isHidden);
+        if (isHidden) this.showToast('HUD oculto · Presioná H para volver');
+      } else if (key === 'n') {
+        document.getElementById('btn-night-toggle')?.click();
+      } else if (key === 't' && this.currentMode === 'wind') {
+        this.applyAutoTrim();
+        this.update();
+        this.showToast('🎯 Trimado óptimo aplicado');
+      } else if (e.key === 'ArrowLeft' && this.currentMode === 'wind') {
+        e.preventDefault();
+        const next = (this.wind.boatHeading - 5 + 360) % 360;
+        this.wind.setBoatHeading(next);
+        this.update();
+      } else if (e.key === 'ArrowRight' && this.currentMode === 'wind') {
+        e.preventDefault();
+        const next = (this.wind.boatHeading + 5) % 360;
+        this.wind.setBoatHeading(next);
+        this.update();
+      } else if ((key === 'a' || key === 'd') && this.currentMode === 'wind') {
+        const delta = key === 'a' ? -0.05 : 0.05;
+        const next = Math.min(1, Math.max(0, this.wind.mainSheetTrim + delta));
+        this.wind.setSheetTrim(next, this.wind.jibSheetTrim);
+        const s = document.getElementById('slider-main-sheet');
+        if (s) s.value = Math.round(next * 100);
+        this.update();
+      } else if ((key === 'q' || key === 'e') && this.currentMode === 'wind') {
+        const delta = key === 'q' ? -0.05 : 0.05;
+        const next = Math.min(1, Math.max(0, this.wind.jibSheetTrim + delta));
+        this.wind.setSheetTrim(this.wind.mainSheetTrim, next);
+        const s = document.getElementById('slider-jib-sheet');
+        if (s) s.value = Math.round(next * 100);
+        this.update();
+      }
+    });
   }
 }

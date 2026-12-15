@@ -272,6 +272,8 @@ export class CoursePage {
     let html = '';
     const query = this.searchQuery.trim().toLowerCase();
 
+    const noteKeys = Object.keys(COURSE_NOTES);
+
     for (const key in COURSE_NOTES) {
       if (this.activeFilter !== 'all' && this.activeFilter !== key) continue;
 
@@ -283,14 +285,20 @@ export class CoursePage {
 
       if (filteredSections.length === 0) continue;
 
+      const hasQuiz = cat.moduleNumber !== 'ext' && COURSE_QUIZZES.some(q => q.moduleNumber === cat.moduleNumber);
+      const currentIdx = noteKeys.indexOf(key);
+      const prevKey = currentIdx > 0 ? noteKeys[currentIdx - 1] : null;
+      const nextKey = currentIdx >= 0 && currentIdx < noteKeys.length - 1 ? noteKeys[currentIdx + 1] : null;
+
       html += `
         <article class="module-card" id="mod-${key}">
           <header class="module-card-header">
             <span class="module-icon-large">${cat.icon}</span>
-            <div>
+            <div class="module-header-main">
               <div class="module-eyebrow">PROGRAMA OFICIAL TIMONEL VELA Y MOTOR</div>
               <h2>${cat.title}</h2>
             </div>
+            ${hasQuiz ? `<button class="btn-jump-quiz" data-jump-quiz="mod-quiz-${cat.moduleNumber}">📝 Ir al Test</button>` : ''}
           </header>
 
           <div class="module-sections-list">
@@ -311,7 +319,7 @@ export class CoursePage {
                             <div class="figure-img-wrapper">
                               <img src="${resolvedSrc}" alt="${s.heading}" loading="lazy" onerror="if(!this.dataset.retried){this.dataset.retried=1; const fname=this.src.split('/').pop(); this.src='./imagenes/curso/'+fname;}" />
                               <div class="figure-zoom-overlay">
-                                <span>🔍 Click para ampliar en alta definición</span>
+                                <span>🔍 Tocar para ampliar en alta definición</span>
                               </div>
                             </div>
                             <figcaption class="figure-caption">
@@ -328,6 +336,16 @@ export class CoursePage {
           </div>
 
           ${cat.moduleNumber !== 'ext' ? this.renderModuleQuizSnippet(cat.moduleNumber) : ''}
+
+          ${this.activeFilter !== 'all' ? `
+            <nav class="module-footer-nav" aria-label="Navegación entre módulos">
+              ${prevKey ? `<button class="btn-module-nav nav-prev" data-goto-mod="${prevKey}">← ${COURSE_NOTES[prevKey].icon} ${COURSE_NOTES[prevKey].title.split('·')[0].trim()}</button>` : ''}
+              ${nextKey
+                ? `<button class="btn-module-nav nav-next" data-goto-mod="${nextKey}">${COURSE_NOTES[nextKey].icon} ${COURSE_NOTES[nextKey].title.split('·')[0].trim()} →</button>`
+                : `<button class="btn-module-nav nav-next" data-goto-mod="quiz">📝 Ir al Examen Integral →</button>`
+              }
+            </nav>
+          ` : ''}
         </article>
       `;
     }
@@ -357,12 +375,28 @@ export class CoursePage {
     const clearBtn = document.getElementById('btn-clear-search-empty');
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
-        const input = document.getElementById('notes-global-search');
-        if (input) input.value = '';
-        this.searchQuery = '';
-        this.renderContent();
+        this.setSearchQuery('');
       });
     }
+
+    mainContainer.querySelectorAll('[data-jump-quiz]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetEl = document.getElementById(btn.getAttribute('data-jump-quiz'));
+        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    mainContainer.querySelectorAll('[data-goto-mod]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextFilter = btn.getAttribute('data-goto-mod');
+        if (!nextFilter) return;
+        this.activeFilter = nextFilter;
+        this.renderSidebar();
+        this.renderMobilePills();
+        this.renderContent();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
 
     this.bindQuizOptions(mainContainer);
   }
@@ -390,7 +424,7 @@ export class CoursePage {
     const isApproved = pct >= 70;
 
     return `
-      <div class="module-quiz-box">
+      <div class="module-quiz-box" id="mod-quiz-${qm.moduleNumber}" data-mod-quiz="${qm.moduleNumber}">
         <div class="module-quiz-header">
           <div>
             <div class="quiz-badge">AUTOEVALUACIÓN PNA</div>
@@ -398,8 +432,8 @@ export class CoursePage {
             <p class="quiz-desc">10 preguntas oficiales con justificación técnica inmediata. Aprobación: 70% o superior.</p>
           </div>
           <div class="module-quiz-stats">
-            <span class="quiz-score-num">${correctCount}/${qm.questions.length}</span>
-            <span class="quiz-score-tag ${isApproved ? 'tag-approved' : 'tag-pending'}">
+            <span class="quiz-score-num" data-mod-score-num="${qm.moduleNumber}">${correctCount}/${qm.questions.length}</span>
+            <span class="quiz-score-tag ${isApproved ? 'tag-approved' : 'tag-pending'}" data-mod-score-tag="${qm.moduleNumber}">
               ${answeredCount === 10 ? (isApproved ? '✓ APROBADO' : '⚠️ REPASAR') : `${answeredCount}/10 resp.`}
             </span>
             <button class="btn-reset-module-quiz" data-mod="${qm.moduleNumber}" title="Reiniciar este examen">🔄 Reiniciar</button>
@@ -694,35 +728,110 @@ export class CoursePage {
     this.bindQuizOptions(container);
   }
 
+  findQuestionMeta(qid) {
+    for (const qm of COURSE_QUIZZES) {
+      const idx = qm.questions.findIndex(q => q.id === qid);
+      if (idx !== -1) return { q: qm.questions[idx], qIdx: idx, qm };
+    }
+    return null;
+  }
+
+  updateQuestionPartial(qid) {
+    const meta = this.findQuestionMeta(qid);
+    const oldEl = document.getElementById(`q-box-${qid}`);
+    if (!meta || !oldEl || (this.activeFilter === 'quiz' && this.quizStatusFilter !== 'all')) {
+      const prevScroll = window.scrollY;
+      this.renderSidebar();
+      this.renderMobilePills();
+      this.renderContent();
+      this.updateGlobalExamBadge();
+      requestAnimationFrame(() => window.scrollTo(0, prevScroll));
+      return;
+    }
+
+    const showReviewBtn = this.activeFilter === 'quiz';
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = this.renderQuestionItem(meta.q, meta.qIdx, meta.qm, showReviewBtn).trim();
+    const newEl = wrapper.firstElementChild;
+    oldEl.replaceWith(newEl);
+
+    // Re-bind lightbox & quiz listeners only on the updated card
+    newEl.querySelectorAll('.technical-figure').forEach(fig => {
+      fig.addEventListener('click', () => {
+        const src = fig.getAttribute('data-lightbox');
+        const cap = fig.getAttribute('data-caption');
+        if (src) this.openLightbox(src, cap);
+      });
+    });
+    this.bindQuizOptions(newEl);
+
+    // Update module score badge in-place if present
+    let answeredCount = 0;
+    let correctCount = 0;
+    meta.qm.questions.forEach(q => {
+      if (this.answeredMap[q.id] !== undefined) {
+        answeredCount++;
+        if (this.answeredMap[q.id] === q.correctIndex) correctCount++;
+      }
+    });
+    const pct = answeredCount > 0 ? Math.round((correctCount / meta.qm.questions.length) * 100) : 0;
+    const isApproved = pct >= 70;
+    const scoreNum = document.querySelector(`[data-mod-score-num="${meta.qm.moduleNumber}"]`);
+    const scoreTag = document.querySelector(`[data-mod-score-tag="${meta.qm.moduleNumber}"]`);
+    if (scoreNum) scoreNum.textContent = `${correctCount}/${meta.qm.questions.length}`;
+    if (scoreTag) {
+      scoreTag.className = `quiz-score-tag ${isApproved ? 'tag-approved' : 'tag-pending'}`;
+      scoreTag.textContent = answeredCount === meta.qm.questions.length
+        ? (isApproved ? '✓ APROBADO' : '⚠️ REPASAR')
+        : `${answeredCount}/${meta.qm.questions.length} resp.`;
+    }
+
+    this.renderSidebar();
+    this.renderMobilePills();
+    this.updateGlobalExamBadge();
+
+    // If inside full exam view with 'all' filter, update the top score banner cleanly
+    if (this.activeFilter === 'quiz') {
+      const mainContainer = document.getElementById('course-main-content');
+      if (mainContainer) {
+        let totalQ = 0, totalA = 0, totalC = 0;
+        COURSE_QUIZZES.forEach(qm => {
+          totalQ += qm.questions.length;
+          qm.questions.forEach(q => {
+            if (this.answeredMap[q.id] !== undefined) {
+              totalA++;
+              if (this.answeredMap[q.id] === q.correctIndex) totalC++;
+            }
+          });
+        });
+        const totalPct = totalA > 0 ? Math.round((totalC / totalQ) * 100) : 0;
+        const big = mainContainer.querySelector('.exam-score-big');
+        const pctEl = mainContainer.querySelector('.exam-score-pct');
+        const bar = mainContainer.querySelector('.exam-progress-bar-fill');
+        if (big) big.textContent = `${totalC} / ${totalQ}`;
+        if (pctEl) pctEl.textContent = `${totalPct}% Aciertos`;
+        if (bar) bar.style.width = `${(totalA / totalQ) * 100}%`;
+      }
+    }
+  }
+
   bindQuizOptions(container) {
     container.querySelectorAll('.quiz-opt-btn:not(:disabled)').forEach(btn => {
       btn.addEventListener('click', () => {
-        const prevScroll = window.scrollY;
         const qid = btn.getAttribute('data-qid');
         const optIdx = parseInt(btn.getAttribute('data-idx'), 10);
         this.answeredMap[qid] = optIdx;
         this.saveAnswers();
-
-        this.renderSidebar();
-        this.renderMobilePills();
-        this.renderContent();
-        this.updateGlobalExamBadge();
-        requestAnimationFrame(() => window.scrollTo(0, prevScroll));
+        this.updateQuestionPartial(qid);
       });
     });
 
     container.querySelectorAll('.btn-retry-question').forEach(btn => {
       btn.addEventListener('click', () => {
-        const prevScroll = window.scrollY;
         const qid = btn.getAttribute('data-qid');
         delete this.answeredMap[qid];
         this.saveAnswers();
-
-        this.renderSidebar();
-        this.renderMobilePills();
-        this.renderContent();
-        this.updateGlobalExamBadge();
-        requestAnimationFrame(() => window.scrollTo(0, prevScroll));
+        this.updateQuestionPartial(qid);
       });
     });
 
@@ -784,25 +893,48 @@ export class CoursePage {
     }
   }
 
-  bindEvents() {
-    const searchInput = document.getElementById('notes-global-search');
-    const searchClear = document.getElementById('notes-search-clear-btn');
+  setSearchQuery(val) {
+    this.searchQuery = val;
+    const desktopInput = document.getElementById('notes-global-search');
+    const desktopClear = document.getElementById('notes-search-clear-btn');
+    const mobileInput = document.getElementById('notes-mobile-search');
+    const mobileClear = document.getElementById('notes-mobile-search-clear-btn');
 
-    if (searchInput) {
-      searchInput.addEventListener('input', () => {
-        this.searchQuery = searchInput.value;
-        if (searchClear) searchClear.style.display = this.searchQuery ? 'block' : 'none';
-        this.renderContent();
+    if (desktopInput && desktopInput.value !== val) desktopInput.value = val;
+    if (mobileInput && mobileInput.value !== val) mobileInput.value = val;
+    if (desktopClear) desktopClear.style.display = val ? 'block' : 'none';
+    if (mobileClear) mobileClear.style.display = val ? 'block' : 'none';
+
+    if (val && this.activeFilter === 'quiz') {
+      this.activeFilter = 'all';
+      this.renderSidebar();
+      this.renderMobilePills();
+    }
+    this.renderContent();
+  }
+
+  bindEvents() {
+    const desktopInput = document.getElementById('notes-global-search');
+    const desktopClear = document.getElementById('notes-search-clear-btn');
+    const mobileInput = document.getElementById('notes-mobile-search');
+    const mobileClear = document.getElementById('notes-mobile-search-clear-btn');
+
+    if (desktopInput) {
+      desktopInput.addEventListener('input', () => this.setSearchQuery(desktopInput.value));
+    }
+    if (mobileInput) {
+      mobileInput.addEventListener('input', () => this.setSearchQuery(mobileInput.value));
+    }
+    if (desktopClear && desktopInput) {
+      desktopClear.addEventListener('click', () => {
+        this.setSearchQuery('');
+        desktopInput.focus();
       });
     }
-
-    if (searchClear && searchInput) {
-      searchClear.addEventListener('click', () => {
-        searchInput.value = '';
-        this.searchQuery = '';
-        searchClear.style.display = 'none';
-        this.renderContent();
-        searchInput.focus();
+    if (mobileClear && mobileInput) {
+      mobileClear.addEventListener('click', () => {
+        this.setSearchQuery('');
+        mobileInput.focus();
       });
     }
   }

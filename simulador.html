@@ -58,6 +58,19 @@
       -webkit-touch-callout: none;
     }
 
+    /* Permitir copiar texto educativo en paneles de estudio y explicaciones */
+    .sim-notes-drawer,
+    .sim-notes-drawer *,
+    .ripa-desc,
+    .ripa-feedback,
+    .iala-rules-content,
+    .anchor-advice,
+    .weather-info-box,
+    .tel-eval-box {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
     *:focus-visible {
       outline: 2px solid var(--accent-cyan);
       outline-offset: 2px;
@@ -596,6 +609,11 @@
       background: rgba(245, 158, 11, 0.15);
       border: 1px solid rgba(245, 158, 11, 0.35);
       color: #fbbf24;
+    }
+    .ripa-tactical-banner.role-pending {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
     }
     .ripa-select {
       background: rgba(255,255,255,0.06);
@@ -1786,6 +1804,7 @@
     }
 
     body.hud-hidden .sim-header .sim-brand,
+    body.hud-hidden .sim-header .app-global-nav,
     body.hud-hidden .sim-header .sim-mode-selector,
     body.hud-hidden .sim-header .sim-header-actions button:not(#btn-toggle-hud),
     body.hud-hidden .sim-header .sim-header-actions a,
@@ -1795,8 +1814,170 @@
     body.hud-hidden .sim-ripa-card,
     body.hud-hidden .sim-anchor-card,
     body.hud-hidden .sim-mobile-pill,
+    body.hud-hidden .sim-env-card,
+    body.hud-hidden .sim-mission-bar,
     body.hud-hidden .sim-iala-card {
       display: none !important;
+    }
+
+    /* Toast informativo breve (ej. al ocultar HUD o completar misión) */
+    .hud-toast {
+      position: fixed;
+      bottom: max(64px, calc(env(safe-area-inset-bottom, 0px) + 56px));
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 210;
+      background: rgba(10, 23, 44, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hud-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── BARRA DE MISIONES EDUCATIVAS (Modo Viento) ───────────────── */
+    .sim-mission-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.73rem;
+      color: #e0f2fe;
+    }
+    .sim-mission-bar.mission-done {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #bbf7d0;
+    }
+    .mission-text {
+      flex: 1;
+      line-height: 1.35;
+    }
+    .mission-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .btn-mission-next,
+    .btn-mission-dismiss,
+    .btn-advanced-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.70rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .btn-mission-next:hover,
+    .btn-advanced-toggle:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+    .btn-advanced-toggle.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+    .ctrl-advanced-collapsed .ctrl-row-sliders {
+      display: none !important;
+    }
+
+    /* ── MODAL DE ATAJOS DE TECLADO (Desktop) ─────────────────────── */
+    .sim-shortcuts-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 9, 20, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .sim-shortcuts-modal.open {
+      display: flex;
+    }
+    .shortcuts-card {
+      background: rgba(10, 23, 44, 0.97);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      width: 390px;
+      max-width: calc(100vw - 32px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .shortcuts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .shortcut-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 6px;
+    }
+    .shortcut-row kbd {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+    .notes-full-portal-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .notes-full-portal-link:hover {
+      background: rgba(245, 158, 11, 0.28);
+      color: #ffffff;
     }
 
     /* Ocultar manijas táctiles de cartas especializadas en desktop */
@@ -1885,31 +2066,49 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 6px;
         width: 100%;
         pointer-events: none;
       }
       .sim-brand {
-        padding: 4px 8px;
-        border-radius: 9px;
-        pointer-events: auto;
+        display: none;
       }
-      .sim-badge {
-        font-size: 0.50rem;
-        letter-spacing: 0.05em;
+      .app-global-nav {
+        padding: 2px 3px;
+        gap: 2px;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
       }
-      .sim-brand h1 {
-        font-size: 0.82rem;
-        line-height: 1.1;
+      .app-global-nav::-webkit-scrollbar { display: none; }
+      .app-nav-btn {
+        padding: 4px 7px;
+        font-size: 0.66rem;
+        gap: 3px;
+        min-height: 30px;
+        flex: 1;
+        justify-content: center;
+      }
+      .app-nav-btn .nav-btn-icon {
+        font-size: 0.8rem;
       }
       .sim-header-actions {
         gap: 3px;
         pointer-events: auto;
+        flex-shrink: 0;
+      }
+      #btn-shortcuts-help {
+        display: none;
       }
       .sim-btn {
         padding: 4px 7px;
-        font-size: 0.68rem;
+        font-size: 0.70rem;
         border-radius: 8px;
-        min-height: 28px;
+        min-height: 32px;
+        min-width: 32px;
+        justify-content: center;
       }
       .sim-btn .btn-text {
         display: none;
@@ -1938,7 +2137,7 @@
       .sim-mobile-pill {
         display: flex;
         position: fixed;
-        top: max(72px, calc(env(safe-area-inset-top, 0px) + 68px));
+        top: max(84px, calc(env(safe-area-inset-top, 0px) + 80px));
         left: 50%;
         transform: translateX(-50%);
         z-index: 45;
@@ -2450,20 +2649,21 @@
     }
 
     /* ══════════════════════════════════════════════════════════════════
-       OPTIMIZACIÓN IPAD 9 — 768px–1024px (landscape: 1024×768 logical)
-       Apple HIG: touch targets mínimo 44×44px
+       OPTIMIZACIÓN IPAD / LAPTOP — 768px–1366px
+       Header limpio en 2 filas sin desbordes ni solapamientos
        ══════════════════════════════════════════════════════════════════ */
     @media (min-width: 768px) and (max-width: 1366px) {
-
-      /* Header compacto en iPad/laptop para encajar holgadamente en 1 fila */
       .sim-header {
+        flex-wrap: wrap;
         align-items: center;
-        gap: 6px;
+        justify-content: space-between;
+        gap: 6px 8px;
         left: 10px;
         right: 10px;
       }
       .sim-brand {
-        padding: 4px 8px;
+        order: 1;
+        padding: 4px 10px;
         flex-shrink: 0;
       }
       .sim-brand h1 {
@@ -2472,29 +2672,62 @@
       .sim-badge {
         font-size: 0.52rem;
       }
-      .sim-mode-selector {
-        flex-shrink: 1;
-        gap: 2px;
-        padding: 2px;
-      }
-      .sim-header .mode-tab {
-        min-height: 32px;
-        padding: 4px 7px;
-        font-size: 0.68rem;
-        white-space: nowrap;
+      .app-global-nav {
+        order: 2;
+        padding: 3px 4px;
+        gap: 4px;
         flex-shrink: 0;
+      }
+      .app-nav-btn {
+        padding: 5px 10px;
+        font-size: 0.72rem;
+        min-height: 34px;
       }
       .sim-header-actions {
+        order: 3;
         flex-shrink: 0;
-        gap: 3px;
+        gap: 4px;
       }
       .sim-header .sim-btn {
-        min-height: 32px;
-        padding: 4px 7px;
-        font-size: 0.68rem;
+        min-height: 34px;
+        padding: 4px 8px;
+        font-size: 0.70rem;
         border-radius: 8px;
         white-space: nowrap;
-        gap: 3px;
+        gap: 4px;
+      }
+      .sim-mode-selector {
+        order: 4;
+        width: 100%;
+        justify-content: center;
+        gap: 4px;
+        padding: 3px;
+      }
+      .sim-header .mode-tab {
+        min-height: 34px;
+        padding: 5px 12px;
+        font-size: 0.72rem;
+        white-space: nowrap;
+        flex: 1;
+        max-width: 240px;
+      }
+      /* Posicionar tarjetas flotantes debajo del header de 2 filas sin solapamiento */
+      .sim-compass-card,
+      .sim-telemetry-card,
+      .sim-ripa-card,
+      .sim-iala-card,
+      .sim-anchor-card,
+      .sim-env-card {
+        top: max(112px, calc(env(safe-area-inset-top, 0px) + 106px));
+      }
+      .panel-size-btn {
+        width: 30px;
+        height: 30px;
+        min-width: 30px !important;
+        min-height: 30px !important;
+        max-width: 30px;
+        max-height: 30px;
+        font-size: 0.78rem;
       }
       .ripa-nav-btn {
         min-height: 44px;
@@ -2628,62 +2861,124 @@
 
     /* ── iPad en portrait (768×1024) ────────────────────────────────── */
     @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
-      .sim-header {
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px 10px;
-        top: max(10px, env(safe-area-inset-top, 10px));
-        left: 12px;
-        right: 12px;
-      }
       .sim-brand {
+        display: none;
+      }
+      .app-global-nav {
         order: 1;
-        flex: 0 0 auto;
-        padding: 5px 12px;
-      }
-      .sim-brand h1 {
-        font-size: 0.92rem;
-      }
-      .sim-badge {
-        font-size: 0.58rem;
       }
       .sim-header-actions {
         order: 2;
-        flex: 0 0 auto;
         margin-left: auto;
-        gap: 5px;
       }
-      .sim-header-actions .sim-btn {
-        padding: 5px 8px;
-        font-size: 0.72rem;
+      .sim-header-actions .sim-btn .btn-text {
+        display: none;
       }
       .sim-mode-selector {
         order: 3;
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        gap: 4px;
-        padding: 3px;
       }
-      .sim-mode-selector .mode-tab {
-        flex: 1 1 auto;
-        text-align: center;
-        padding: 7px 6px;
-        font-size: 0.72rem;
-      }
-
-      /* Widgets de rosa y telemetría debajo del header de 2 filas (sin solapamiento) */
       .sim-compass-card {
-        width: 200px;
-        top: max(112px, calc(env(safe-area-inset-top, 0px) + 106px));
+        width: 210px;
+        top: max(110px, calc(env(safe-area-inset-top, 0px) + 104px));
       }
       .sim-telemetry-card {
-        width: 260px;
-        top: max(112px, calc(env(safe-area-inset-top, 0px) + 106px));
+        width: 265px;
+        top: max(110px, calc(env(safe-area-inset-top, 0px) + 104px));
       }
       .ctrl-row-sliders {
         grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* ── Smartphones en orientación horizontal (landscape <= 520px alto) ─ */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .sim-header {
+        top: 6px;
+        left: 8px;
+        right: 8px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .sim-header-top-row {
+        display: contents;
+      }
+      .sim-brand {
+        display: none;
+      }
+      .app-global-nav {
+        order: 1;
+        padding: 2px;
+        gap: 2px;
+      }
+      .app-nav-btn {
+        padding: 3px 7px;
+        font-size: 0.64rem;
+      }
+      .sim-mode-selector {
+        order: 2;
+        width: auto;
+        flex: 1;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        padding: 2px;
+      }
+      .sim-mode-selector .mode-tab {
+        padding: 3px 7px;
+        font-size: 0.64rem;
+        min-height: 28px;
+      }
+      .sim-header-actions {
+        order: 3;
+        gap: 3px;
+      }
+      .sim-btn {
+        padding: 3px 6px;
+        min-height: 28px;
+      }
+      .sim-btn .btn-text {
+        display: none !important;
+      }
+      .sim-compass-card,
+      .sim-telemetry-card {
+        top: 46px !important;
+        transform: scale(0.86);
+        transform-origin: top left;
+      }
+      .sim-telemetry-card {
+        transform-origin: top right;
+      }
+      .sim-ripa-card,
+      .sim-iala-card,
+      .sim-anchor-card,
+      .sim-env-card {
+        top: 46px !important;
+        bottom: 48px !important;
+        height: auto !important;
+        max-height: calc(100dvh - 96px) !important;
+        width: 310px !important;
+        left: auto !important;
+        right: 8px !important;
+        transform: none !important;
+        border-radius: 14px !important;
+      }
+      .sim-controls-panel {
+        max-height: 38px;
+      }
+      .sim-controls-panel.drawer-open {
+        max-height: 58dvh;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .panel-size-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        max-width: 32px;
+        max-height: 32px;
       }
     }
 

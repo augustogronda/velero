@@ -2,8 +2,12 @@
 // Compatible con vite-plugin-pwa injectManifest strategy
 // Los assets pre-cacheables son inyectados por el plugin en el build
 
-const CACHE_NAME = 'nautico-v7';
+const CACHE_NAME = 'nautico-v8';
 const OFFLINE_URL = './simulador.html';
+const EXTERNAL_CDN_ALLOWLIST = [
+  'cdnjs.cloudflare.com',
+  'cdn.jsdelivr.net'
+];
 
 // Lista de assets a pre-cachear (inyectada por vite-plugin-pwa en el build)
 // eslint-disable-next-line no-undef
@@ -41,8 +45,25 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Solo interceptar misma origen
-  if (url.origin !== location.origin) return;
+  // Interceptar misma origen y CDNs de Three.js usados por index.html para soporte offline
+  const isAllowedCdn = EXTERNAL_CDN_ALLOWLIST.includes(url.hostname);
+  if (url.origin !== location.origin && !isAllowedCdn) return;
+
+  if (isAllowedCdn) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && (response.status === 200 || response.type === 'opaque')) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
 
   // HTML: Network first, fallback a cache
   if (request.headers.get('accept')?.includes('text/html')) {
