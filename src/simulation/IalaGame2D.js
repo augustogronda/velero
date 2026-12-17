@@ -1088,10 +1088,10 @@ export class IalaGame2D {
       </div>
 
       <div class="iala2d-touch-speed">
-        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-down" aria-label="Reducir">−</button>
-        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-up" aria-label="Aumentar">+</button>
-        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-out" title="Alejar">🔍−</button>
-        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-in" title="Acercar">🔍+</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-down" aria-label="Reducir potencia" style="display:none;">Motor −</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-up" aria-label="Aumentar potencia" style="display:none;">Motor +</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-out" title="Alejar mapa">🔍−</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-in" title="Acercar mapa">🔍+</button>
       </div>
     `;
 
@@ -1384,6 +1384,30 @@ export class IalaGame2D {
 
     const trimRow = this.root.querySelector('#iala2d-row-trim');
     if (trimRow) trimRow.style.display = (c.propulsion === 'sail' && !c.autoTrim) ? 'flex' : 'none';
+
+    // Mostrar botones contextuales de Motor o Escota solo cuando aplican (con etiqueta clara)
+    const btnDown = this.root.querySelector('#iala2d-t-down');
+    const btnUp = this.root.querySelector('#iala2d-t-up');
+    if (btnDown && btnUp) {
+      if (c.propulsion === 'motor') {
+        btnDown.style.display = 'inline-flex';
+        btnUp.style.display = 'inline-flex';
+        btnDown.textContent = 'Motor −';
+        btnUp.textContent = 'Motor +';
+        btnDown.title = 'Reducir potencia de motor (↓ / S)';
+        btnUp.title = 'Aumentar potencia de motor (↑ / W)';
+      } else if (!c.autoTrim) {
+        btnDown.style.display = 'inline-flex';
+        btnUp.style.display = 'inline-flex';
+        btnDown.textContent = 'Filar';
+        btnUp.textContent = 'Cazar';
+        btnDown.title = 'Filar / soltar escota (↓ / S)';
+        btnUp.title = 'Cazar / tensar escota (↑ / W)';
+      } else {
+        btnDown.style.display = 'none';
+        btnUp.style.display = 'none';
+      }
+    }
   }
 
   loadMission(id) {
