@@ -192,6 +192,54 @@
       pointer-events: none;
     }
 
+    .iala2d-mission-compact {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: fit-content;
+      max-width: 100%;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      color: #e0f2fe;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .iala2d-mc-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .iala2d-mc-arrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      transition: transform 0.18s ease;
+    }
+
+    .iala2d-mission-dock:not(.collapsed) .iala2d-mc-arrow {
+      transform: rotate(180deg);
+    }
+
+    .iala2d-mission-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .iala2d-mission-dock.collapsed .iala2d-mission-body {
+      display: none;
+    }
+
     .iala2d-mission-pills {
       display: flex;
       gap: 5px;
@@ -606,24 +654,77 @@
     @media (max-width: 860px) {
       .nav2d-header {
         flex-wrap: wrap;
-        padding: max(6px, env(safe-area-inset-top, 6px)) 10px 6px;
-        gap: 6px;
+        padding: max(6px, env(safe-area-inset-top, 6px)) 8px 6px;
+        gap: 5px;
       }
       .nav2d-brand { display: none; }
-      .app-global-nav { flex: 1; justify-content: center; overflow-x: auto; scrollbar-width: none; }
-      .app-global-nav::-webkit-scrollbar { display: none; }
-      .app-nav-btn { padding: 5px 8px; font-size: 0.7rem; }
-      .iala2d-mission-dock { top: 96px; left: 10px; width: min(320px, calc(100vw - 20px)); }
-      .iala2d-mb-desc { display: none; }
-      .iala2d-config-panel, .iala2d-legend-panel { top: 96px; max-height: calc(100vh - 190px); }
-      .iala2d-bridge-console {
-        bottom: 66px;
-        padding: 5px 8px;
-        gap: 6px;
-        max-width: calc(100vw - 20px);
+      .app-global-nav {
+        width: 100%;
+        justify-content: space-between;
         overflow-x: auto;
+        scrollbar-width: none;
+        padding: 2px 3px;
       }
-      .iala2d-compass-wrap { width: 48px; height: 48px; }
+      .app-global-nav::-webkit-scrollbar { display: none; }
+      .app-nav-btn {
+        padding: 4px 7px;
+        font-size: 0.68rem;
+        gap: 4px;
+      }
+      .nav2d-header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+      .nav2d-header-actions .iala2d-icon-btn {
+        flex: 1;
+        padding: 5px 6px;
+        font-size: 0.7rem;
+        text-align: center;
+      }
+      .iala2d-mission-dock {
+        top: 90px;
+        left: 8px;
+        width: calc(100vw - 16px);
+      }
+      .iala2d-mission-compact {
+        width: 100%;
+        padding: 5px 10px;
+        font-size: 0.72rem;
+      }
+      .iala2d-mb-desc { display: none; }
+      .iala2d-config-panel, .iala2d-legend-panel {
+        top: 90px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+        max-height: calc(100vh - 200px);
+      }
+      .iala2d-bridge-console {
+        bottom: 58px;
+        padding: 5px 7px;
+        gap: 5px;
+        width: calc(100vw - 16px);
+        max-width: calc(100vw - 16px);
+        justify-content: space-between;
+      }
+      .iala2d-bridge-gauges {
+        flex: 1;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .iala2d-bridge-gauges::-webkit-scrollbar { display: none; }
+      .iala2d-inst-item {
+        min-width: 60px;
+        padding: 4px 6px;
+        border-radius: 8px;
+      }
+      .iala2d-inst-lbl { font-size: 0.54rem; }
+      .iala2d-inst-val { font-size: 0.74rem; }
+      .iala2d-compass-wrap { width: 44px; height: 44px; }
+      .iala2d-touch-steer { bottom: max(10px, env(safe-area-inset-bottom, 10px)); left: 8px; gap: 6px; }
+      .iala2d-touch-speed { bottom: max(10px, env(safe-area-inset-bottom, 10px)); right: 8px; gap: 5px; }
       .iala2d-tbtn { padding: 8px 11px; font-size: 0.76rem; }
     }
   </style>

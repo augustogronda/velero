@@ -880,22 +880,29 @@ export class IalaGame2D {
     this.root.innerHTML = `
       <canvas id="iala2d-canvas" class="iala2d-canvas"></canvas>
 
-      <!-- Dock Izquierdo: Misiones + Tracker de Waypoint en vivo -->
-      <div class="iala2d-mission-dock">
-        <div class="iala2d-mission-pills" id="iala2d-mission-pills">
-          ${MISSIONS.map(m => `
-            <button class="iala2d-pill ${m.id === 'free' ? 'active' : ''}" data-mission="${m.id}" title="${m.title}">${m.short}</button>
-          `).join('')}
-        </div>
+      <!-- Dock Izquierdo: Barra compacta colapsable en mobile + Selector de Misiones -->
+      <div class="iala2d-mission-dock" id="iala2d-mission-dock">
+        <button class="iala2d-mission-compact" id="iala2d-mission-toggle" aria-expanded="false" title="Mostrar u ocultar misiones">
+          <span class="iala2d-mc-text" id="iala2d-mc-text">🌊 Libre · Elegir misión</span>
+          <span class="iala2d-mc-arrow" id="iala2d-mc-arrow">▾</span>
+        </button>
 
-        <div class="iala2d-mission-banner" id="iala2d-mission-banner">
-          <div class="iala2d-mb-top">
-            <div class="iala2d-mb-title" id="iala2d-mb-title">🌊 Navegación Libre</div>
+        <div class="iala2d-mission-body" id="iala2d-mission-body">
+          <div class="iala2d-mission-pills" id="iala2d-mission-pills">
+            ${MISSIONS.map(m => `
+              <button class="iala2d-pill ${m.id === 'free' ? 'active' : ''}" data-mission="${m.id}" title="${m.title}">${m.short}</button>
+            `).join('')}
           </div>
-          <div class="iala2d-mb-desc" id="iala2d-mb-desc"></div>
-          <div class="iala2d-wp-tracker" id="iala2d-wp-tracker" style="display:none;">
-            <span id="iala2d-wp-name">🎯 Próximo punto</span>
-            <span id="iala2d-wp-dist">0.00 MN · 000°</span>
+
+          <div class="iala2d-mission-banner" id="iala2d-mission-banner">
+            <div class="iala2d-mb-top">
+              <div class="iala2d-mb-title" id="iala2d-mb-title">🌊 Navegación Libre</div>
+            </div>
+            <div class="iala2d-mb-desc" id="iala2d-mb-desc"></div>
+            <div class="iala2d-wp-tracker" id="iala2d-wp-tracker" style="display:none;">
+              <span id="iala2d-wp-name">🎯 Próximo punto</span>
+              <span id="iala2d-wp-dist">0.00 MN · 000°</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1102,8 +1109,29 @@ export class IalaGame2D {
 
   // ── Eventos ─────────────────────────────────────────────────────────────────
   bindEvents() {
+    // Colapsar / expandir panel de misiones (especialmente útil en mobile)
+    const missionDock = this.root.querySelector('#iala2d-mission-dock');
+    const missionToggle = this.root.querySelector('#iala2d-mission-toggle');
+    if (missionDock && missionToggle) {
+      // En mobile arranca colapsado para no tapar el mapa
+      if (window.innerWidth <= 860) {
+        missionDock.classList.add('collapsed');
+      }
+      missionToggle.addEventListener('click', () => {
+        const isCollapsed = missionDock.classList.toggle('collapsed');
+        missionToggle.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+    }
+
     this.root.querySelectorAll('[data-mission]').forEach(btn => {
-      btn.addEventListener('click', () => this.loadMission(btn.getAttribute('data-mission')));
+      btn.addEventListener('click', () => {
+        this.loadMission(btn.getAttribute('data-mission'));
+        // En mobile, cerrar automáticamente al elegir misión para despejar el mapa
+        if (window.innerWidth <= 860 && missionDock) {
+          missionDock.classList.add('collapsed');
+          if (missionToggle) missionToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
     });
 
     const btnProp = document.getElementById('iala2d-btn-prop');
@@ -1721,8 +1749,9 @@ export class IalaGame2D {
       depthFill.style.backgroundColor = isDanger ? '#ef4444' : (isWarn ? '#f59e0b' : '#22c55e');
     }
 
-    // Tracker de próximo Waypoint (distancia en MN y marcación)
+    // Tracker de próximo Waypoint (distancia en MN y marcación) + barra compacta mobile
     const wpBox = this.root.querySelector('#iala2d-wp-tracker');
+    const mcText = this.root.querySelector('#iala2d-mc-text');
     const mission = MISSIONS.find(m => m.id === this.currentMissionId);
     if (wpBox) {
       if (mission && mission.waypoints.length > 0 && !this.missionDone) {
@@ -1730,17 +1759,21 @@ export class IalaGame2D {
         if (wp) {
           const dx = wp.x - b.x;
           const dy = wp.y - b.y;
-          const distNm = Math.hypot(dx, dy) / 1040; // escala visual consistente con barra 0.5 MN
+          const distNm = Math.hypot(dx, dy) / 1040;
           const brg = normalizeDeg(Math.atan2(dx, -dy) * RAD2DEG);
+          const brgStr = `${String(Math.round(brg)).padStart(3, '0')}°`;
           setTxt('#iala2d-wp-name', `🎯 ${wp.label} (${this.waypointIndex + 1}/${mission.waypoints.length})`);
-          setTxt('#iala2d-wp-dist', `${distNm.toFixed(2)} MN · ${String(Math.round(brg)).padStart(3, '0')}°`);
+          setTxt('#iala2d-wp-dist', `${distNm.toFixed(2)} MN · ${brgStr}`);
+          if (mcText) mcText.textContent = `🎯 ${wp.label} (${this.waypointIndex + 1}/${mission.waypoints.length}) · ${distNm.toFixed(2)} MN ${brgStr}`;
           wpBox.style.display = 'flex';
         }
       } else if (mission && this.missionDone) {
         setTxt('#iala2d-wp-name', `🏆 Misión completada`);
         setTxt('#iala2d-wp-dist', `Varaduras: ${this.groundings}`);
+        if (mcText) mcText.textContent = `🏆 ${mission.short} completada · Varaduras: ${this.groundings}`;
         wpBox.style.display = 'flex';
       } else {
+        if (mcText) mcText.textContent = `🌊 Libre · Elegir misión`;
         wpBox.style.display = 'none';
       }
     }
