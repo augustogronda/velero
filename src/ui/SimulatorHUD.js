@@ -503,7 +503,7 @@ export class SimulatorHUD {
       <div class="sim-mode-selector" role="tablist" aria-label="Ejes temáticos del simulador">
         <button class="mode-tab active" role="tab" id="tab-wind" aria-selected="true" aria-controls="sim-controls-panel" data-mode="wind" title="Física de viento real, aparente y trimado">🧭 Viento & Clima</button>
         <button class="mode-tab" role="tab" id="tab-ripa" aria-selected="false" data-mode="ripa" title="Reglamento Internacional para Prevenir Abordajes: 10 ejercicios interactivos">⚖️ RIPA (10 Cruces)</button>
-        <button class="mode-tab" role="tab" id="tab-iala" aria-selected="false" data-mode="iala" title="Juego 2D Pixel-Art · Río de la Plata · Balizamiento IALA Región B y Viento">🗺️ Balizamiento IALA B (2D)</button>
+        <button class="mode-tab" role="tab" id="tab-iala" aria-selected="false" data-mode="iala" title="Navegación 2D Pixel-Art · Carta Náutica del Río de la Plata, Balizamiento IALA Región B y Viento">🗺️ Navegación 2D & IALA B</button>
         <button class="mode-tab" role="tab" id="tab-anchor" aria-selected="false" data-mode="anchor" title="Reglas y física de fondeo, filado y círculo de borneo">⚓ Fondeo & Borneo</button>
       </div>
     `;
