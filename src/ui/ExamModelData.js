@@ -454,6 +454,7 @@ export const EXAM_MODEL_QUESTIONS = [
       { key: 'e', label: 'Figura E (2 palos: trinquete adelante, mayor igual o más alto atrás)', correct: '2 - GOLETA' }
     ],
     choices: ['1 - CAT', '2 - GOLETA', '3 - SLOOP', '4 - QUECHE', '5 - CUTTER'],
+    fixedOrder: true,
     explanation: 'El aparejo Cat lleva un solo palo muy a proa y una única vela; el Sloop lleva 1 palo con mayor y 1 vela de proa; el Cutter lleva 1 palo con mayor y 2 o más velas de proa; el Queche (Ketch) tiene 2 palos con el mayor adelante y el de mesana más pequeño a popa (pero a proa de la mecha del timón); y la Goleta tiene 2 o más palos siendo el de proa (trinquete) de menor o igual altura que el mayor.',
     tip: 'Regla rápida: 1 vela = Cat; 1 palo + 1 foque = Sloop; 1 palo + 2 foques = Cutter; palo chico atrás = Queche; palo alto atrás = Goleta.'
   },
@@ -476,14 +477,14 @@ export const EXAM_MODEL_QUESTIONS = [
       { key: 'p8', label: '8 (Pala sumergida a popa para gobernar el rumbo)', correct: 'Timón' }
     ],
     choices: [
-      'Mástil / Palo',
-      'Foque / Vela de proa',
-      'Estay de popa / Popel',
-      'Botavara',
-      'Cockpit / Bañera',
-      'Espejo / Popa',
       'Quillote',
-      'Timón'
+      'Botavara',
+      'Espejo / Popa',
+      'Foque / Vela de proa',
+      'Timón',
+      'Mástil / Palo',
+      'Cockpit / Bañera',
+      'Estay de popa / Popel'
     ],
     explanation: 'Conocer las partes esenciales del velero (palo/mástil, velas, jarcia firme como el estay de popa/popel, botavara, cockpit/bañera, espejo de popa, quillote y timón) es base de toda maniobra y comunicación segura a bordo.',
     tip: 'Distinguí bien: el Quillote está al centro bajo el casco (contrarresta escora y abatimiento) y el Timón está bien a popa (gobierna la dirección).'
@@ -510,9 +511,9 @@ export const EXAM_MODEL_QUESTIONS = [
       { key: 's9', label: '9 · Obra sumergida debajo de la línea de flotación', correct: 'Obra Viva' }
     ],
     choices: [
-      'Proa', 'Popa', 'Babor', 'Estribor',
-      'Amura', 'Través', 'Aleta',
-      'Eslora', 'Manga', 'Obra Muerta', 'Obra Viva'
+      'Través', 'Obra Viva', 'Estribor', 'Eslora',
+      'Popa', 'Amura', 'Obra Muerta', 'Babor',
+      'Aleta', 'Proa', 'Manga'
     ],
     explanation: 'Mirando de popa hacia proa: Babor queda a la izquierda y Estribor a la derecha. Cada banda se divide en Amura (proa), Través (centro) y Aleta (popa). El largo es la Eslora, el ancho es la Manga; lo sumergido es la Obra Viva (carena) y lo que emerge sobre la línea de flotación es la Obra Muerta.',
     tip: 'Truco para no confundir: la Obra VIVA es la que "vive" dentro del agua.'
@@ -540,7 +541,7 @@ export const EXAM_MODEL_QUESTIONS = [
     moduleNumber: 7,
     type: 'input',
     prompt: '¿De cuánto debe ser el margen mínimo de seguridad para navegar?',
-    placeholder: 'Ej: 0,30 mts',
+    placeholder: 'Escribí tu respuesta (en metros o cm)...',
     acceptedAnswers: ['0.30', '0,30', '0.3', '0,3', '0.30m', '0,30m', '0.30mts', '0,30mts', '0.30metros', '0,30metros', '30cm', '30centimetros', '0.3m', '0,3m', '0.3mts', '0,3mts'],
     displayAnswer: '0,30 mts (30 cm)',
     explanation: 'El margen mínimo de seguridad (agua bajo la quilla) exigido en los cálculos de navegación costera y paso por canales en el Río de la Plata es de 0,30 metros (30 cm), tal como se aplica también en el problema de mareas de la pregunta 14.',
@@ -592,12 +593,12 @@ export const EXAM_MODEL_QUESTIONS = [
     ],
     itemChoices: {
       def: [
-        'A: Tipo sólidos, B: Tipo líquidos y C: Tipo eléctricos',
         'A: sólidos, B: gaseosos',
+        'A: Tipo sólidos, B: Tipo líquidos y C: Tipo eléctricos',
         'A: grasas, B: eléctricos'
       ],
-      telas: ['Categoría A (Sólidos)', 'Categoría B (Líquidos inflamables)', 'Categoría C (Eléctricos)'],
-      aceites: ['Categoría A (Sólidos)', 'Categoría B (Líquidos inflamables)', 'Categoría C (Eléctricos)']
+      telas: ['Categoría B (Líquidos inflamables)', 'Categoría C (Eléctricos)', 'Categoría A (Sólidos)'],
+      aceites: ['Categoría C (Eléctricos)', 'Categoría A (Sólidos)', 'Categoría B (Líquidos inflamables)']
     },
     explanation: 'Los fuegos reglamentarios de a bordo se clasifican en: Clase A (combustibles sólidos que dejan brasas: madera, telas, cortinados, papel), Clase B (líquidos inflamables y grasas: nafta, gasoil, aceites) y Clase C (instalaciones y equipos eléctricos bajo tensión).',
     tip: 'A = Arde dejando cenizas (sólidos) · B = Bencina/combustibles (líquidos) · C = Corriente (eléctricos).'
@@ -609,7 +610,7 @@ export const EXAM_MODEL_QUESTIONS = [
     moduleNumber: 12,
     type: 'input',
     prompt: 'El Matafuego de polvo químico sirve para extinguir fuegos de qué tipo:',
-    placeholder: 'Ej: A, B y C (o ABC)',
+    placeholder: 'Escribí tu respuesta...',
     acceptedAnswers: ['abc', 'aybyc', 'abyc', 'a,byc', 'tipoabc', 'clasesabc', 'claseabc', 'solidos,liquidosyelectricos', 'solidosliquidosyelectricos'],
     displayAnswer: 'Tipo A, B y C (Triclase ABC)',
     explanation: 'El matafuego de polvo químico seco triclase (ABC) es el exigido a bordo por Prefectura Naval Argentina porque apaga eficazmente fuegos Clase A (sólidos), Clase B (líquidos inflamables) y Clase C (eléctricos, ya que no conduce la electricidad).',
@@ -693,6 +694,7 @@ export const EXAM_MODEL_QUESTIONS = [
       'A la tarde (19:35 hs)'
     ],
     correctIndex: 1,
+    fixedOrder: true,
     explanation: 'Profundidad necesaria = Calado (0,70 m) + Margen de seguridad (0,30 m) = 1,00 m. Profundidad real disponible = Punto crítico (0,30 m) + Altura de marea + Corrección meteorológica (-0,30 m) = Altura de marea. • Mañana (06:34): 0,43 m (insuficiente ❌) • Mediodía (12:00): 1,30 m (≥ 1,00 m ✅, sobran 0,30 m) • Tarde (19:35): 0,70 m (insuficiente ❌).',
     tip: 'Fórmula clave: Sondaje + Marea ± Corrección viento ≥ Calado + Margen de seguridad.'
   },
@@ -713,12 +715,12 @@ export const EXAM_MODEL_QUESTIONS = [
       { key: 'vela_cd', label: 'Vela · Entre C y D, ¿quién debe maniobrar para apartarse?', correct: 'C (recibe el viento por babor)' }
     ],
     itemChoices: {
-      ab: ['Pasa A', 'Pasa B'],
-      bc: ['Pasa B', 'Pasa C'],
+      ab: ['Pasa B', 'Pasa A'],
+      bc: ['Pasa C', 'Pasa B'],
       cd: ['Pasa C', 'Pasa D'],
-      da: ['Pasa D', 'Pasa A'],
-      vela_ab: ['A (está a barlovento)', 'B (está a sotavento)'],
-      vela_cd: ['C (recibe el viento por babor)', 'D (recibe el viento por estribor)']
+      da: ['Pasa A', 'Pasa D'],
+      vela_ab: ['B (está a sotavento)', 'A (está a barlovento)'],
+      vela_cd: ['D (recibe el viento por estribor)', 'C (recibe el viento por babor)']
     },
     explanation: '• Buques a motor (RIPA Regla 15): quien ve al otro por su costado de estribor debe ceder el paso. B ve a A por estribor (pasa A); C ve a B por estribor (pasa B); D ve a C por estribor (pasa C); A ve a D por estribor (pasa D). • Buques a vela (RIPA Regla 12): Entre A y B ambos reciben el viento por babor (misma amura), por lo que maniobra A por estar a barlovento. Entre C y D reciben el viento por bandas contrarias, por lo que maniobra C por estar amurado a babor.',
     tip: 'Motor: el que viene por tu ESTRIBOR tiene paso. Vela: distinta amura → maniobra BABOR; misma amura → maniobra BARLOVENTO.'
@@ -736,7 +738,7 @@ export const EXAM_MODEL_QUESTIONS = [
       { key: 'babor', label: 'Luz de Babor (color y ángulo)', correct: 'Roja · 112,5°' },
       { key: 'estela', label: 'Luz de Estela / Alcance (color y ángulo)', correct: 'Blanca · 135°' }
     ],
-    choices: ['Verde · 112,5°', 'Roja · 112,5°', 'Blanca · 135°', 'Blanca · 225°', 'Amarilla · 135°'],
+    choices: ['Blanca · 225°', 'Roja · 112,5°', 'Amarilla · 135°', 'Verde · 112,5°', 'Blanca · 135°'],
     explanation: 'Según el RIPA (Regla 21): la luz de costado de Estribor es VERDE con un sector de 112,5°; la de Babor es ROJA con un sector de 112,5°; y la luz de alcance o estela a popa es BLANCA con un sector de 135°. Sumados completan los 360° del horizonte (112,5° + 112,5° + 135° = 360°).',
     tip: 'Verificá siempre la suma: 112,5° (verde) + 112,5° (roja) + 135° (blanca) = 360°.'
   },
@@ -769,6 +771,7 @@ export const EXAM_MODEL_QUESTIONS = [
       'Ninguno de los mencionados'
     ],
     correctIndex: 2,
+    fixedOrder: true,
     explanation: 'El puño superior de la vela donde se afirma la driza para izarla se llama "Puño de Driza" (o de pena). Como las opciones solo mencionan Puño de Amura y Puño de Escota, la respuesta correcta es "Ninguno de los mencionados".',
     tip: 'Los 3 puños de una vela triangular: Driza (arriba), Amura (adelante-abajo) y Escota (atrás-abajo).'
   },
@@ -784,6 +787,7 @@ export const EXAM_MODEL_QUESTIONS = [
       'Región "B"'
     ],
     correctIndex: 1,
+    fixedOrder: true,
     explanation: 'Toda América (incluida la República Argentina), Japón, Corea y Filipinas pertenecen al Sistema IALA Región "B", donde al entrar desde el mar hacia puerto las boyas ROJAS (cónicas, pares) quedan a ESTRIBOR y las VERDES (cilíndricas, impares) quedan a BABOR.',
     tip: 'Argentina = IALA Región B ("Rojo a Estribor al entrar de mar a puerto").'
   },
@@ -809,6 +813,7 @@ export const EXAM_MODEL_QUESTIONS = [
       '4 - Señales Especiales',
       '5 - Peligro aislado'
     ],
+    fixedOrder: true,
     explanation: 'En IALA Región B (Argentina): Negra-Roja-Negra con 2 esferas = Peligro Aislado; Roja y Blanca vertical con 1 esfera = Aguas Seguras; Roja cónica = Veril de Estribor; Amarilla con aspa = Señal Especial; Verde cilíndrica = Veril de Babor.',
     tip: 'No caigas en la trampa de Región A: en Argentina (Región B) la ROJA es Estribor y la VERDE es Babor.'
   },
@@ -835,7 +840,7 @@ export const EXAM_MODEL_QUESTIONS = [
     moduleNumber: 6,
     type: 'input',
     prompt: 'Si deseo navegar a un rumbo verdadero de 130° en una zona donde la declinación magnética es de 8° al W, ¿cuál será mi rumbo magnético?',
-    placeholder: 'Ej: 138°',
+    placeholder: 'Escribí tu respuesta (en grados)...',
     acceptedAnswers: ['138', '138°', '138grados', '138deg'],
     displayAnswer: '138°',
     explanation: 'La relación entre rumbos es Rv = Rm + Dm (siendo W negativo y E positivo). Despejando: Rm = Rv − Dm = 130° − (−8°) = 130° + 8° = 138°. Al pasar de Rumbo Verdadero a Rumbo Magnético, la declinación Oeste (W) se SUMA.',
@@ -949,6 +954,7 @@ export const EXAM_MODEL_QUESTIONS = [
       'Será igual'
     ],
     correctIndex: 0,
+    fixedOrder: true,
     explanation: 'Sí, es cierto. El Viento Aparente es la suma vectorial del Viento Real más el Viento Propio (generado por el avance del barco). Navegando con viento real de popa, el viento propio se opone y se RESTA al viento real (se siente menos viento); navegando contra vientos de proa (ceñida), ambos se SUMAN (se siente mucho más viento).',
     tip: 'Ceñida (proa) → Viento Aparente = Real + Propio (más fuerte). Popa → Aparente = Real − Propio (más suave).'
   }

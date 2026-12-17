@@ -17,7 +17,42 @@ export class CoursePage {
     this.examModelUnlocked = sessionStorage.getItem('pna_exam_model_unlocked') === '1';
     this.answeredMap = this.loadAnswers();
     this.examModelAnswers = this.loadExamModelAnswers();
+    this.examModelChoiceOrders = {};
+    this.examModelMatchingOrders = {};
+    this.initExamModelShuffles();
     this.init();
+  }
+
+  shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  initExamModelShuffles(onlyQid = null) {
+    const targets = onlyQid
+      ? EXAM_MODEL_QUESTIONS.filter(q => q.id === onlyQid)
+      : EXAM_MODEL_QUESTIONS;
+
+    targets.forEach(q => {
+      if (q.type === 'choice' && Array.isArray(q.options)) {
+        const indices = q.options.map((_, i) => i);
+        this.examModelChoiceOrders[q.id] = q.fixedOrder ? indices : this.shuffleArray(indices);
+      } else if (q.type === 'matching') {
+        if (q.itemChoices) {
+          const perItem = {};
+          Object.keys(q.itemChoices).forEach(k => {
+            perItem[k] = q.fixedOrder ? q.itemChoices[k].slice() : this.shuffleArray(q.itemChoices[k]);
+          });
+          this.examModelMatchingOrders[q.id] = perItem;
+        } else if (Array.isArray(q.choices)) {
+          this.examModelMatchingOrders[q.id] = q.fixedOrder ? q.choices.slice() : this.shuffleArray(q.choices);
+        }
+      }
+    });
   }
 
   loadExamModelAnswers() {
@@ -1106,16 +1141,18 @@ export class CoursePage {
     let bodyHtml = '';
 
     if (q.type === 'choice') {
+      const order = this.examModelChoiceOrders[q.id] || q.options.map((_, i) => i);
       bodyHtml = `
         <div class="quiz-card-options">
-          ${q.options.map((opt, optIdx) => {
+          ${order.map((origIdx, displayIdx) => {
+            const opt = q.options[origIdx];
             let btnClass = 'quiz-opt-btn em-choice-btn';
             let statusIcon = '';
             if (ev.answered) {
-              if (optIdx === q.correctIndex) {
+              if (origIdx === q.correctIndex) {
                 btnClass += ' correct';
                 statusIcon = '<span class="opt-status-icon">✓</span>';
-              } else if (optIdx === ans) {
+              } else if (origIdx === ans) {
                 btnClass += ' wrong';
                 statusIcon = '<span class="opt-status-icon">✕</span>';
               } else {
@@ -1124,8 +1161,8 @@ export class CoursePage {
             }
             const disabled = ev.answered ? 'disabled' : '';
             return `
-              <button class="${btnClass}" data-em-qid="${q.id}" data-em-idx="${optIdx}" ${disabled}>
-                <span class="opt-letter">${String.fromCharCode(65 + optIdx)}</span>
+              <button class="${btnClass}" data-em-qid="${q.id}" data-em-idx="${origIdx}" ${disabled}>
+                <span class="opt-letter">${String.fromCharCode(65 + displayIdx)}</span>
                 <span class="opt-label">${opt}</span>
                 ${statusIcon}
               </button>
@@ -1153,7 +1190,10 @@ export class CoursePage {
       bodyHtml = `
         <div class="em-matching-list">
           ${q.items.map(it => {
-            const choices = (q.itemChoices && q.itemChoices[it.key]) ? q.itemChoices[it.key] : q.choices;
+            const shuffledMap = this.examModelMatchingOrders[q.id];
+            const choices = (q.itemChoices && q.itemChoices[it.key])
+              ? ((shuffledMap && shuffledMap[it.key]) || q.itemChoices[it.key])
+              : (Array.isArray(shuffledMap) ? shuffledMap : q.choices);
             const selVal = savedVals[it.key] || '';
             const itemOk = ev.answered && selVal === it.correct;
             const itemErr = ev.answered && selVal !== it.correct;
@@ -1189,8 +1229,11 @@ export class CoursePage {
     let answerCompareHtml = '';
     if (ev.answered) {
       if (q.type === 'choice') {
-        const correctLetter = String.fromCharCode(65 + q.correctIndex);
-        const userLetter = String.fromCharCode(65 + ans);
+        const order = this.examModelChoiceOrders[q.id] || q.options.map((_, i) => i);
+        const correctPos = order.indexOf(q.correctIndex);
+        const userPos = order.indexOf(ans);
+        const correctLetter = String.fromCharCode(65 + (correctPos >= 0 ? correctPos : q.correctIndex));
+        const userLetter = String.fromCharCode(65 + (userPos >= 0 ? userPos : ans));
         answerCompareHtml = !ev.correct ? `
           <div class="expl-compare">
             <div class="expl-compare-row row-yours">
@@ -1310,6 +1353,7 @@ export class CoursePage {
       resetBtn.addEventListener('click', () => {
         if (confirm('¿Estás seguro de que deseas borrar todas las respuestas del Modelo de Examen?')) {
           this.examModelAnswers = {};
+          this.initExamModelShuffles();
           this.saveExamModelAnswers();
           this.renderSidebar();
           this.renderMobilePills();
@@ -1415,6 +1459,7 @@ export class CoursePage {
       btn.addEventListener('click', () => {
         const qid = btn.getAttribute('data-em-retry');
         delete this.examModelAnswers[qid];
+        this.initExamModelShuffles(qid);
         this.saveExamModelAnswers();
         rerenderPreserveScroll();
       });
