@@ -1097,8 +1097,27 @@ export class IalaGame2D {
       <div class="iala2d-touch-speed">
         <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-down" aria-label="Reducir potencia" style="display:none;">Motor −</button>
         <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-up" aria-label="Aumentar potencia" style="display:none;">Motor +</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-btn-map" title="Ver carta completa y tu posición">🗺️</button>
         <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-out" title="Alejar mapa">🔍−</button>
         <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-in" title="Acercar mapa">🔍+</button>
+      </div>
+
+      <!-- Modal de Carta Completa (ideal para mobile y vista general) -->
+      <div class="iala2d-map-modal" id="iala2d-map-modal" style="display:none;">
+        <div class="iala2d-map-card">
+          <div class="iala2d-cfg-header">
+            <span>🗺️ Carta Completa · Río de la Plata</span>
+            <button class="iala2d-cfg-close" id="iala2d-map-close" aria-label="Cerrar mapa">✕</button>
+          </div>
+          <div class="iala2d-map-canvas-wrap">
+            <canvas id="iala2d-map-canvas" width="680" height="480"></canvas>
+          </div>
+          <div class="iala2d-map-legend">
+            <span><i class="dot-you"></i> Tu posición</span>
+            <span><i class="dot-wp"></i> Próximo objetivo</span>
+            <span><i class="dot-red"></i> Roja / <i class="dot-green"></i> Verde / <i class="dot-white"></i> Cardinal</span>
+          </div>
+        </div>
       </div>
     `;
 
@@ -1268,6 +1287,25 @@ export class IalaGame2D {
     this.root.querySelector('#iala2d-zoom-out').addEventListener('click', () => {
       this.camera.zoom = clamp(this.camera.zoom / 1.2, 0.42, 2.2);
     });
+
+    // Modal de Carta Completa (mobile / desktop)
+    this.mapModalOpen = false;
+    const mapModal = this.root.querySelector('#iala2d-map-modal');
+    const btnMap = this.root.querySelector('#iala2d-btn-map');
+    const btnMapClose = this.root.querySelector('#iala2d-map-close');
+    const setMapOpen = (open) => {
+      this.mapModalOpen = open;
+      if (mapModal) mapModal.style.display = open ? 'flex' : 'none';
+      if (btnMap) btnMap.classList.toggle('active', open);
+      if (open) this.renderFullMapModal();
+    };
+    if (btnMap) btnMap.addEventListener('click', () => setMapOpen(!this.mapModalOpen));
+    if (btnMapClose) btnMapClose.addEventListener('click', () => setMapOpen(false));
+    if (mapModal) {
+      mapModal.addEventListener('click', (e) => {
+        if (e.target === mapModal) setMapOpen(false);
+      });
+    }
     this.canvas.addEventListener('wheel', (e) => {
       if (!this.active) return;
       e.preventDefault();
@@ -1838,6 +1876,118 @@ export class IalaGame2D {
 
     // 10. Minimapa y escala en Millas Náuticas (MN)
     this.drawMinimap(ctx, w, h);
+
+    // 11. Si el modal de carta completa está abierto, actualizarlo en vivo
+    if (this.mapModalOpen) {
+      this.renderFullMapModal();
+    }
+  }
+
+  renderFullMapModal() {
+    const mc = this.root.querySelector('#iala2d-map-canvas');
+    if (!mc) return;
+    const g = mc.getContext('2d');
+    const mw = mc.width;
+    const mh = mc.height;
+    const sx = mw / WORLD_W;
+    const sy = mh / WORLD_H;
+
+    g.save();
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, mw, mh);
+
+    // Mapa base pixel-art
+    const mapImg = this.config.showShoals ? this.mapCanvasShoals : this.mapCanvasClean;
+    g.drawImage(mapImg, 0, 0, mw, mh);
+
+    // Ejes de los canales
+    g.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+    g.setLineDash([5, 4]);
+    g.lineWidth = 1.5;
+    for (const ch of ALL_CHANNELS) {
+      g.beginPath();
+      ch.pts.forEach((pt, i) => i === 0 ? g.moveTo(pt.x * sx, pt.y * sy) : g.lineTo(pt.x * sx, pt.y * sy));
+      g.stroke();
+    }
+    g.setLineDash([]);
+
+    // Nombres de puertos y bancos
+    g.font = 'bold 11px monospace';
+    g.fillStyle = 'rgba(248, 250, 252, 0.9)';
+    g.textAlign = 'left';
+    g.fillText('SAN ISIDRO', 12, 355 * sy);
+    g.fillText('PTO. OLIVOS', 12, 875 * sy);
+    g.fillText('DÁRSENA N.', 12, 1920 * sy);
+
+    if (this.config.showShoals) {
+      g.font = 'bold 9px monospace';
+      g.fillStyle = 'rgba(254, 240, 138, 0.85)';
+      g.textAlign = 'center';
+      for (const s of SHOALS) {
+        g.fillText(s.name, s.cx * sx, s.cy * sy);
+      }
+    }
+
+    // Boyas IALA B
+    for (const buoy of this.buoys) {
+      g.fillStyle = buoy.lightColor;
+      g.beginPath();
+      g.arc(buoy.x * sx, buoy.y * sy, 3.2, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = 'rgba(15, 23, 42, 0.8)';
+      g.lineWidth = 1;
+      g.stroke();
+    }
+
+    // Waypoint actual pulsante
+    const pulse = 0.5 + 0.5 * Math.sin(this.elapsed * 5);
+    const mission = MISSIONS.find(m => m.id === this.currentMissionId);
+    if (mission && mission.waypoints[this.waypointIndex] && !this.missionDone) {
+      const wp = mission.waypoints[this.waypointIndex];
+      const wx = wp.x * sx;
+      const wy = wp.y * sy;
+      g.strokeStyle = `rgba(56, 189, 248, ${0.6 + pulse * 0.4})`;
+      g.lineWidth = 2.5;
+      g.beginPath();
+      g.arc(wx, wy, 10 + pulse * 5, 0, Math.PI * 2);
+      g.stroke();
+      g.font = 'bold 10px monospace';
+      g.fillStyle = '#38bdf8';
+      g.textAlign = 'center';
+      g.fillText(`🎯 ${wp.label}`, wx, wy - 16);
+    }
+
+    // Tu posición actual (halo pulsante + flecha de rumbo)
+    const bx = this.boat.x * sx;
+    const by = this.boat.y * sy;
+    g.fillStyle = `rgba(56, 189, 248, ${0.25 + pulse * 0.25})`;
+    g.beginPath();
+    g.arc(bx, by, 12 + pulse * 6, 0, Math.PI * 2);
+    g.fill();
+
+    g.save();
+    g.translate(bx, by);
+    g.rotate(this.boat.hdg * DEG2RAD);
+    g.fillStyle = '#ffffff';
+    g.strokeStyle = '#0f172a';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(0, -10);
+    g.lineTo(6, 7);
+    g.lineTo(0, 4);
+    g.lineTo(-6, 7);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.restore();
+
+    // Norte
+    g.font = 'bold 12px monospace';
+    g.fillStyle = '#38bdf8';
+    g.textAlign = 'right';
+    g.fillText('N ↑', mw - 12, 20);
+
+    g.restore();
   }
 
   drawNauticalChartDetails(ctx) {
