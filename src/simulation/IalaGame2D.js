@@ -1306,6 +1306,27 @@ export class IalaGame2D {
     window.addEventListener('resize', () => {
       if (this.active) this.resizeCanvas();
     });
+
+    // Bloquear doble-tap zoom y pinch-zoom nativo de Safari en iPad / iOS
+    let lastTouchEnd = 0;
+    this.root.addEventListener('touchend', (e) => {
+      if (!this.active) return;
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const now = Date.now();
+      if (now - lastTouchEnd <= 320) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    this.root.addEventListener('dblclick', (e) => {
+      if (!this.active) return;
+      e.preventDefault();
+    });
+
+    document.addEventListener('gesturestart', (e) => {
+      if (this.active) e.preventDefault();
+    }, { passive: false });
   }
 
   openBuoyInspector(b) {
