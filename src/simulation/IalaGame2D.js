@@ -932,9 +932,9 @@ export class IalaGame2D {
             <span class="iala2d-inst-lbl">RUMBO</span>
             <span class="iala2d-inst-val" id="iala2d-val-hdg">300° NW</span>
           </div>
-          <div class="iala2d-inst-item">
-            <span class="iala2d-inst-lbl">SOG</span>
-            <span class="iala2d-inst-val" id="iala2d-val-sog">0.0 kt</span>
+          <div class="iala2d-inst-item" title="Velocidad sobre el fondo (SOG) en nudos">
+            <span class="iala2d-inst-lbl">VELOCIDAD</span>
+            <span class="iala2d-inst-val" id="iala2d-val-sog">0.0 nudos</span>
           </div>
           <div class="iala2d-inst-item" id="iala2d-inst-depth">
             <span class="iala2d-inst-lbl">SONDA</span>
@@ -1673,7 +1673,7 @@ export class IalaGame2D {
     const b = this.boat;
     const setTxt = (id, txt) => { const el = this.root.querySelector(id); if (el) el.textContent = txt; };
     setTxt('#iala2d-val-hdg', `${String(Math.round(b.hdg)).padStart(3, '0')}° ${this.degToCardinal(b.hdg)}`);
-    setTxt('#iala2d-val-sog', `${b.sog.toFixed(1)} kt`);
+    setTxt('#iala2d-val-sog', `${b.sog.toFixed(1)} nudos`);
     setTxt('#iala2d-val-depth', `${b.depth.toFixed(2)} m`);
     setTxt('#iala2d-val-wind', `${Math.round(this.liveWindSpeed)} kt ${this.degToCardinal(this.liveWindDir)}`);
     setTxt('#iala2d-val-pos', this.config.propulsion === 'sail' ? b.pointOfSail : `Motor ${Math.round(b.throttle * 100)}%`);
