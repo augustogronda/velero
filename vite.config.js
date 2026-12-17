@@ -12,6 +12,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         simulador: resolve(__dirname, 'simulador.html'),
+        navegacion2d: resolve(__dirname, 'navegacion2d.html'),
         nomenclatura: resolve(__dirname, 'index.html'),
         apuntes: resolve(__dirname, 'apuntes.html')
       }

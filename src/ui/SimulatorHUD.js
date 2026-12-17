@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { COURSE_NOTES, COURSE_QUIZZES } from './CourseNotes.js';
 import { RIPA_SCENARIOS } from '../simulation/RipaEngine.js';
 import { WEATHER_PRESETS } from '../simulation/WeatherSystem.js';
-import { IalaGame2D } from '../simulation/IalaGame2D.js';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // PanelManager — Sistema de paneles con 3 estados snap: collapsed | normal | expanded
@@ -375,8 +374,7 @@ export class SimulatorHUD {
     this.engine = engine;
     this.windVis = windVisualizer;
 
-    this.currentMode = 'wind'; // 'wind', 'ripa', 'iala', 'anchor'
-    this.ialaGame2D = new IalaGame2D();
+    this.currentMode = 'wind'; // 'wind', 'ripa', 'anchor'
 
     // ── Optimización Three.js para iPad: limitar DPR a 2x ───────────
     if (this.engine && this.engine.renderer) {
@@ -486,6 +484,9 @@ export class SimulatorHUD {
           <a href="simulador.html" class="app-nav-btn active" title="Simulador interactivo 3D de navegación, viento real/aparente y RIPA">
             <span class="nav-btn-icon">🧭</span> <span class="nav-btn-text">Simulador 3D</span>
           </a>
+          <a href="navegacion2d.html" class="app-nav-btn" title="Juego 2D pixel-art del Río de la Plata: carta náutica, boyado IALA B y viento">
+            <span class="nav-btn-icon">🗺️</span> <span class="nav-btn-text">Navegación 2D</span>
+          </a>
           <a href="apuntes.html" class="app-nav-btn" title="Manual teórico oficial completo y banco de exámenes PNA">
             <span class="nav-btn-icon">📖</span> <span class="nav-btn-text">Apuntes & Examen</span>
           </a>
@@ -503,7 +504,6 @@ export class SimulatorHUD {
       <div class="sim-mode-selector" role="tablist" aria-label="Ejes temáticos del simulador">
         <button class="mode-tab active" role="tab" id="tab-wind" aria-selected="true" aria-controls="sim-controls-panel" data-mode="wind" title="Física de viento real, aparente y trimado">🧭 Viento & Clima</button>
         <button class="mode-tab" role="tab" id="tab-ripa" aria-selected="false" data-mode="ripa" title="Reglamento Internacional para Prevenir Abordajes: 10 ejercicios interactivos">⚖️ RIPA (10 Cruces)</button>
-        <button class="mode-tab" role="tab" id="tab-iala" aria-selected="false" data-mode="iala" title="Navegación 2D Pixel-Art · Carta Náutica del Río de la Plata, Balizamiento IALA Región B y Viento">🗺️ Navegación 2D & IALA B</button>
         <button class="mode-tab" role="tab" id="tab-anchor" aria-selected="false" data-mode="anchor" title="Reglas y física de fondeo, filado y círculo de borneo">⚓ Fondeo & Borneo</button>
       </div>
     `;
@@ -2017,9 +2017,6 @@ export class SimulatorHUD {
     if (this.iala && typeof this.iala.setActive === 'function') {
       this.iala.setActive(false);
     }
-    if (this.ialaGame2D && typeof this.ialaGame2D.setActive === 'function') {
-      this.ialaGame2D.setActive(false);
-    }
     if (this.anchor && typeof this.anchor.setActive === 'function') {
       this.anchor.setActive(false);
     }
@@ -2051,11 +2048,6 @@ export class SimulatorHUD {
         this.ripaBS.snapTo('mid');
       }
       this.loadRipaScenario(this.ripa.currentScenarioKey);
-    } else if (mode === 'iala') {
-      // Modo 2D Pixel-Art del Río de la Plata (reemplaza la vista 3D de IALA B)
-      if (this.ialaGame2D) {
-        this.ialaGame2D.setActive(true);
-      }
     } else if (mode === 'anchor') {
       this._showPanel(this.anchorCard, 'flex');
       this.activeBottomSheet = this.anchorBS;
@@ -2435,7 +2427,6 @@ export class SimulatorHUD {
       }
 
       const key = e.key.toLowerCase();
-      if (this.currentMode === 'iala') return;
       if (key === 'h') {
         const isHidden = document.body.classList.toggle('hud-hidden');
         updateHudButtonUI(isHidden);

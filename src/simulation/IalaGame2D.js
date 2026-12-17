@@ -857,63 +857,151 @@ export class IalaGame2D {
     this.mapCanvasClean = renderMap(false);
   }
 
-  // ── Creación del DOM ────────────────────────────────────────────────────────
+  // ── Creación del DOM (HUD de Puente de Mando + Leyenda + Consola SVG) ───────
   createDOM() {
     this.root = document.createElement('div');
     this.root.id = 'iala-game-2d-root';
     this.root.className = 'iala2d-root';
     this.root.style.display = 'none';
 
+    const headerActionsHost = document.getElementById('nav2d-header-actions');
+    const actionsHtml = `
+      <button class="iala2d-icon-btn active" id="iala2d-btn-prop" title="Cambiar entre Vela y Motor (M)">⛵ Vela</button>
+      <button class="iala2d-icon-btn" id="iala2d-btn-night" title="Alternar Día / Noche (N)">☀️ Día</button>
+      <button class="iala2d-icon-btn" id="iala2d-btn-legend" title="Leyenda rápida IALA B y símbolos de carta SHN">📘 Leyenda</button>
+      <button class="iala2d-icon-btn" id="iala2d-btn-cfg" title="Configurar Velocidad, Viento, Corriente y Carta">⚙️ Viento</button>
+      <button class="iala2d-icon-btn" id="iala2d-btn-reset" title="Reiniciar posición">🔄</button>
+    `;
+
+    if (headerActionsHost) {
+      headerActionsHost.innerHTML = actionsHtml;
+    }
+
     this.root.innerHTML = `
       <canvas id="iala2d-canvas" class="iala2d-canvas"></canvas>
 
-      <!-- Barra superior de Misiones y Acciones rápidas -->
-      <div class="iala2d-topbar">
+      <!-- Dock Izquierdo: Misiones + Tracker de Waypoint en vivo -->
+      <div class="iala2d-mission-dock">
         <div class="iala2d-mission-pills" id="iala2d-mission-pills">
           ${MISSIONS.map(m => `
             <button class="iala2d-pill ${m.id === 'free' ? 'active' : ''}" data-mission="${m.id}" title="${m.title}">${m.short}</button>
           `).join('')}
         </div>
 
-        <div class="iala2d-top-actions">
-          <button class="iala2d-icon-btn active" id="iala2d-btn-prop" title="Cambiar entre Vela y Motor (M)">⛵ Vela</button>
-          <button class="iala2d-icon-btn" id="iala2d-btn-night" title="Alternar Día / Noche (N)">☀️ Día</button>
-          <button class="iala2d-icon-btn" id="iala2d-btn-cfg" title="Configurar Velocidad, Viento, Corriente y Carta">⚙️ Viento y Río</button>
-          <button class="iala2d-icon-btn" id="iala2d-btn-reset" title="Reiniciar posición">🔄</button>
+        <div class="iala2d-mission-banner" id="iala2d-mission-banner">
+          <div class="iala2d-mb-top">
+            <div class="iala2d-mb-title" id="iala2d-mb-title">🌊 Navegación Libre</div>
+          </div>
+          <div class="iala2d-mb-desc" id="iala2d-mb-desc"></div>
+          <div class="iala2d-wp-tracker" id="iala2d-wp-tracker" style="display:none;">
+            <span id="iala2d-wp-name">🎯 Próximo punto</span>
+            <span id="iala2d-wp-dist">0.00 MN · 000°</span>
+          </div>
         </div>
       </div>
 
-      <!-- Banner de Objetivo de Misión -->
-      <div class="iala2d-mission-banner" id="iala2d-mission-banner">
-        <div class="iala2d-mb-title" id="iala2d-mb-title">🌊 Navegación Libre</div>
-        <div class="iala2d-mb-desc" id="iala2d-mb-desc"></div>
+      <!-- Consola de Puente Inferior (Brújula SVG + Instrumentos + Escala Velocidad) -->
+      <div class="iala2d-bridge-console" id="iala2d-instruments">
+        <div class="iala2d-compass-wrap" title="Compás: Proa (blanco), Viento TWD (celeste) y COG (ámbar)">
+          <svg viewBox="0 0 80 80" width="100%" height="100%">
+            <circle cx="40" cy="40" r="36" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.55" />
+            <circle cx="40" cy="40" r="28" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="2 3" />
+            <text x="40" y="13" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700" font-family="monospace">N</text>
+            <text x="69" y="43" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" font-family="monospace">E</text>
+            <text x="40" y="73" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" font-family="monospace">S</text>
+            <text x="11" y="43" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" font-family="monospace">W</text>
+            <!-- Vector Viento (desde TWD hacia el centro) -->
+            <g id="iala2d-svg-wind" transform="rotate(120 40 40)">
+              <line x1="40" y1="8" x2="40" y2="23" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
+              <polygon points="40,26 36,19 44,19" fill="#38bdf8" />
+            </g>
+            <!-- Vector COG -->
+            <g id="iala2d-svg-cog" transform="rotate(300 40 40)">
+              <line x1="40" y1="40" x2="40" y2="16" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2" />
+            </g>
+            <!-- Aguja de Proa (HDG) -->
+            <g id="iala2d-svg-hdg" transform="rotate(300 40 40)">
+              <polygon points="40,17 45,44 40,39 35,44" fill="#f8fafc" stroke="#0f172a" stroke-width="0.8" />
+            </g>
+            <circle cx="40" cy="40" r="2.8" fill="#38bdf8" />
+          </svg>
+        </div>
+
+        <div class="iala2d-bridge-gauges">
+          <div class="iala2d-inst-item">
+            <span class="iala2d-inst-lbl">RUMBO</span>
+            <span class="iala2d-inst-val" id="iala2d-val-hdg">300° NW</span>
+          </div>
+          <div class="iala2d-inst-item">
+            <span class="iala2d-inst-lbl">SOG</span>
+            <span class="iala2d-inst-val" id="iala2d-val-sog">0.0 kt</span>
+          </div>
+          <div class="iala2d-inst-item" id="iala2d-inst-depth">
+            <span class="iala2d-inst-lbl">SONDA</span>
+            <span class="iala2d-inst-val" id="iala2d-val-depth">4.50 m</span>
+            <div class="iala2d-depth-bar"><div class="iala2d-depth-fill" id="iala2d-depth-fill"></div></div>
+          </div>
+          <div class="iala2d-inst-item">
+            <span class="iala2d-inst-lbl">VIENTO</span>
+            <span class="iala2d-inst-val" id="iala2d-val-wind">13 kt SE</span>
+          </div>
+          <div class="iala2d-inst-item">
+            <span class="iala2d-inst-lbl">AMURA</span>
+            <span class="iala2d-inst-val" id="iala2d-val-pos">Través</span>
+          </div>
+          <div class="iala2d-inst-item">
+            <span class="iala2d-inst-lbl">RITMO SIM</span>
+            <div class="iala2d-spd-stepper">
+              <button class="iala2d-mini-btn" id="iala2d-spd-dec" title="Más lento">−</button>
+              <span class="iala2d-inst-val" id="iala2d-val-simspd">0.55x</span>
+              <button class="iala2d-mini-btn" id="iala2d-spd-inc" title="Más rápido">+</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Panel de Instrumentos -->
-      <div class="iala2d-instruments" id="iala2d-instruments">
-        <div class="iala2d-inst-item">
-          <span class="iala2d-inst-lbl">RUMBO</span>
-          <span class="iala2d-inst-val" id="iala2d-val-hdg">300°</span>
+      <!-- Panel Leyenda Rápida IALA B + Carta Náutica SHN (Izquierda) -->
+      <aside class="iala2d-legend-panel" id="iala2d-legend-panel">
+        <div class="iala2d-cfg-header">
+          <span>📘 Leyenda · IALA Región B & Carta SHN</span>
+          <button class="iala2d-cfg-close" id="iala2d-legend-close" aria-label="Cerrar leyenda">✕</button>
         </div>
-        <div class="iala2d-inst-item">
-          <span class="iala2d-inst-lbl">SOG</span>
-          <span class="iala2d-inst-val" id="iala2d-val-sog">0.0 kt</span>
+        <div class="iala2d-cfg-body">
+          <div class="iala2d-legend-list">
+            <div class="iala2d-legend-item">
+              <strong>🔴 Veril Estribor (Pares · Cónica):</strong> Entrando de río/mar a puerto va por tu <em>Estribor (derecha)</em>. Luz <code>Fl R</code>.
+            </div>
+            <div class="iala2d-legend-item">
+              <strong>🟢 Veril Babor (Impares · Cilíndrica):</strong> Entrando a puerto va por tu <em>Babor (izquierda)</em>. Luz <code>Fl G</code>.
+            </div>
+            <div class="iala2d-legend-item">
+              <strong>🔀 Bifurcaciones (Canal Preferido):</strong><br/>
+              • <code>CP-E</code> (Verde-Roja-Verde, <code>Fl(2+1) G</code>): canal principal a Estribor (dejala a babor).<br/>
+              • <code>CP-B</code> (Roja-Verde-Roja, <code>Fl(2+1) R</code>): canal principal a Babor (dejala a estribor).
+            </div>
+            <div class="iala2d-legend-item">
+              <strong>🧭 Cardinales (reloj de destellos blancos):</strong><br/>
+              • <strong>N</strong> ▲▲ (Negra/Amarilla): <code>Q</code> continuo (12h)<br/>
+              • <strong>E</strong> ◆ (N-A-N): <code>Q(3)</code> (3h)<br/>
+              • <strong>S</strong> ▼▼ (Amarilla/Negra): <code>Q(6)+LFl</code> (6h)<br/>
+              • <strong>W</strong> ⧗ (A-N-A): <code>Q(9)</code> (9h)
+            </div>
+            <div class="iala2d-legend-item">
+              <strong>⚫🔴 Peligro Aislado (2 esferas):</strong> <code>Fl(2) W</code> · rodear con resguardo.<br/>
+              <strong>🔴⚪ Recalada / Aguas Seguras:</strong> <code>Iso W</code> · inicio de canal.<br/>
+              <strong>🟡 Especial (X amarilla):</strong> <code>Fl Y</code> · regatas / cables.
+            </div>
+            <div class="iala2d-legend-item">
+              <strong>🗺️ Símbolos de Carta SHN:</strong><br/>
+              • Flecha <strong>con flecos</strong> = Marea Creciente · <strong>lisa</strong> = Bajante.<br/>
+              • Fondo: <code>F</code> Fango · <code>A</code> Arena · <code>A.F</code> Arena/Fango · <code>P</code> Piedra.<br/>
+              • <code>⚓</code> Fondeadero · <code>☩</code> Casco a pique · Rosa magenta <code>Dm 9° W</code>.
+            </div>
+          </div>
         </div>
-        <div class="iala2d-inst-item" id="iala2d-inst-depth">
-          <span class="iala2d-inst-lbl">SONDA</span>
-          <span class="iala2d-inst-val" id="iala2d-val-depth">4.5 m</span>
-        </div>
-        <div class="iala2d-inst-item">
-          <span class="iala2d-inst-lbl">VIENTO</span>
-          <span class="iala2d-inst-val" id="iala2d-val-wind">13 kt SE</span>
-        </div>
-        <div class="iala2d-inst-item iala2d-inst-wide">
-          <span class="iala2d-inst-lbl">AMURA / ESTADO</span>
-          <span class="iala2d-inst-val" id="iala2d-val-pos">Través</span>
-        </div>
-      </div>
+      </aside>
 
-      <!-- Panel Configurable de Velocidad, Viento, Corriente, Marea y Carta -->
+      <!-- Panel Configurable de Velocidad, Viento, Corriente, Marea y Carta (Derecha) -->
       <aside class="iala2d-config-panel" id="iala2d-config-panel">
         <div class="iala2d-cfg-header">
           <span>⚙️ Condiciones · Viento y Carta</span>
@@ -993,26 +1081,17 @@ export class IalaGame2D {
       <!-- Toast / Alerta -->
       <div class="iala2d-alert" id="iala2d-alert" style="display:none;"></div>
 
-      <!-- Controles táctiles y ayuda -->
-      <div class="iala2d-controls-bar">
-        <div class="iala2d-touch-steer">
-          <button class="iala2d-tbtn" id="iala2d-t-left" aria-label="Caer a Babor">◀ Babor</button>
-          <button class="iala2d-tbtn" id="iala2d-t-right" aria-label="Caer a Estribor">Estribor ▶</button>
-        </div>
+      <!-- Controles táctiles en esquinas -->
+      <div class="iala2d-touch-steer">
+        <button class="iala2d-tbtn" id="iala2d-t-left" aria-label="Caer a Babor">◀ Babor</button>
+        <button class="iala2d-tbtn" id="iala2d-t-right" aria-label="Caer a Estribor">Estribor ▶</button>
+      </div>
 
-        <div class="iala2d-kbd-hint">
-          <span><strong>← → / A D</strong> Timón</span>
-          <span><strong>↑ ↓ / W S</strong> Vel./Escota</span>
-          <span><strong>Clic en boya</strong> Ver ficha IALA</span>
-          <span><strong>Rueda</strong> Zoom</span>
-        </div>
-
-        <div class="iala2d-touch-speed">
-          <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-down" aria-label="Reducir">−</button>
-          <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-up" aria-label="Aumentar">+</button>
-          <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-out" title="Alejar">🔍−</button>
-          <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-in" title="Acercar">🔍+</button>
-        </div>
+      <div class="iala2d-touch-speed">
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-down" aria-label="Reducir">−</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-t-up" aria-label="Aumentar">+</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-out" title="Alejar">🔍−</button>
+        <button class="iala2d-tbtn iala2d-tbtn-sm" id="iala2d-zoom-in" title="Acercar">🔍+</button>
       </div>
     `;
 
@@ -1027,38 +1106,80 @@ export class IalaGame2D {
       btn.addEventListener('click', () => this.loadMission(btn.getAttribute('data-mission')));
     });
 
-    const btnProp = this.root.querySelector('#iala2d-btn-prop');
-    btnProp.addEventListener('click', () => {
-      this.config.propulsion = this.config.propulsion === 'sail' ? 'motor' : 'sail';
-      this.syncConfigUI();
-      this.showAlert(
-        this.config.propulsion === 'sail'
-          ? '⛵ Modo VELA activo: aprovechá el viento (evitá proa al viento)'
-          : '🚤 Modo MOTOR activo: regulá potencia con ↑/↓',
-        'info',
-        2500
-      );
-    });
+    const btnProp = document.getElementById('iala2d-btn-prop');
+    if (btnProp) {
+      btnProp.addEventListener('click', () => {
+        this.config.propulsion = this.config.propulsion === 'sail' ? 'motor' : 'sail';
+        this.syncConfigUI();
+        this.showAlert(
+          this.config.propulsion === 'sail'
+            ? '⛵ Modo VELA activo: aprovechá el viento (evitá proa al viento)'
+            : '🚤 Modo MOTOR activo: regulá potencia con ↑/↓',
+          'info',
+          2500
+        );
+      });
+    }
 
-    this.root.querySelector('#iala2d-btn-night').addEventListener('click', () => {
-      this.config.isNight = !this.config.isNight;
-      this.syncConfigUI();
-    });
+    const btnNight = document.getElementById('iala2d-btn-night');
+    if (btnNight) {
+      btnNight.addEventListener('click', () => {
+        this.config.isNight = !this.config.isNight;
+        this.syncConfigUI();
+      });
+    }
+
+    const legendPanel = this.root.querySelector('#iala2d-legend-panel');
+    const btnLegend = document.getElementById('iala2d-btn-legend');
+    if (btnLegend && legendPanel) {
+      btnLegend.addEventListener('click', () => {
+        legendPanel.classList.toggle('open');
+        btnLegend.classList.toggle('active', legendPanel.classList.contains('open'));
+      });
+    }
+    const btnLegendClose = this.root.querySelector('#iala2d-legend-close');
+    if (btnLegendClose && legendPanel) {
+      btnLegendClose.addEventListener('click', () => {
+        legendPanel.classList.remove('open');
+        if (btnLegend) btnLegend.classList.remove('active');
+      });
+    }
 
     const cfgPanel = this.root.querySelector('#iala2d-config-panel');
-    const btnCfg = this.root.querySelector('#iala2d-btn-cfg');
-    btnCfg.addEventListener('click', () => {
-      cfgPanel.classList.toggle('open');
-      btnCfg.classList.toggle('active', cfgPanel.classList.contains('open'));
-    });
+    const btnCfg = document.getElementById('iala2d-btn-cfg');
+    if (btnCfg && cfgPanel) {
+      btnCfg.addEventListener('click', () => {
+        cfgPanel.classList.toggle('open');
+        btnCfg.classList.toggle('active', cfgPanel.classList.contains('open'));
+      });
+    }
     this.root.querySelector('#iala2d-cfg-close').addEventListener('click', () => {
       cfgPanel.classList.remove('open');
-      btnCfg.classList.remove('active');
+      if (btnCfg) btnCfg.classList.remove('active');
     });
 
-    this.root.querySelector('#iala2d-btn-reset').addEventListener('click', () => {
-      this.loadMission(this.currentMissionId);
-    });
+    const btnReset = document.getElementById('iala2d-btn-reset');
+    if (btnReset) {
+      btnReset.addEventListener('click', () => {
+        this.loadMission(this.currentMissionId);
+      });
+    }
+
+    // Steppers rápidos de velocidad de simulación en la consola inferior
+    const btnSpdDec = this.root.querySelector('#iala2d-spd-dec');
+    const btnSpdInc = this.root.querySelector('#iala2d-spd-inc');
+    if (btnSpdDec) {
+      btnSpdDec.addEventListener('click', () => {
+        this.config.simSpeed = clamp(Math.round((this.config.simSpeed - 0.1) * 20) / 20, 0.25, 1.5);
+        this.syncConfigUI();
+      });
+    }
+    if (btnSpdInc) {
+      btnSpdInc.addEventListener('click', () => {
+        this.config.simSpeed = clamp(Math.round((this.config.simSpeed + 0.1) * 20) / 20, 0.25, 1.5);
+        this.syncConfigUI();
+      });
+    }
 
     this.root.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1216,12 +1337,12 @@ export class IalaGame2D {
     const setVal = (id, v) => { const el = this.root.querySelector(id); if (el) el.value = v; };
     const setChk = (id, v) => { const el = this.root.querySelector(id); if (el) el.checked = v; };
 
-    const btnProp = this.root.querySelector('#iala2d-btn-prop');
+    const btnProp = document.getElementById('iala2d-btn-prop');
     if (btnProp) {
       btnProp.textContent = c.propulsion === 'sail' ? '⛵ Vela' : '🚤 Motor';
       btnProp.classList.toggle('active', c.propulsion === 'sail');
     }
-    const btnNight = this.root.querySelector('#iala2d-btn-night');
+    const btnNight = document.getElementById('iala2d-btn-night');
     if (btnNight) {
       btnNight.textContent = c.isNight ? '🌙 Noche' : '☀️ Día';
       btnNight.classList.toggle('active', c.isNight);
@@ -1230,6 +1351,7 @@ export class IalaGame2D {
     const spdLabel = c.simSpeed <= 0.4 ? 'Muy lento' : (c.simSpeed <= 0.7 ? 'Tranquilo' : (c.simSpeed <= 1.1 ? 'Normal' : 'Rápido'));
     setVal('#iala2d-sl-simspd', c.simSpeed);
     setTxt('#iala2d-lbl-simspd', `${c.simSpeed.toFixed(2)}x (${spdLabel})`);
+    setTxt('#iala2d-val-simspd', `${c.simSpeed.toFixed(2)}x`);
 
     setVal('#iala2d-sl-wdir', c.windDir);
     setTxt('#iala2d-lbl-wdir', `${Math.round(c.windDir)}° (${this.degToCardinal(c.windDir)})`);
@@ -1532,10 +1654,50 @@ export class IalaGame2D {
     setTxt('#iala2d-val-wind', `${Math.round(this.liveWindSpeed)} kt ${this.degToCardinal(this.liveWindDir)}`);
     setTxt('#iala2d-val-pos', this.config.propulsion === 'sail' ? b.pointOfSail : `Motor ${Math.round(b.throttle * 100)}%`);
 
+    // Brújula SVG viva (proa, viento TWD, COG)
+    const svgHdg = this.root.querySelector('#iala2d-svg-hdg');
+    const svgWind = this.root.querySelector('#iala2d-svg-wind');
+    const svgCog = this.root.querySelector('#iala2d-svg-cog');
+    if (svgHdg) svgHdg.setAttribute('transform', `rotate(${b.hdg.toFixed(1)} 40 40)`);
+    if (svgWind) svgWind.setAttribute('transform', `rotate(${this.liveWindDir.toFixed(1)} 40 40)`);
+    if (svgCog) svgCog.setAttribute('transform', `rotate(${b.cog.toFixed(1)} 40 40)`);
+
+    // Barra visual de ecosonda
     const depthEl = this.root.querySelector('#iala2d-inst-depth');
+    const depthFill = this.root.querySelector('#iala2d-depth-fill');
+    const isWarn = b.depth < b.draft + 0.35 && b.depth >= b.draft;
+    const isDanger = b.depth < b.draft + 0.1;
     if (depthEl) {
-      depthEl.classList.toggle('depth-warn', b.depth < b.draft + 0.35 && b.depth >= b.draft);
-      depthEl.classList.toggle('depth-danger', b.depth < b.draft + 0.1);
+      depthEl.classList.toggle('depth-warn', isWarn);
+      depthEl.classList.toggle('depth-danger', isDanger);
+    }
+    if (depthFill) {
+      depthFill.style.width = `${clamp((b.depth / 5.5) * 100, 6, 100)}%`;
+      depthFill.style.backgroundColor = isDanger ? '#ef4444' : (isWarn ? '#f59e0b' : '#22c55e');
+    }
+
+    // Tracker de próximo Waypoint (distancia en MN y marcación)
+    const wpBox = this.root.querySelector('#iala2d-wp-tracker');
+    const mission = MISSIONS.find(m => m.id === this.currentMissionId);
+    if (wpBox) {
+      if (mission && mission.waypoints.length > 0 && !this.missionDone) {
+        const wp = mission.waypoints[this.waypointIndex];
+        if (wp) {
+          const dx = wp.x - b.x;
+          const dy = wp.y - b.y;
+          const distNm = Math.hypot(dx, dy) / 1040; // escala visual consistente con barra 0.5 MN
+          const brg = normalizeDeg(Math.atan2(dx, -dy) * RAD2DEG);
+          setTxt('#iala2d-wp-name', `🎯 ${wp.label} (${this.waypointIndex + 1}/${mission.waypoints.length})`);
+          setTxt('#iala2d-wp-dist', `${distNm.toFixed(2)} MN · ${String(Math.round(brg)).padStart(3, '0')}°`);
+          wpBox.style.display = 'flex';
+        }
+      } else if (mission && this.missionDone) {
+        setTxt('#iala2d-wp-name', `🏆 Misión completada`);
+        setTxt('#iala2d-wp-dist', `Varaduras: ${this.groundings}`);
+        wpBox.style.display = 'flex';
+      } else {
+        wpBox.style.display = 'none';
+      }
     }
   }
 

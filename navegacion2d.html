@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Navegación 2D & Balizamiento IALA B — Río de la Plata · Curso Timonel PNA</title>
+  <meta name="description" content="Simulador 2D pixel-art del Río de la Plata con carta náutica SHN, boyado IALA Región B (veriles, bifurcaciones, cardinales, luces nocturnas) y factores de viento y marea configurables." />
+  <meta name="theme-color" content="#071e34" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #071e34;
+      --glass: rgba(11, 20, 36, 0.86);
+      --glass-strong: rgba(11, 20, 36, 0.95);
+      --border: rgba(56, 189, 248, 0.28);
+      --border-soft: rgba(148, 163, 184, 0.2);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header Global Unificado (56px, una sola fila limpia) ─────── */
+    .nav2d-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: max(8px, env(safe-area-inset-top, 8px)) 14px 8px;
+      background: linear-gradient(180deg, rgba(7, 15, 29, 0.94) 0%, rgba(7, 15, 29, 0.72) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .nav2d-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .nav2d-brand-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Menú Global de 4 Secciones */
+    .app-global-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 3px 4px;
+      border-radius: 9999px;
+    }
+
+    .app-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .app-nav-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+
+    .app-nav-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .nav2d-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── Contenedor Raíz del Juego 2D ─────────────────────────────── */
+    .iala2d-root {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: var(--bg-deep);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .iala2d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Botones de acción en topbar */
+    .iala2d-pill,
+    .iala2d-icon-btn {
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .iala2d-pill:hover,
+    .iala2d-icon-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #ffffff;
+    }
+
+    .iala2d-pill.active,
+    .iala2d-icon-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* ── Panel Izquierdo de Misión y Tracker ──────────────────────── */
+    .iala2d-mission-dock {
+      position: absolute;
+      top: 66px;
+      left: 14px;
+      width: min(350px, calc(100vw - 28px));
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .iala2d-mission-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .iala2d-mission-banner {
+      pointer-events: auto;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .iala2d-mb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .iala2d-mb-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .iala2d-mb-desc {
+      font-size: 0.74rem;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }
+
+    .iala2d-wp-tracker {
+      margin-top: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* ── Consola de Puente Inferior (Brújula SVG + Instrumentos) ─── */
+    .iala2d-bridge-console {
+      position: absolute;
+      bottom: max(12px, env(safe-area-inset-bottom, 12px));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 7px 12px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+      z-index: 22;
+      pointer-events: auto;
+    }
+
+    .iala2d-compass-wrap {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .iala2d-bridge-gauges {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .iala2d-inst-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 5px 9px;
+      min-width: 78px;
+    }
+
+    .iala2d-inst-lbl {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .iala2d-inst-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .iala2d-depth-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 99px;
+      margin-top: 3px;
+      overflow: hidden;
+    }
+
+    .iala2d-depth-fill {
+      height: 100%;
+      width: 80%;
+      background: #22c55e;
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+
+    .iala2d-inst-item.depth-warn {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.2);
+    }
+    .iala2d-inst-item.depth-warn .iala2d-inst-val { color: #fde68a; }
+
+    .iala2d-inst-item.depth-danger {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.25);
+    }
+    .iala2d-inst-item.depth-danger .iala2d-inst-val { color: #fecaca; }
+
+    .iala2d-spd-stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .iala2d-mini-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      border-radius: 5px;
+      width: 20px;
+      height: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .iala2d-mini-btn:hover {
+      background: rgba(56, 189, 248, 0.35);
+    }
+
+    /* ── Panel Configurable de Viento y Carta (Derecha) ───────────── */
+    .iala2d-config-panel,
+    .iala2d-legend-panel {
+      position: absolute;
+      top: 66px;
+      width: 300px;
+      max-height: calc(100vh - 170px);
+      display: none;
+      flex-direction: column;
+      background: var(--glass-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 14px;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .iala2d-config-panel { right: 14px; }
+    .iala2d-legend-panel { left: 14px; width: 325px; }
+
+    .iala2d-config-panel.open,
+    .iala2d-legend-panel.open { display: flex; }
+
+    .iala2d-cfg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .iala2d-cfg-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .iala2d-cfg-close:hover { background: rgba(148, 163, 184, 0.18); color: #fff; }
+
+    .iala2d-cfg-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .iala2d-cfg-section-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .iala2d-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .iala2d-preset-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .iala2d-preset-btn:hover { background: rgba(56, 189, 248, 0.25); border-color: var(--accent); }
+
+    .iala2d-cfg-row { display: flex; flex-direction: column; gap: 4px; }
+    .iala2d-cfg-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+    .iala2d-cfg-row label strong {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .iala2d-cfg-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .iala2d-cfg-toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .iala2d-chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .iala2d-chk input { accent-color: var(--accent); }
+
+    /* Leyenda IALA B y Carta SHN */
+    .iala2d-legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.75rem;
+      line-height: 1.38;
+      color: #cbd5e1;
+    }
+
+    .iala2d-legend-item {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+
+    .iala2d-legend-item strong { color: #f8fafc; }
+
+    /* Popup Inspector de Boya */
+    .iala2d-buoy-popup {
+      position: absolute;
+      bottom: 98px;
+      left: 14px;
+      width: min(350px, calc(100vw - 28px));
+      background: var(--glass-strong);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 13px;
+      padding: 12px 14px;
+      color: #e2e8f0;
+      z-index: 32;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .iala2d-bp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .iala2d-bp-header button { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
+
+    .iala2d-bp-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.75);
+      padding: 6px 8px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+    }
+    .iala2d-bp-rule { font-size: 0.77rem; line-height: 1.42; margin: 0 0 7px 0; }
+    .iala2d-bp-tip {
+      font-size: 0.73rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 3px solid #f59e0b;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+
+    /* Alertas (Varadura / Misión) */
+    .iala2d-alert {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: min(500px, calc(100vw - 28px));
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      z-index: 40;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .iala2d-alert.alert-info { background: rgba(14, 116, 144, 0.95); border: 1px solid #38bdf8; color: #f8fafc; }
+    .iala2d-alert.alert-danger { background: rgba(185, 28, 28, 0.95); border: 1px solid #fca5a5; color: #fff; }
+    .iala2d-alert.alert-success { background: rgba(21, 128, 61, 0.95); border: 1px solid #86efac; color: #fff; }
+
+    /* Controles táctiles en esquinas inferiores */
+    .iala2d-touch-steer {
+      position: absolute;
+      bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      left: 14px;
+      display: flex;
+      gap: 7px;
+      z-index: 24;
+    }
+
+    .iala2d-touch-speed {
+      position: absolute;
+      bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      right: 14px;
+      display: flex;
+      gap: 6px;
+      z-index: 24;
+    }
+
+    .iala2d-tbtn {
+      background: var(--glass);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      touch-action: manipulation;
+    }
+    .iala2d-tbtn-sm { padding: 10px 11px; }
+    .iala2d-tbtn.pressed, .iala2d-tbtn:active {
+      background: #0284c7;
+      border-color: #7dd3fc;
+      transform: scale(0.96);
+    }
+
+    /* ── Responsive Tablet / Mobile ───────────────────────────────── */
+    @media (max-width: 1120px) {
+      .nav2d-brand-sub { display: none; }
+      .iala2d-inst-item { min-width: 66px; padding: 4px 7px; }
+      .iala2d-inst-val { font-size: 0.78rem; }
+    }
+
+    @media (max-width: 860px) {
+      .nav2d-header {
+        flex-wrap: wrap;
+        padding: max(6px, env(safe-area-inset-top, 6px)) 10px 6px;
+        gap: 6px;
+      }
+      .nav2d-brand { display: none; }
+      .app-global-nav { flex: 1; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+      .app-global-nav::-webkit-scrollbar { display: none; }
+      .app-nav-btn { padding: 5px 8px; font-size: 0.7rem; }
+      .iala2d-mission-dock { top: 96px; left: 10px; width: min(320px, calc(100vw - 20px)); }
+      .iala2d-mb-desc { display: none; }
+      .iala2d-config-panel, .iala2d-legend-panel { top: 96px; max-height: calc(100vh - 190px); }
+      .iala2d-bridge-console {
+        bottom: 66px;
+        padding: 5px 8px;
+        gap: 6px;
+        max-width: calc(100vw - 20px);
+        overflow-x: auto;
+      }
+      .iala2d-compass-wrap { width: 48px; height: 48px; }
+      .iala2d-tbtn { padding: 8px 11px; font-size: 0.76rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera Global Unificada (4 Secciones + Acciones del Simulador 2D) -->
+  <header class="nav2d-header">
+    <div class="nav2d-brand">
+      <span>🗺️ Carta 2D</span>
+      <span class="nav2d-brand-sub">Río de la Plata · IALA B</span>
+    </div>
+
+    <nav class="app-global-nav" aria-label="Secciones principales de la plataforma">
+      <a href="index.html" class="app-nav-btn" title="Exploración 3D de piezas, casco, jarcias y aparejos">
+        <span class="nav-btn-icon">⛵</span> <span class="nav-btn-text">Partes 3D</span>
+      </a>
+      <a href="simulador.html" class="app-nav-btn" title="Simulador interactivo 3D de navegación, viento real/aparente y RIPA">
+        <span class="nav-btn-icon">🧭</span> <span class="nav-btn-text">Simulador 3D</span>
+      </a>
+      <a href="navegacion2d.html" class="app-nav-btn active" title="Juego 2D pixel-art del Río de la Plata: carta náutica, boyado IALA B y viento">
+        <span class="nav-btn-icon">🗺️</span> <span class="nav-btn-text">Navegación 2D</span>
+      </a>
+      <a href="apuntes.html" class="app-nav-btn" title="Manual teórico oficial completo y banco de exámenes PNA">
+        <span class="nav-btn-icon">📖</span> <span class="nav-btn-text">Apuntes & Examen</span>
+      </a>
+    </nav>
+
+    <div class="nav2d-header-actions" id="nav2d-header-actions">
+      <!-- Controles rápidos montados por IalaGame2D -->
+    </div>
+  </header>
+
+  <script type="module" src="/src/navegacion2d.js"></script>
+</body>
+</html>
