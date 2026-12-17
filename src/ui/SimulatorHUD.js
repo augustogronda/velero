@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { COURSE_NOTES, COURSE_QUIZZES } from './CourseNotes.js';
 import { RIPA_SCENARIOS } from '../simulation/RipaEngine.js';
 import { WEATHER_PRESETS } from '../simulation/WeatherSystem.js';
+import { IalaGame2D } from '../simulation/IalaGame2D.js';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // PanelManager — Sistema de paneles con 3 estados snap: collapsed | normal | expanded
@@ -375,6 +376,7 @@ export class SimulatorHUD {
     this.windVis = windVisualizer;
 
     this.currentMode = 'wind'; // 'wind', 'ripa', 'iala', 'anchor'
+    this.ialaGame2D = new IalaGame2D();
 
     // ── Optimización Three.js para iPad: limitar DPR a 2x ───────────
     if (this.engine && this.engine.renderer) {
@@ -501,7 +503,7 @@ export class SimulatorHUD {
       <div class="sim-mode-selector" role="tablist" aria-label="Ejes temáticos del simulador">
         <button class="mode-tab active" role="tab" id="tab-wind" aria-selected="true" aria-controls="sim-controls-panel" data-mode="wind" title="Física de viento real, aparente y trimado">🧭 Viento & Clima</button>
         <button class="mode-tab" role="tab" id="tab-ripa" aria-selected="false" data-mode="ripa" title="Reglamento Internacional para Prevenir Abordajes: 10 ejercicios interactivos">⚖️ RIPA (10 Cruces)</button>
-        <button class="mode-tab" role="tab" id="tab-iala" aria-selected="false" data-mode="iala" title="Sistema de Boyado Marítimo IALA Región B">📍 Balizamiento IALA B</button>
+        <button class="mode-tab" role="tab" id="tab-iala" aria-selected="false" data-mode="iala" title="Juego 2D Pixel-Art · Río de la Plata · Balizamiento IALA Región B y Viento">🗺️ Balizamiento IALA B (2D)</button>
         <button class="mode-tab" role="tab" id="tab-anchor" aria-selected="false" data-mode="anchor" title="Reglas y física de fondeo, filado y círculo de borneo">⚓ Fondeo & Borneo</button>
       </div>
     `;
@@ -2015,6 +2017,9 @@ export class SimulatorHUD {
     if (this.iala && typeof this.iala.setActive === 'function') {
       this.iala.setActive(false);
     }
+    if (this.ialaGame2D && typeof this.ialaGame2D.setActive === 'function') {
+      this.ialaGame2D.setActive(false);
+    }
     if (this.anchor && typeof this.anchor.setActive === 'function') {
       this.anchor.setActive(false);
     }
@@ -2047,17 +2052,9 @@ export class SimulatorHUD {
       }
       this.loadRipaScenario(this.ripa.currentScenarioKey);
     } else if (mode === 'iala') {
-      this._showPanel(this.ialaCard, 'flex');
-      this._showPanel(this.controlsCard, 'flex');
-      this.activeBottomSheet = this.ialaBS;
-      if (window.innerWidth <= 767 && this.ialaBS) {
-        this.ialaBS.snapTo('mid');
-      }
-      this.boat.group.position.set(0, 0, 0);
-      if (this.iala) this.iala.setActive(true);
-      if (this.engine) {
-        this.engine.camera.position.set(16, 12, 28);
-        this.engine.controls.target.set(0, 2, 8);
+      // Modo 2D Pixel-Art del Río de la Plata (reemplaza la vista 3D de IALA B)
+      if (this.ialaGame2D) {
+        this.ialaGame2D.setActive(true);
       }
     } else if (mode === 'anchor') {
       this._showPanel(this.anchorCard, 'flex');
@@ -2438,6 +2435,7 @@ export class SimulatorHUD {
       }
 
       const key = e.key.toLowerCase();
+      if (this.currentMode === 'iala') return;
       if (key === 'h') {
         const isHidden = document.body.classList.toggle('hud-hidden');
         updateHudButtonUI(isHidden);
